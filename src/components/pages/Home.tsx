@@ -46,11 +46,11 @@ const Home: React.FC = () => {
             <React.Fragment key={i}>
               <span className="flex items-center gap-2">
                 <Zap className="h-3 w-3 text-brand-yellow" />
-                OFGEM PRICE CAP (Q2 2026): <span className="text-white">{(NATIONAL_AVERAGES.energyPrice * 100).toFixed(2)}p/kWh</span>
+                OFGEM PRICE CAP (Q4 2026): <span className="text-white">{(NATIONAL_AVERAGES.energyPrice * 100).toFixed(2)}p/kWh</span>
               </span>
               <span className="flex items-center gap-2">
                 <Calendar className="h-3 w-3 text-brand-accent" />
-                NEXT REVIEW (JULY): <span className="text-brand-yellow">~{(NATIONAL_AVERAGES.nextEnergyPrice * 100).toFixed(2)}p/kWh (+13%)</span>
+                NEXT REVIEW (JAN): <span className="text-brand-yellow">~{(NATIONAL_AVERAGES.nextEnergyPrice * 100).toFixed(2)}p/kWh</span>
               </span>
               <span className="flex items-center gap-2">
                 <ShieldCheck className="h-3 w-3 text-brand-green" />
@@ -235,7 +235,7 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-16">
             <h2 className="text-4xl font-serif font-bold text-brand-navy mb-4">Interactive UK Solar Map</h2>
-            <p className="text-lg text-brand-muted">Click a region to see actual installation benchmarks, ROI estimates, and local energy price variations based on Q2 2026 data.</p>
+            <p className="text-lg text-brand-muted">Click a region to see actual installation benchmarks, ROI estimates, and local energy price variations based on Q4 2026 data.</p>
           </div>
           <UKMap />
         </div>

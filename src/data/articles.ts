@@ -76,7 +76,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
     date: `${currentMonth} ${currentYear}`,
     authorId: 'solarpedia-team',
     readTime: '8 min read',
-    aiSummary: 'Yes, for most unshaded South, East, or West-facing roofs. High energy prices (around 24.67p/kWh) and export tariffs (up to 15p/kWh) make it viable. Pairing with a battery can increase self-consumption from 40% to 75%.',
+    aiSummary: 'Yes, for most unshaded South, East, or West-facing roofs. High energy prices (around 26.11p/kWh) and export tariffs (up to 15p/kWh) make it viable. Pairing with a battery can increase self-consumption from 40% to 75%.',
     widget: 'RoofSuitability',
     content: `
       <p>The short answer is: for most homeowners with an unshaded South, East, or West-facing roof, yes.</p>
@@ -90,7 +90,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
       </div>
 
       <h2>The Financial Reality of ${currentYear}</h2>
-      <p>Energy prices remain historically high. With the latest Ofgem price cap at ~24.67p/kWh, every unit of electricity you generate and use yourself is a direct saving. Additionally, the Smart Export Guarantee (SEG) allows you to sell excess energy back to the grid, often at rates around 15p/kWh.</p>
+      <p>Energy prices remain historically high. With the latest Ofgem price cap at ~26.11p/kWh, every unit of electricity you generate and use yourself is a direct saving. Additionally, the Smart Export Guarantee (SEG) allows you to sell excess energy back to the grid, often at rates around 15p/kWh.</p>
       <h2>The Role of Battery Storage</h2>
       <p>In ${currentYear}, pairing solar with a battery is more popular than ever. It allows you to store the energy generated during the day for use during peak evening hours, pushing self-consumption rates from around 40% to over 75%.</p>
     `

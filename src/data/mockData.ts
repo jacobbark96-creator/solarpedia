@@ -124,9 +124,9 @@ export const UK_REGIONS_DATA: Record<string, PostcodeData> = {
 };
 
 export const DATA_SOURCES = {
-  pricing: 'MCS Dashboard & Installer Surveys (Q1 2026)',
+  pricing: 'MCS Dashboard & Installer Surveys (Q3 2026)',
   irradiance: 'Met Office MIDAS Open Geospatial Data',
-  savings: 'Energy Saving Trust & Ofgem Price Cap Q2 2026',
+  savings: 'Energy Saving Trust & Ofgem Price Cap Q4 2026',
 };
 
 export const NATIONAL_AVERAGES = {
@@ -134,8 +134,8 @@ export const NATIONAL_AVERAGES = {
   annualSavings: 780,
   paybackPeriod: 8.2,
   co2Reduction: 1.3, // Tonnes per year
-  energyPrice: 0.2467, // £ per kWh (April - June 2026 Price Cap)
-  nextEnergyPrice: 0.2611, // £ per kWh (July - Sept 2026 Estimate)
+  energyPrice: 0.2611, // £ per kWh (Oct - Dec 2026 Price Cap)
+  nextEnergyPrice: 0.2650, // £ per kWh (Jan - Mar 2027 Estimate)
 };
 
 const currentMonth = new Date().toLocaleString('default', { month: 'long' });
@@ -168,9 +168,9 @@ export const GRANTS_NEWS = [
   },
   {
     id: 4,
-    date: `May 25, ${currentYear}`,
-    title: 'Energy Price Cap to Rise in July',
-    summary: 'Ofgem announces a 13% increase in the price cap for Q3 2026 due to wholesale market volatility.',
+    date: `September 15, ${currentYear}`,
+    title: 'Energy Price Cap to Rise in October',
+    summary: 'Ofgem announces an increase in the price cap for Q4 2026 due to wholesale market volatility.',
     category: 'Market',
     link: '/education/article/seg-explained'
   }
