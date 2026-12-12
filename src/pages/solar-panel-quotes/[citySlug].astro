@@ -63,4 +63,38 @@ const schema = [
   canonical={buildAbsoluteUrl(seo.path)}
 >
   <SolarPanelQuotesCity citySlug={citySlug} client:load />
+
+  <section class="py-20 bg-brand-white border-t border-brand-accent">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">
+        Getting solar panel quotes in {city.name}
+      </h2>
+      <div class="prose prose-lg text-brand-navy/80">
+        <p>
+          Most of the spread between quotes in {city.name} comes down to how completely your enquiry is scoped.
+          A request that includes postcode, roof details, usage pattern, and any battery or EV plans routes to
+          installers who actually cover your area, which means the quotes you receive are comparable rather than
+          rough guesses.
+        </p>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">
+          What a complete solar quote in {city.name} should include
+        </h3>
+        <ul class="list-disc pl-6 mb-6">
+          <li><strong>System size (kWp)</strong> with the reasoning behind the recommendation, not just a number.</li>
+          <li><strong>Equipment specification:</strong> panel, inverter and mounting make and model.</li>
+          <li><strong>Generation and self-consumption assumptions</strong> so you can sanity-check the projected saving.</li>
+          <li><strong>Full cost breakdown</strong> including scaffolding, DNO notification, and any electrical upgrades.</li>
+          <li><strong>Warranty and aftercare terms</strong> in writing.</li>
+        </ul>
+        <p>
+          Once three quotes are in, compare them line by line on the same basis. The Solarpedia
+          {' '}<a href="/wizard" class="text-brand-green font-bold hover:underline">solar wizard</a> and our
+          {' '}<a href="/tools" class="text-brand-green font-bold hover:underline">solar calculators</a> give you an
+          independent read on system size, generation, and payback for {city.name}, so you can tell whether each
+          proposal is realistic. If you want to check who is behind the quotes first, review
+          {' '}<a href={`/best-solar-installers/${city.slug}`} class="text-brand-green font-bold hover:underline">local solar panel installers in {city.name}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

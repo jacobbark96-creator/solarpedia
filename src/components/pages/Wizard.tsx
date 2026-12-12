@@ -318,9 +318,9 @@ const Wizard: React.FC = () => {
         
         {step === 1 && (
           <div className="text-center mb-10">
-            <h1 className="text-4xl font-serif font-bold text-brand-navy mb-4">
+            <h2 className="text-4xl font-serif font-bold text-brand-navy mb-4">
               Personalised Solar Assessment
-            </h1>
+            </h2>
             <p className="text-lg text-brand-muted leading-relaxed">
               Get a personalised estimate of your solar potential, potential savings and payback period.
             </p>
@@ -799,4 +799,3 @@ const Wizard: React.FC = () => {
 };
 
 export default Wizard;
-EOF

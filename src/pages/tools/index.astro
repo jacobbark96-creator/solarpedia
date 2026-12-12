@@ -9,17 +9,17 @@ const url = buildAbsoluteUrl('/tools');
 
 const schema = [
   createBreadcrumbSchema([
-    { name: 'Home', item: buildAbsoluteUrl('/') },
-    { name: 'Tools & Calculators', item: url }
+    { name: 'Home', path: '/' },
+    { name: 'Tools & Calculators', path: '/tools' },
   ]),
-  createCollectionPageSchema(
-    title,
+  createCollectionPageSchema({
+    name: title,
     description,
-    url
-  )
+    path: '/tools',
+  }),
 ];
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout title={title} description={description} schema={schema} canonical={url}>
   <Tools />
 </BaseLayout>

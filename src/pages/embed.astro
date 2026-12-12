@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createFAQSchema } from '../lib/seo';
+
+const title = 'Embed the Solar Payback Calculator | Free UK Solar Widget | Solarpedia';
+const description =
+  'Embed Solarpedia’s free UK solar payback calculator on your website or blog. A lightweight, responsive iframe widget with a required attribution link back to Solarpedia.';
+const keywords =
+  'solar calculator embed, free solar widget, uk solar payback widget, embed solar calculator, solar calculator for website';
+const path = '/embed';
+const url = buildAbsoluteUrl(path);
+const embedUrl = 'https://solarpedia.co.uk/embed/solar-payback-calculator';
+const calculatorUrl = 'https://solarpedia.co.uk/solar-payback-calculator';
+
+const snippet = `<iframe src="${embedUrl}"
+        title="Solar Payback Calculator by Solarpedia"
+        width="100%" height="480" loading="lazy"
+        style="border:0;max-width:480px"></iframe>
+<p style="font-size:12px">
+  Calculator by <a href="${calculatorUrl}">Solarpedia</a>
+</p>`;
+
+const embedFaqs = [
+  {
+    question: 'Is the Solarpedia solar calculator free to embed?',
+    answer:
+      'Yes. You can embed the calculator free of charge on any website, providing you keep the attribution link back to solarpedia.co.uk intact and do not present the tool as your own.',
+  },
+  {
+    question: 'How do I embed the solar payback calculator?',
+    answer:
+      'Copy the iframe snippet on this page and paste it into your site’s HTML where you want the calculator to appear. It is responsive and works without any JavaScript framework.',
+  },
+  {
+    question: 'Can I change the size or styling of the embedded widget?',
+    answer:
+      'Yes. The iframe accepts standard width and height values, so you can set a fixed pixel size or use a fluid width. The internal styling of the calculator is fixed to keep it lightweight.',
+  },
+  {
+    question: 'Do I have to keep the attribution link?',
+    answer:
+      'Yes. The attribution link to Solarpedia is a condition of using the embed. You may change how the link is styled, but not remove it.',
+  },
+];
+
+const schema = [
+  createFAQSchema(embedFaqs),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Embed the Solar Calculator', path },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  schema={schema}
+  canonical={url}
+>
+  <div class="bg-brand-white">
+    <section class="py-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-navy mb-6">
+          Embed the Solarpedia solar payback calculator
+        </h1>
+        <p class="text-lg text-brand-muted leading-relaxed max-w-3xl">
+          Add a free, lightweight UK solar payback calculator to your website, blog or installer site. It is a
+          single responsive iframe with no build step and no tracking, and it updates with Solarpedia’s UK cost and
+          saving data.
+        </p>
+      </div>
+    </section>
+
+    <section class="pb-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-2xl font-serif font-bold text-brand-navy mb-4">Live preview</h2>
+        <div class="bg-white border border-brand-accent rounded-[2rem] p-6">
+          <iframe
+            src={embedUrl}
+            title="Solar Payback Calculator by Solarpedia"
+            width="100%"
+            height="480"
+            loading="lazy"
+            style="border:0;max-width:480px"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-2xl font-serif font-bold text-brand-navy mb-4">Copy the embed code</h2>
+        <p class="text-brand-muted mb-6">
+          Paste this snippet into your page where you want the calculator to appear. Keep the attribution link
+          intact.
+        </p>
+        <pre class="bg-brand-navy text-brand-accent rounded-2xl p-6 overflow-x-auto text-sm leading-relaxed"><code>{snippet}</code></pre>
+      </div>
+    </section>
+
+    <section class="pb-16">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-2xl font-serif font-bold text-brand-navy mb-4">Usage terms</h2>
+        <ul class="list-disc pl-6 text-brand-navy/80 space-y-2">
+          <li>The attribution link back to solarpedia.co.uk must remain visible and clickable.</li>
+          <li>Do not wrap, frame or resell the widget as part of a paid product or lead-capture paywall.</li>
+          <li>Do not modify the figures inside the calculator to present inaccurate estimates.</li>
+          <li>Solarpedia may update the calculator and its underlying data at any time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pb-20">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">Embedding: frequently asked questions</h2>
+        <div class="space-y-6">
+          {embedFaqs.map((faq) => (
+            <div>
+              <h3 class="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+              <p class="text-brand-muted leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

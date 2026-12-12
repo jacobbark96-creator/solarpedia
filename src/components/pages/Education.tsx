@@ -56,7 +56,7 @@ const articles = [
     excerpt: 'LFP is the dominant and recommended home battery chemistry. It offers 6,000+ cycles and 15-20 years of life.',
     category: 'Solar Batteries',
     readTime: ARTICLES_DB['lfp-vs-nmc-solar-batteries'].readTime,
-    image: 'https://images.unsplash.com/photo-1592833159117-ac790d406391?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80'
   },
   {
     title: ARTICLES_DB['solar-battery-sizing-guide'].title,
@@ -64,7 +64,7 @@ const articles = [
     excerpt: 'The ideal solar battery size depends on your evening electricity usage and solar array size.',
     category: 'Solar Batteries',
     readTime: ARTICLES_DB['solar-battery-sizing-guide'].readTime,
-    image: 'https://images.unsplash.com/photo-1620800632597-9e0d16568eb2?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=800&q=80'
   },
   {
     title: ARTICLES_DB['solar-panel-bird-proofing'].title,
@@ -72,7 +72,7 @@ const articles = [
     excerpt: 'Bird proofing prevents pigeons from nesting under solar panels, which can cause cable damage and noise.',
     category: 'Solar Panels',
     readTime: ARTICLES_DB['solar-panel-bird-proofing'].readTime,
-    image: 'https://images.unsplash.com/photo-1592833159057-6dd15bd0b852?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
   },
   {
     title: ARTICLES_DB['solar-panel-cleaning-maintenance'].title,

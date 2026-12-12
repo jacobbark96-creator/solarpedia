@@ -26,6 +26,10 @@ const title = `${getTitle(documentId)} | Solarpedia`;
 const description = 'Read our legal documentation, privacy policy, and terms of service to understand how Solarpedia protects your data.';
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={buildAbsoluteUrl(`/legal/${documentId}`)}
+>
   <Legal documentId={documentId} />
 </BaseLayout>

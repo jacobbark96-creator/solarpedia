@@ -31,8 +31,7 @@ const Footer: React.FC = () => {
               <li><Link to="/best-solar-installers" onClick={handleFooterClick} className="hover:text-white transition-colors">Local Solar Installers</Link></li>
               <li><Link to="/education" onClick={handleFooterClick} className="hover:text-white transition-colors">Education Hub</Link></li>
               <li><Link to="/tools" onClick={handleFooterClick} className="hover:text-white transition-colors">Calculators & Tools</Link></li>
-              <li><Link to="/business" onClick={handleFooterClick} className="hover:text-white transition-colors">Solar for Business</Link></li>
-              <li><Link to="/commercial-solar-quotes-uk" onClick={handleFooterClick} className="hover:text-white transition-colors">Commercial Quotes UK</Link></li>
+              <li><Link to="/commercial-solar" onClick={handleFooterClick} className="hover:text-white transition-colors">Commercial Solar</Link></li>
               <li><Link to="/installers" onClick={handleFooterClick} className="hover:text-white transition-colors">Vetted Installers</Link></li>
               <li><Link to="/wizard" onClick={handleFooterClick} className="hover:text-white transition-colors">Savings Wizard</Link></li>
             </ul>
@@ -43,6 +42,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 text-brand-accent text-sm">
               <li><Link to="/education#impartiality" onClick={handleFooterClick} className="hover:text-white transition-colors">How we stay impartial</Link></li>
               <li><Link to="/glossary" onClick={handleFooterClick} className="hover:text-white transition-colors">Solar Glossary</Link></li>
+              <li><Link to="/research/uk-solar-payback-index" onClick={handleFooterClick} className="hover:text-white transition-colors">UK Solar Payback Index</Link></li>
               <li><Link to="/education" onClick={handleFooterClick} className="hover:text-white transition-colors">Data methodology</Link></li>
               <li><Link to="/education/article/solar-myths-explained" onClick={handleFooterClick} className="hover:text-white transition-colors">Solar myths explained</Link></li>
               <li><Link to="/legal/privacy" onClick={handleFooterClick} className="hover:text-white transition-colors">Privacy & GDPR</Link></li>
@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 text-brand-accent text-sm">
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4" />
-                <span>hello@solarpedia.co.uk</span>
+                <a href="mailto:hello@solarpedia.co.uk" className="hover:text-white transition-colors">hello@solarpedia.co.uk</a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4" />

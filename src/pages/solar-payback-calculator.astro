@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Wizard from '../components/pages/Wizard';
-import { createBreadcrumbSchema, createSoftwareApplicationSchema } from '../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema } from '../lib/seo';
 
 const title = 'Solar Payback Calculator UK: Find Your ROI | Solarpedia';
 const description = 'Calculate the exact payback period for solar panels in the UK. Free, independent assessment based on your local sunlight and energy usage.';
@@ -26,9 +26,11 @@ const schema = [
   description={description}
   keywords={keywords}
   schema={schema}
-  canonical={`https://solarpedia.co.uk${path}`}
+  canonical={buildAbsoluteUrl(path)}
 >
   <div class="bg-brand-white">
+    <h1 class="sr-only">Solar Payback Calculator UK: Find Your ROI</h1>
+
     <Wizard client:only="react" />
     
     <section class="py-20 bg-brand-white border-t border-brand-accent">

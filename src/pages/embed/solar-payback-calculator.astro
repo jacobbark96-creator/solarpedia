@@ -1,0 +1,138 @@
+---
+// Chrome-free, iframe-embeddable mini calculator.
+// Intended to be embedded on third-party sites with an attribution link back to Solarpedia.
+const title = 'Solar Payback Calculator (Embed) | Solarpedia';
+const description = 'Embeddable UK solar payback calculator by Solarpedia.';
+const siteUrl = 'https://solarpedia.co.uk';
+const referrer = siteUrl + '/solar-payback-calculator/';
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <style>
+      :root {
+        --navy: #0a1b3d;
+        --green: #2d5a27;
+        --yellow: #ffd700;
+        --muted: #6b7280;
+        --accent: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #fdfcfb;
+        color: var(--navy);
+        padding: 16px;
+      }
+      .card {
+        max-width: 460px;
+        margin: 0 auto;
+        border: 1px solid var(--accent);
+        border-radius: 20px;
+        background: #ffffff;
+        padding: 20px;
+      }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      .sub { font-size: 12px; color: var(--muted); margin: 0 0 16px; }
+      label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--accent);
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+      .out {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .stat {
+        background: #fdfcfb;
+        border: 1px solid var(--accent);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .stat span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+      .stat strong { font-size: 20px; }
+      .payback strong { color: var(--green); }
+      .credit {
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid var(--accent);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .credit a { color: var(--navy); font-weight: 700; text-decoration: none; }
+      .credit a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Solar Payback Calculator</h1>
+      <p class="sub">Illustrative UK estimate · 4kWp reference system</p>
+
+      <label for="size">System size</label>
+      <select id="size">
+        <option value="3">3 kWp</option>
+        <option value="4" selected>4 kWp</option>
+        <option value="5">5 kWp</option>
+        <option value="6">6 kWp</option>
+      </select>
+
+      <div class="out">
+        <div class="stat">
+          <span>Upfront cost</span>
+          <strong id="cost">£6,800</strong>
+        </div>
+        <div class="stat">
+          <span>Annual saving</span>
+          <strong id="saving">£798</strong>
+        </div>
+        <div class="stat payback">
+          <span>Payback</span>
+          <strong id="payback">8.5 yrs</strong>
+        </div>
+        <div class="stat">
+          <span>25-yr return</span>
+          <strong id="ret">£13,150</strong>
+        </div>
+      </div>
+
+      <p class="credit">
+        Estimates only. Source: <a href={referrer} target="_blank" rel="noopener">Solarpedia UK Solar Payback Calculator</a>.
+      </p>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var GENERATION_PER_KWP = 950; // kWh per kWp per year
+        var BLENDED_VALUE = 0.21; // £ per kWh (retail + export blend)
+        function gbp(n) { return '£' + Math.round(n).toLocaleString('en-GB'); }
+        function update(kwp) {
+          var generation = GENERATION_PER_KWP * kwp;
+          var saving = generation * BLENDED_VALUE;
+          var cost = 2000 + 1200 * kwp;
+          var payback = cost / saving;
+          document.getElementById('cost').textContent = gbp(cost);
+          document.getElementById('saving').textContent = gbp(saving);
+          document.getElementById('payback').textContent = payback.toFixed(1) + ' yrs';
+          document.getElementById('ret').textContent = gbp(saving * 25 - cost);
+        }
+        var select = document.getElementById('size');
+        select.addEventListener('change', function () {
+          update(parseFloat(select.value));
+        });
+        update(parseFloat(select.value));
+      })();
+    </script>
+  </body>
+</html>

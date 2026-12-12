@@ -7,7 +7,6 @@ import installerDataset from '../../data/certifiedInstallers.json';
 type InstallerRecord = {
   slug: string;
   name: string;
-  detailUrl: string;
   sourceCity: string;
   sourceCitySlug: string;
   distanceMiles: number | null;
@@ -19,14 +18,12 @@ type InstallerRecord = {
   website: string;
   rating: number | null;
   reviews: number | null;
-  sourceUrl: string;
   cities: string[];
   citySlugs: string[];
 };
 
 const dataset = installerDataset as {
   generatedAt: string;
-  source: string;
   disclaimer: string;
   installers: InstallerRecord[];
 };
@@ -180,9 +177,6 @@ const Installers: React.FC = () => {
                       <Phone className="h-5 w-5 text-brand-navy" />
                     </div>
                   )}
-                  <a href={installer.detailUrl} target="_blank" rel="noopener noreferrer" className="flex-1 p-3 rounded-full border border-brand-accent hover:border-brand-navy transition-all flex justify-center">
-                    <ExternalLink className="h-5 w-5 text-brand-navy" />
-                  </a>
                   {installer.website ? (
                     <a href={installer.website} target="_blank" rel="noopener noreferrer" className="flex-1 p-3 rounded-full border border-brand-accent hover:border-brand-navy transition-all flex justify-center">
                       <BadgeCheck className="h-5 w-5 text-brand-navy" />

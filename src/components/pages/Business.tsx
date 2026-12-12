@@ -28,7 +28,7 @@ const Business: React.FC = () => {
                   Get Commercial Estimate
                   <ArrowRight className="h-5 w-5" />
                 </Link>
-                <Link to="/commercial-solar-quotes-uk" className="bg-white/5 border border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center">
+                <Link to="/commercial-solar/calculator" className="bg-white/5 border border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center">
                   Get Commercial Quotes
                 </Link>
               </div>
@@ -63,10 +63,10 @@ const Business: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               {
-                title: 'Commercial Solar Quotes UK',
-                desc: 'Move from research to supplier outreach with postcode-routed commercial quote pages.',
-                link: '/commercial-solar-quotes-uk',
-                cta: 'View quote page',
+                title: 'Commercial Solar Calculator',
+                desc: 'Model system size, generation, and ROI for business premises before you request proposals.',
+                link: '/commercial-solar/calculator',
+                cta: 'Open calculator',
               },
               {
                 title: 'Commercial Solar Article',

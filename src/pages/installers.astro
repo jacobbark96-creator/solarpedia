@@ -1,30 +1,119 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Installers from '../components/pages/Installers';
-import { createBreadcrumbSchema, createCollectionPageSchema, buildAbsoluteUrl } from '../lib/seo';
+import {
+  createBreadcrumbSchema,
+  createCollectionPageSchema,
+  createFAQSchema,
+  buildAbsoluteUrl,
+} from '../lib/seo';
 
-const title = "MCS-Certified Solar Installers | Solarpedia";
-const description = "Search our directory of MCS-certified solar installers in the UK. Find local professionals for your solar panel installation.";
+const title = "MCS-Certified Solar Installers | Find MCS Accredited Installers UK | Solarpedia";
+const description = "Search our directory of MCS-certified solar installers in the UK. Find local, MCS accredited installers for your solar panel installation and compare quotes.";
+const keywords =
+  "mcs accredited installers, mcs certified solar installers, find solar installers uk, solar panel installers near me, mcs certified solar pv, solar installer directory uk";
 const path = '/installers';
+
+const installerFaqs = [
+  {
+    question: 'What does MCS accredited mean?',
+    answer:
+      'MCS (Microgeneration Certification Scheme) is the UK standard that certifies renewable energy products and installers. Using an MCS accredited installer is normally a requirement to access Smart Export Guarantee (SEG) payments and to qualify for permitted development rights on most homes.',
+  },
+  {
+    question: 'How do I find MCS certified solar installers near me?',
+    answer:
+      'Use the search and location filters above to shortlist MCS certified solar installers by city or address. Each listing shows its MCS certification number, certification body, and technology tags so you can verify the installer before requesting quotes.',
+  },
+  {
+    question: 'Are the installers in this directory vetted by Solarpedia?',
+    answer:
+      'No. The listings are imported from a public MCS-certified installer directory and are not automatically vetted partners. Treat the directory as a starting point, then request quotes and carry out your own due diligence.',
+  },
+  {
+    question: 'How many solar installer quotes should I get?',
+    answer:
+      'Get at least three quotes from MCS certified installers. Compare the equipment specified, warranty terms, estimated generation, and the installer’s approach to scaffolding and aftercare rather than price alone.',
+  },
+  {
+    question: 'Why use an MCS accredited installer instead of a cheaper non-certified one?',
+    answer:
+      'MCS accreditation signals that the installer meets recognised competency and workmanship standards, and it is a condition of most SEG export tariffs and manufacturer-backed warranties. A cheaper non-certified installation risks invalidating those protections.',
+  },
+];
 
 const schema = [
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Installers', path: path }
+    { name: 'Installers', path: path },
   ]),
   createCollectionPageSchema({
     name: title,
     description: description,
-    path: path
-  })
+    path: path,
+  }),
+  createFAQSchema(installerFaqs),
 ];
 ---
 
-<BaseLayout 
-  title={title} 
-  description={description} 
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
   schema={schema}
   canonical={buildAbsoluteUrl(path)}
 >
   <Installers client:load />
+
+  <section class="py-20 bg-brand-white border-t border-brand-accent">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">
+        How to choose MCS accredited installers
+      </h2>
+      <div class="prose prose-lg text-brand-navy/80">
+        <p>
+          MCS accreditation is the clearest signal that a UK solar installer meets recognised competency and
+          workmanship standards. It matters for more than reassurance: most Smart Export Guarantee (SEG) tariffs
+          and manufacturer warranties require that the system was installed by an MCS certified installer, and
+          most permitted development rights for domestic solar depend on it too.
+        </p>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">
+          What to check before you shortlist a solar installer
+        </h3>
+        <ul class="list-disc pl-6 mb-6">
+          <li><strong>Valid MCS certification:</strong> confirm the certification number is current and covers solar PV.</li>
+          <li><strong>Battery and EV capability:</strong> if you plan storage or an EV charger, check the installer is qualified for those technologies.</li>
+          <li><strong>Local coverage:</strong> an installer who regularly works in your area will handle surveys and scaffolding more efficiently.</li>
+          <li><strong>Clear, itemised quotes:</strong> the quote should specify panels, inverter, mounting, and warranty terms rather than a single headline price.</li>
+          <li><strong>Aftercare:</strong> ask about monitoring, performance guarantees, and how they handle faults.</li>
+        </ul>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">
+          Comparing quotes from MCS certified installers
+        </h3>
+        <p>
+          Once you have a shortlist, request at least three quotes and compare them on the same basis. The
+          Solarpedia <a href="/wizard" class="text-brand-green font-bold hover:underline">solar wizard</a> and our
+          <a href="/tools" class="text-brand-green font-bold hover:underline">solar calculators</a> give you an
+          independent estimate of system size, generation, and payback, so you can judge whether each installer’s
+          proposal is realistic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 bg-brand-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">
+        Solar installers: frequently asked questions
+      </h2>
+      <div class="space-y-6">
+        {installerFaqs.map((faq) => (
+          <div>
+            <h3 class="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+            <p class="text-brand-muted leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

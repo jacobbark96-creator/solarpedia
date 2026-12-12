@@ -191,6 +191,32 @@ const BestSolarInstallersCity: React.FC<{ citySlug?: string }> = ({ citySlug }) 
             </div>
 
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
+              <h2 className="text-2xl font-serif font-bold text-brand-navy mb-4">How to verify a solar installer in {city.name}</h2>
+              <p className="text-brand-muted leading-relaxed mb-6">
+                Before you shortlist anyone covering {city.name}, run through this quick verification checklist. It takes a few minutes and rules out most of the common problems.
+              </p>
+              <div className="space-y-4">
+                {[
+                  { step: 'Check the MCS number', text: 'Look the certification number up on the official MCS database and confirm it is current and covers solar PV.' },
+                  { step: 'Confirm postcode coverage', text: `Ask which parts of ${city.name} and which postcodes the installer actually covers, rather than assuming the whole city.` },
+                  { step: 'Ask who does the survey', text: 'The survey and the design should be done by the installer you are hiring, not passed to an unseen subcontractor.' },
+                  { step: 'Request local references', text: `Ask for two or three recent ${city.name} installations you can review or, ideally, visit.` },
+                  { step: 'Check guarantees and insurance', text: 'Confirm workmanship warranty length, insurance-backed guarantees, and what happens if the company ceases trading.' },
+                ].map((item) => (
+                  <div key={item.step} className="flex gap-4">
+                    <div className="h-10 w-10 rounded-xl bg-brand-white border border-brand-accent flex items-center justify-center flex-shrink-0">
+                      <ShieldCheck className="h-5 w-5 text-brand-green" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-brand-navy mb-1">{item.step}</h3>
+                      <p className="text-sm text-brand-muted leading-relaxed">{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
               <h2 className="text-2xl font-serif font-bold text-brand-navy mb-4">Get quotes in {city.name}</h2>
               <p className="text-brand-muted leading-relaxed mb-6">
                 Compare pricing from vetted partners covering your postcode.

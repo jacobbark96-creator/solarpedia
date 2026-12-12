@@ -1,21 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SystemSizeEstimator from '../../components/pages/tools/SystemSizeEstimator';
-import { buildAbsoluteUrl, createBreadcrumbSchema } from '../../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema } from '../../lib/seo';
 
 const title = "Solar System Size Estimator UK | Solarpedia";
 const description = "Calculate how many solar panels you need based on your electricity bill, roof space, and energy usage in the UK.";
 const url = buildAbsoluteUrl('/tools/system-size');
 
 const schema = [
+  createSoftwareApplicationSchema({
+    name: 'Solarpedia Solar System Size Estimator',
+    description: 'Calculate how many solar panels are needed based on electricity bill, roof space and energy usage in the UK.',
+    path: '/tools/system-size',
+  }),
   createBreadcrumbSchema([
-    { name: 'Home', item: buildAbsoluteUrl('/') },
-    { name: 'Tools', item: buildAbsoluteUrl('/tools') },
-    { name: 'System Size Estimator', item: url }
-  ])
+    { name: 'Home', path: '/' },
+    { name: 'Tools', path: '/tools' },
+    { name: 'System Size Estimator', path: '/tools/system-size' },
+  ]),
 ];
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout title={title} description={description} schema={schema} canonical={url}>
   <SystemSizeEstimator client:load />
 </BaseLayout>

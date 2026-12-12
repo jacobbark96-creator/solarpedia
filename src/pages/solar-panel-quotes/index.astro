@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SolarPanelQuotes from '../../components/pages/SolarPanelQuotes';
 import {
+  buildAbsoluteUrl,
   createBreadcrumbSchema,
   createCollectionPageSchema,
   createServiceSchema,
@@ -36,7 +37,7 @@ const schema = [
   image={seo.image}
   keywords={seo.keywords}
   schema={schema}
-  canonical={`https://solarpedia.co.uk${seo.path}`}
+  canonical={buildAbsoluteUrl(seo.path)}
 >
   <SolarPanelQuotes client:load />
 </BaseLayout>

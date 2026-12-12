@@ -1,21 +1,120 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EVChargingCalculator from '../../components/pages/tools/EVChargingCalculator';
-import { buildAbsoluteUrl, createBreadcrumbSchema } from '../../lib/seo';
+import {
+  buildAbsoluteUrl,
+  createBreadcrumbSchema,
+  createSoftwareApplicationSchema,
+  createFAQSchema,
+} from '../../lib/seo';
 
-const title = "EV Charging Solar Calculator UK | Solarpedia";
-const description = "Calculate how much you can save by charging your electric vehicle from solar panels versus the grid on standard and EV tariffs.";
+const title = "EV Charging Cost Calculator UK | Cost of Charging an Electric Car at Home | Solarpedia";
+const description = "Use our EV charging cost calculator to work out the cost of charging an electric car at home in the UK, and how much you could save by charging from solar panels instead of the grid.";
+const keywords =
+  "ev charging cost calculator, cost of charging electric car at home calculator, electric car charging cost calculator uk, ev charging solar calculator, home ev charging cost uk, solar ev charging savings";
 const url = buildAbsoluteUrl('/tools/ev-charging');
 
+const evFaqs = [
+  {
+    question: 'How much does it cost to charge an electric car at home in the UK?',
+    answer:
+      'At a typical UK electricity price of around 24-27p per kWh, a full charge of a 60 kWh EV battery costs roughly £15-£16. That works out at around 6-7p per mile for a car averaging 3.5-4 miles per kWh. Charging from solar instead of the grid can cut that to about 2p per mile.',
+  },
+  {
+    question: 'How do I use an EV charging cost calculator?',
+    answer:
+      'Enter your EV battery size, your average daily or weekly mileage, your electricity unit rate, and your solar system size. The calculator then estimates the cost of charging from the grid versus from solar, and shows your potential annual saving.',
+  },
+  {
+    question: 'Is it cheaper to charge an EV at night on an EV tariff?',
+    answer:
+      'Yes. Dedicated EV tariffs offer off-peak rates as low as 7-9p per kWh overnight. However, charging from your own solar generation during the day is effectively free once the system is installed, which is why solar plus an EV tariff is the lowest-cost combination.',
+  },
+  {
+    question: 'Can I charge my electric car directly from solar panels?',
+    answer:
+      'Yes. A solar-compatible EV charger can divert surplus generation into your car instead of exporting it. Without that, or a home battery, you simply charge from the grid and benefit from lowering your overall imported energy.',
+  },
+  {
+    question: 'How many solar panels do I need to charge an EV?',
+    answer:
+      'A typical UK home needs roughly 4-8 kWp of solar to offset a meaningful share of an EV’s annual charging demand, depending on annual mileage. The calculator above shows how solar cover changes with system size and usage.',
+  },
+];
+
 const schema = [
+  createSoftwareApplicationSchema({
+    name: 'Solarpedia EV Charging Cost Calculator',
+    description:
+      'Calculate the cost of charging an electric car at home in the UK and the savings available by charging from solar panels.',
+    path: '/tools/ev-charging',
+  }),
+  createFAQSchema(evFaqs),
   createBreadcrumbSchema([
-    { name: 'Home', item: buildAbsoluteUrl('/') },
-    { name: 'Tools', item: buildAbsoluteUrl('/tools') },
-    { name: 'EV Charging Calculator', item: url }
-  ])
+    { name: 'Home', path: '/' },
+    { name: 'Tools', path: '/tools' },
+    { name: 'EV Charging Calculator', path: '/tools/ev-charging' },
+  ]),
 ];
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  schema={schema}
+  canonical={url}
+>
   <EVChargingCalculator client:load />
+
+  <section class="py-20 bg-brand-white border-t border-brand-accent">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">
+        The cost of charging an electric car at home
+      </h2>
+      <div class="prose prose-lg text-brand-navy/80">
+        <p>
+          The cost of charging an electric car at home depends on three things: the size of your battery, how
+          efficient the car is, and the price you pay per unit of electricity. A simple way to think about it is
+          cost per mile. At the standard UK rate of around 24-27p per kWh, most electric cars cost roughly 6-7p
+          per mile to run. That is already far cheaper than petrol or diesel, but charging from solar can take it
+          to around 2p per mile.
+        </p>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">
+          How to use the electric car charging cost calculator
+        </h3>
+        <ul class="list-disc pl-6 mb-6">
+          <li><strong>Battery size and mileage:</strong> these set your annual charging demand in kWh.</li>
+          <li><strong>Electricity unit rate:</strong> use your current rate, or your off-peak EV tariff rate, for the most accurate estimate.</li>
+          <li><strong>Solar system size:</strong> the calculator estimates how much of your charging demand solar can cover.</li>
+          <li><strong>Charging pattern:</strong> daytime charging captures more free solar energy than overnight charging.</li>
+        </ul>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">
+          Grid vs solar vs EV tariff: which is cheapest?
+        </h3>
+        <p>
+          The lowest-cost approach for most UK drivers is a combination: charge on a cheap off-peak EV tariff when
+          solar is not available, and channel surplus solar generation into the car during the day. This calculator
+          helps you quantify that gap so you can decide whether a solar-compatible EV charger or a home battery is
+          worth adding.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 bg-brand-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">
+        EV charging cost: frequently asked questions
+      </h2>
+      <div class="space-y-6">
+        {evFaqs.map((faq) => (
+          <div>
+            <h3 class="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+            <p class="text-brand-muted leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

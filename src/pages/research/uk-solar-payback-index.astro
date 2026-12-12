@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UK_REGIONS_DATA, NATIONAL_AVERAGES, DATA_SOURCES } from '../../data/mockData';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createFAQSchema } from '../../lib/seo';
+
+const title = 'UK Solar Payback Index: Regional Solar ROI Data | Solarpedia';
+const description =
+  'The Solarpedia UK Solar Payback Index ranks every UK region by solar payback period, average annual saving and return on investment, based on install cost, sunlight hours and current energy prices.';
+const keywords =
+  'uk solar payback index, solar payback period uk, best region for solar uk, solar roi by region, solar panel payback data, solar savings by region uk';
+const path = '/research/uk-solar-payback-index';
+const url = buildAbsoluteUrl(path);
+
+const updated = new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+
+const regions = Object.values(UK_REGIONS_DATA).sort(
+  (a, b) => a.paybackPeriodYears - b.paybackPeriodYears
+);
+
+const best = regions[0];
+const worst = regions[regions.length - 1];
+const fastest = regions
+  .slice(0, 3)
+  .map((r) => r.region)
+  .join(', ');
+
+const paybackFaqs = [
+  {
+    question: 'What is a good solar payback period in the UK?',
+    answer:
+      'A payback period of 8-10 years is typical for a well-sited UK solar installation. Anything under 8 years is strong, while periods above 11 years usually reflect lower sunlight hours, higher install costs, or smaller systems.',
+  },
+  {
+    question: 'Which UK region has the best solar payback?',
+    answer: `On our index, the South West has the fastest payback at around ${best.paybackPeriodYears} years, followed by the South East and East of England. Scotland has the slowest at around ${worst.paybackPeriodYears} years.`,
+  },
+  {
+    question: 'Why does solar payback vary between regions?',
+    answer:
+      'Payback depends on three main variables: annual sunlight hours, local install costs, and how much of your usage you can shift to daytime generation. Regions with more sunlight and competitive install costs recover their investment faster.',
+  },
+  {
+    question: 'How often is the UK Solar Payback Index updated?',
+    answer:
+      'The index reflects the latest install cost, irradiance and energy price data available to Solarpedia and is reviewed as Ofgem price caps and installation costs change. The current edition is dated within the page.',
+  },
+  {
+    question: 'Can I cite the UK Solar Payback Index?',
+    answer:
+      'Yes. You are welcome to cite or reference the Solarpedia UK Solar Payback Index with a link back to this page. Suggested attribution text is provided in the "Cite this data" section below.',
+  },
+];
+
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Solarpedia UK Solar Payback Index',
+  description:
+    'Regional dataset of average UK solar installation costs, annual savings, payback periods and ROI used to rank the best regions for solar in the UK.',
+  url,
+  creator: {
+    '@type': 'Organization',
+    name: 'Solarpedia UK',
+    url: 'https://solarpedia.co.uk',
+  },
+  license: 'https://solarpedia.co.uk/legal/terms',
+  isAccessibleForFree: true,
+  temporalCoverage: '2026',
+  spatialCoverage: {
+    '@type': 'Place',
+    name: 'United Kingdom',
+  },
+  variableMeasured: [
+    'Average installation cost',
+    'Average annual bill saving',
+    'Payback period (years)',
+    'Return on investment (%)',
+  ],
+  measurementTechnique: 'Modelled from install cost surveys, Met Office irradiance data and Ofgem price cap data.',
+};
+
+const schema = [
+  datasetSchema,
+  createFAQSchema(paybackFaqs),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'UK Solar Payback Index', path },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  schema={schema}
+  canonical={url}
+>
+  <div class="bg-brand-white">
+    <header class="bg-brand-navy text-white py-20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-yellow mb-4">
+          Solarpedia Research
+        </p>
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-6">UK Solar Payback Index</h1>
+        <p class="text-lg text-brand-accent max-w-3xl leading-relaxed">
+          Every UK region ranked by solar payback period, average annual saving and return on investment.
+          Use this index to see where solar pays back fastest and why the gap between regions is smaller than
+          most people expect.
+        </p>
+        <p class="text-sm text-brand-accent/80 mt-6">Last updated: {updated}</p>
+      </div>
+    </header>
+
+    <section class="py-16 border-b border-brand-accent">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">Key findings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white border border-brand-accent rounded-2xl p-6">
+            <p class="text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Fastest payback</p>
+            <p class="text-2xl font-serif font-bold text-brand-navy">{best.region}</p>
+            <p class="text-sm text-brand-muted mt-1">{best.paybackPeriodYears} years · {best.roiPercentage}% ROI</p>
+          </div>
+          <div class="bg-white border border-brand-accent rounded-2xl p-6">
+            <p class="text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Slowest payback</p>
+            <p class="text-2xl font-serif font-bold text-brand-navy">{worst.region}</p>
+            <p class="text-sm text-brand-muted mt-1">{worst.paybackPeriodYears} years · {worst.roiPercentage}% ROI</p>
+          </div>
+          <div class="bg-white border border-brand-accent rounded-2xl p-6">
+            <p class="text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">National average</p>
+            <p class="text-2xl font-serif font-bold text-brand-navy">{NATIONAL_AVERAGES.paybackPeriod} years</p>
+            <p class="text-sm text-brand-muted mt-1">£{NATIONAL_AVERAGES.annualSavings} avg annual saving</p>
+          </div>
+        </div>
+        <ul class="list-disc pl-6 text-brand-navy/80 text-lg space-y-2">
+          <li>The fastest payback regions are <strong>{fastest}</strong>, all recovering their cost in under 9 years.</li>
+          <li>Even the slowest region, {worst.region}, reaches payback in around {worst.paybackPeriodYears} years, within the 25-year panel lifespan.</li>
+          <li>Install cost and sunlight hours move together: sunnier regions tend to justify a slightly higher install cost with materially higher savings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="py-16 border-b border-brand-accent">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">Solar payback by UK region</h2>
+        <p class="text-brand-muted mb-8">Ranked from fastest to slowest payback.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-brand-accent">
+                <th class="py-3 pr-4 text-[10px] font-bold uppercase tracking-wider text-brand-muted">Rank</th>
+                <th class="py-3 pr-4 text-[10px] font-bold uppercase tracking-wider text-brand-muted">Region</th>
+                <th class="py-3 pr-4 text-[10px] font-bold uppercase tracking-wider text-brand-muted">Avg install cost (4kWp)</th>
+                <th class="py-3 pr-4 text-[10px] font-bold uppercase tracking-wider text-brand-muted">Avg annual saving</th>
+                <th class="py-3 pr-4 text-[10px] font-bold uppercase tracking-wider text-brand-muted">Payback</th>
+                <th class="py-3 text-[10px] font-bold uppercase tracking-wider text-brand-muted">ROI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {regions.map((region, index) => (
+                <tr class="border-b border-brand-accent/60">
+                  <td class="py-3 pr-4 font-bold text-brand-navy">{index + 1}</td>
+                  <td class="py-3 pr-4 font-bold text-brand-navy">{region.region}</td>
+                  <td class="py-3 pr-4 text-brand-muted">£{region.avgInstallCost.toLocaleString()}</td>
+                  <td class="py-3 pr-4 text-brand-muted">£{region.avgBillSavings}</td>
+                  <td class="py-3 pr-4 text-brand-green font-bold">{region.paybackPeriodYears} yrs</td>
+                  <td class="py-3 text-brand-muted">{region.roiPercentage}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 border-b border-brand-accent">
+      <div class="max-w-5xl mx-auto px-4 prose prose-lg text-brand-navy/80">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">Methodology</h2>
+        <p>
+          Each regional payback figure combines a modelled average 4kWp installation cost with an estimate of
+          annual electricity bill savings, based on regional sunlight hours and current UK energy prices. Payback
+          is the number of years of savings required to recover the upfront cost, before any Smart Export
+          Guarantee income.
+        </p>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">Data sources</h3>
+        <ul class="list-disc pl-6">
+          <li><strong>Pricing:</strong> {DATA_SOURCES.pricing}.</li>
+          <li><strong>Irradiance:</strong> {DATA_SOURCES.irradiance}.</li>
+          <li><strong>Savings:</strong> {DATA_SOURCES.savings}.</li>
+        </ul>
+        <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">Limitations</h3>
+        <p>
+          Regional averages smooth over significant local variation. Roof orientation, shading, system size and how
+          much of your usage you shift to daytime generation can move your own payback period by several years.
+          Treat this index as a benchmark, then use the
+          <a href="/solar-payback-calculator" class="text-brand-green font-bold hover:underline">solar payback calculator</a>
+          for a personalised estimate.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 border-b border-brand-accent">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">Cite this data</h2>
+        <p class="text-brand-muted mb-6">
+          Journalists, installers and researchers are welcome to cite this index. Please link back to this page.
+        </p>
+        <pre class="bg-brand-navy text-brand-accent rounded-2xl p-6 overflow-x-auto text-sm leading-relaxed"><code>{`Solarpedia, "UK Solar Payback Index" (${updated}),
+https://solarpedia.co.uk${path}`}</code></pre>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">UK solar payback: frequently asked questions</h2>
+        <div class="space-y-6">
+          {paybackFaqs.map((faq) => (
+            <div>
+              <h3 class="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+              <p class="text-brand-muted leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

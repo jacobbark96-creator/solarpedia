@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { createBreadcrumbSchema, createArticleSchema } from '../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createArticleSchema } from '../lib/seo';
 
 const title = 'Solar Battery Storage Cost UK (2024 Guide) | Solarpedia';
 const description = 'How much does a solar battery cost in the UK? Discover average prices, ROI, and whether battery storage is worth the investment.';
@@ -27,7 +27,7 @@ const schema = [
   description={description}
   keywords={keywords}
   schema={schema}
-  canonical={`https://solarpedia.co.uk${path}`}
+  canonical={buildAbsoluteUrl(path)}
 >
   <div class="bg-brand-white pt-24 pb-20">
     <article class="max-w-4xl mx-auto px-4">

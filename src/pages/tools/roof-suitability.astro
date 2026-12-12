@@ -1,21 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RoofSuitabilityChecker from '../../components/pages/tools/RoofSuitabilityChecker';
-import { buildAbsoluteUrl, createBreadcrumbSchema } from '../../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema } from '../../lib/seo';
 
 const title = "Solar Roof Suitability Checker UK | Solarpedia";
 const description = "Check if your UK roof is suitable for solar panels based on direction, pitch, and shading.";
 const url = buildAbsoluteUrl('/tools/roof-suitability');
 
 const schema = [
+  createSoftwareApplicationSchema({
+    name: 'Solarpedia Roof Suitability Checker',
+    description: 'Check if a UK roof is suitable for solar panels based on direction, pitch and shading.',
+    path: '/tools/roof-suitability',
+  }),
   createBreadcrumbSchema([
-    { name: 'Home', item: buildAbsoluteUrl('/') },
-    { name: 'Tools', item: buildAbsoluteUrl('/tools') },
-    { name: 'Roof Suitability Checker', item: url }
-  ])
+    { name: 'Home', path: '/' },
+    { name: 'Tools', path: '/tools' },
+    { name: 'Roof Suitability Checker', path: '/tools/roof-suitability' },
+  ]),
 ];
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout title={title} description={description} schema={schema} canonical={url}>
   <RoofSuitabilityChecker client:load />
 </BaseLayout>

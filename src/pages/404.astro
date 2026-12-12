@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildAbsoluteUrl } from '../lib/seo';
+
+const links = [
+  {
+    title: 'Solar savings wizard',
+    description: 'Get a personalised estimate of your solar potential, savings and payback period.',
+    href: '/wizard',
+  },
+  {
+    title: 'Solar panel quotes by city',
+    description: 'Compare local quote pages and postcode-led installer availability.',
+    href: '/solar-panel-quotes',
+  },
+  {
+    title: 'MCS-certified installer directory',
+    description: 'Search publicly listed MCS-certified solar installers across the UK.',
+    href: '/installers',
+  },
+  {
+    title: 'Education hub',
+    description: 'Independent UK solar guides on costs, batteries, export tariffs and more.',
+    href: '/education',
+  },
+];
+---
+
+<BaseLayout
+  title="Page not found | Solarpedia"
+  description="The page you were looking for could not be found. Explore Solarpedia's solar calculators, installer directory and UK solar guides instead."
+  canonical={buildAbsoluteUrl('/404')}
+  noindex={true}
+>
+  <div class="bg-brand-white py-20 min-h-[60vh]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted mb-3">Error 404</p>
+      <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-navy mb-6">This page could not be found</h1>
+      <p class="text-lg text-brand-muted leading-relaxed mb-10">
+        The link may be broken or the page may have moved. Use one of the destinations below to keep exploring
+        independent UK solar data and tools.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="block rounded-[1.5rem] border border-brand-accent bg-white p-6 hover:border-brand-navy transition-colors"
+          >
+            <h2 class="text-lg font-serif font-bold text-brand-navy mb-2">{link.title}</h2>
+            <p class="text-sm text-brand-muted leading-relaxed">{link.description}</p>
+          </a>
+        ))}
+      </div>
+
+      <a
+        href="/"
+        class="mt-10 inline-block bg-brand-navy text-white px-8 py-4 rounded-full font-bold text-base hover:shadow-2xl hover:-translate-y-0.5 transition-all"
+      >
+        Back to home
+      </a>
+    </div>
+  </div>
+</BaseLayout>

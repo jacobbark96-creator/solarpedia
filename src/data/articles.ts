@@ -76,7 +76,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
     date: `${currentMonth} ${currentYear}`,
     authorId: 'solarpedia-team',
     readTime: '8 min read',
-    aiSummary: 'Yes, for most unshaded South, East, or West-facing roofs. High energy prices (around 26.11p/kWh) and export tariffs (up to 15p/kWh) make it viable. Pairing with a battery can increase self-consumption from 40% to 75%.',
+    aiSummary: 'Yes, for most unshaded South, East, or West-facing roofs. High energy prices (around 24.67p/kWh) and export tariffs (up to 15p/kWh) make it viable. Pairing with a battery can increase self-consumption from 40% to 75%.',
     widget: 'RoofSuitability',
     content: `
       <p>The short answer is: for most homeowners with an unshaded South, East, or West-facing roof, yes.</p>
@@ -90,13 +90,14 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
       </div>
 
       <h2>The Financial Reality of ${currentYear}</h2>
-      <p>Energy prices remain historically high. With the latest Ofgem price cap at ~26.11p/kWh, every unit of electricity you generate and use yourself is a direct saving. Additionally, the Smart Export Guarantee (SEG) allows you to sell excess energy back to the grid, often at rates around 15p/kWh.</p>
+      <p>Energy prices remain historically high. With the latest Ofgem price cap at ~24.67p/kWh, every unit of electricity you generate and use yourself is a direct saving. Additionally, the Smart Export Guarantee (SEG) allows you to sell excess energy back to the grid, often at rates around 15p/kWh.</p>
       <h2>The Role of Battery Storage</h2>
       <p>In ${currentYear}, pairing solar with a battery is more popular than ever. It allows you to store the energy generated during the day for use during peak evening hours, pushing self-consumption rates from around 40% to over 75%.</p>
     `
   },
   'seg-explained': {
     title: 'The Smart Export Guarantee (SEG) Explained',
+    description: 'SEG explained: what the Smart Export Guarantee means, how SEG tariffs and EDF SEG rates compare, and how to qualify for UK solar export payments.',
     category: 'Finance',
     date: `${currentMonth} ${currentYear}`,
     authorId: 'solarpedia-team',
@@ -105,13 +106,51 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
     widget: 'ExportTariff',
     content: `
       <h2>What is the SEG?</h2>
-      <p>The Smart Export Guarantee (SEG) is a government-backed initiative that requires large energy suppliers to pay you for the renewable electricity you export to the National Grid.</p>
-      
+      <p>The Smart Export Guarantee (SEG) is a government-backed initiative that requires large energy suppliers to pay you for the renewable electricity you export to the National Grid. It replaced the old Feed-in Tariff and, since 1 January 2020, has been the main route for UK solar owners to earn money from surplus generation.</p>
+
+      <h2>What does SEG mean?</h2>
+      <p>SEG simply stands for the <strong>Smart Export Guarantee</strong>. In practice "SEG" means two things: an obligation on large suppliers (those with more than 150,000 customers) to pay you for exported solar power, and the export tariff itself. If you have seen people ask "what is SEG?" or "seg means what?", the short answer is that it is the scheme that turns your excess solar electricity into a small, ongoing income instead of free power handed to the grid.</p>
+
+      <h2>What is a SEG tariff?</h2>
+      <p>A SEG tariff is the per-kilowatt-hour (kWh) rate a supplier pays you for exported electricity. There is no fixed statutory minimum rate, so SEG tariffs range from roughly <strong>1p to 15p per kWh</strong>. Because the scheme is competitive, comparing SEG tariffs — rather than accepting your current supplier's default — is where most of the value is won.</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-left text-sm border border-brand-accent rounded-2xl overflow-hidden">
+          <thead class="bg-brand-white">
+            <tr>
+              <th class="p-3 font-bold text-brand-navy border-b border-brand-accent">SEG tariff type</th>
+              <th class="p-3 font-bold text-brand-navy border-b border-brand-accent">How it pays</th>
+              <th class="p-3 font-bold text-brand-navy border-b border-brand-accent">Best suited to</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-muted">
+            <tr>
+              <td class="p-3 border-b border-brand-accent font-bold text-brand-navy">Flat export rate</td>
+              <td class="p-3 border-b border-brand-accent">One fixed p/kWh rate for everything you export</td>
+              <td class="p-3 border-b border-brand-accent">Simple, predictable export income</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-accent font-bold text-brand-navy">Time-of-day rate</td>
+              <td class="p-3 border-b border-brand-accent">Higher rate during peak and late-afternoon windows</td>
+              <td class="p-3 border-b border-brand-accent">Homes with a battery that can export later</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-brand-navy">Bundled import + export</td>
+              <td class="p-3">SEG paid as part of a combined import and export deal</td>
+              <td class="p-3">Households willing to switch supplier for a higher export rate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>EDF SEG and other supplier tariffs</h2>
+      <p>EDF is one of the large suppliers required to offer a SEG tariff, alongside British Gas, E.ON, Octopus Energy, OVO and others. Because each supplier sets its own rates — and can change them — an EDF SEG rate that looks competitive today can be overtaken by a rival next quarter. Treat any single supplier's figure as a starting point, check whether the tariff requires you to also buy your electricity from them, and confirm the current published rate before you commit.</p>
+
       <h2>How much can you earn?</h2>
-      <p>Tariffs vary wildly between suppliers. In 2026, the best rates offer up to 15p per kWh, while the lowest offer barely 1p. It is crucial to shop around. If you combine your solar with a specific energy provider's EV or battery tariff, you might even secure higher export rates during specific times of the day.</p>
-      
-      <h2>How to apply</h2>
-      <p>To qualify, your installation must be MCS certified, and you must have a smart meter capable of taking half-hourly readings. You do not have to buy your electricity from the same company that pays your SEG, though some companies offer better rates if you do.</p>
+      <p>Tariffs vary wildly between suppliers. The best rates currently offer up to 15p per kWh, while the lowest offer barely 1p. If you combine your solar with a specific energy provider's EV or battery tariff, you might even secure higher export rates during specific times of the day.</p>
+
+      <h2>How to apply for a SEG tariff</h2>
+      <p>To qualify, your installation must be MCS certified, and you must have a smart meter capable of taking half-hourly readings. You do not have to buy your electricity from the same company that pays your SEG, though some companies offer better rates if you do. Use the export tariff comparison tool below to see how the options stack up for your setup.</p>
     `
   },
   'solar-panel-installation-cost-uk': {
@@ -499,14 +538,14 @@ export const nextStepsBySlug: Record<string, { title: string; description: strin
       { title: 'Get solar and battery quotes', description: 'Request quotes that include modular or hybrid battery setups.', link: '/solar-panel-quotes', cta: 'Get quotes' },
     ],
     'commercial-solar-for-business-uk': [
-      { title: 'Get commercial solar quotes', description: 'Move directly into a business-focused quote flow for UK sites.', link: '/commercial-solar-quotes-uk', cta: 'Get commercial quotes' },
-      { title: 'Explore business solar', description: 'Read the commercial overview page covering ROI, sectors, and buying factors.', link: '/business', cta: 'Explore business solar' },
+      { title: 'Get commercial solar quotes', description: 'Move directly into a business-focused quote flow for UK sites.', link: '/commercial-solar/calculator', cta: 'Get commercial quotes' },
+      { title: 'Explore business solar', description: 'Read the commercial overview page covering ROI, sectors, and buying factors.', link: '/commercial-solar', cta: 'Explore business solar' },
       { title: 'Browse installers', description: 'Shortlist MCS-certified providers before requesting commercial proposals.', link: '/installers', cta: 'Browse installers' },
     ],
     'planning-permission-for-solar-uk': [
       { title: 'Find local installers', description: 'Speak to installers who can advise on surveys, compliance, and design constraints.', link: '/installers', cta: 'View installers' },
       { title: 'Compare city quote pages', description: 'Move into the quote journey once you understand likely restrictions.', link: '/solar-panel-quotes', cta: 'Compare quotes' },
-      { title: 'Read business solar guidance', description: 'Commercial sites often face added landlord, structural, and planning complexity.', link: '/business', cta: 'Read business solar guidance' },
+      { title: 'Read business solar guidance', description: 'Commercial sites often face added landlord, structural, and planning complexity.', link: '/commercial-solar', cta: 'Read business solar guidance' },
     ],
     'solar-battery-sizing-guide': [
       { title: 'Battery ROI Calculator', description: 'See how adding a 5kWh or 10kWh battery changes your self-consumption and payback period.', link: '/tools/battery-roi', cta: 'Calculate ROI' },

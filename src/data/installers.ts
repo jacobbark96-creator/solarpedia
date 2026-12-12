@@ -32,7 +32,7 @@ export const INSTALLERS_DB: Installer[] = [
     coverage: ['birmingham', 'leicester', 'nottingham'],
     specialties: ['Residential', 'Roof Repairs'],
     description: 'Vetted local installer with over 15 years experience in MCS-certified rooftop solar installations.',
-    logo: 'https://images.unsplash.com/photo-1542744094-3a31f2f72310?auto=format&fit=crop&w=128&q=80',
+    logo: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=128&q=80',
   },
   {
     id: 'scottish-solar-hub',

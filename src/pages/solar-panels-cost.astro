@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { createBreadcrumbSchema, createArticleSchema } from '../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createArticleSchema } from '../lib/seo';
 
 const title = 'Solar Panels Cost UK (2024 Guide & Prices) | Solarpedia';
 const description = 'How much do solar panels cost in the UK? Discover the average prices for 4kW to 10kW systems, installation costs, and expected savings.';
@@ -27,7 +27,7 @@ const schema = [
   description={description}
   keywords={keywords}
   schema={schema}
-  canonical={`https://solarpedia.co.uk${path}`}
+  canonical={buildAbsoluteUrl(path)}
 >
   <div class="bg-brand-white pt-24 pb-20">
     <article class="max-w-4xl mx-auto px-4">

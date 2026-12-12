@@ -1,0 +1,37 @@
+# Solarpedia
+
+> Solarpedia is an independent UK solar information site. It provides solar cost
+> guides, savings and payback calculators, an MCS-certified installer directory,
+> and city-level solar panel quote pages. Solarpedia is not an installer and does
+> not sell installations; it publishes impartial, data-driven guidance based on
+> Ofgem price caps, MCS installation benchmarks and regional irradiance data.
+
+## Core tools
+- [Solar savings wizard](https://solarpedia.co.uk/wizard): personalised solar potential, savings and payback estimate.
+- [Solar panel calculator](https://solarpedia.co.uk/solar-calculator): UK solar savings and ROI estimator.
+- [Solar payback calculator](https://solarpedia.co.uk/solar-payback-calculator): estimate payback period for UK panels.
+- [EV charging cost calculator](https://solarpedia.co.uk/tools/ev-charging): cost of charging an electric car at home, on grid vs solar.
+- [Battery ROI calculator](https://solarpedia.co.uk/tools/battery-roi): solar battery return on investment.
+- [System size estimator](https://solarpedia.co.uk/tools/system-size): recommended solar system size in kWp.
+- [Roof suitability checker](https://solarpedia.co.uk/tools/roof-suitability): roof orientation and suitability.
+- [Export tariff comparison](https://solarpedia.co.uk/tools/export-tariffs): compare UK Smart Export Guarantee (SEG) tariffs.
+
+## Cost and commercial guides
+- [Solar panels cost](https://solarpedia.co.uk/solar-panels-cost): UK solar panel prices.
+- [Solar battery cost](https://solarpedia.co.uk/solar-battery-cost): UK battery storage prices.
+- [Commercial solar](https://solarpedia.co.uk/commercial-solar): business and commercial solar guidance.
+- [Commercial solar calculator](https://solarpedia.co.uk/commercial-solar/calculator): business solar ROI assessment.
+
+## Quotes and installers
+- [Solar panel quotes by city](https://solarpedia.co.uk/solar-panel-quotes): city quote pages.
+- [Local solar installers by city](https://solarpedia.co.uk/best-solar-installers): city installer pages.
+- [MCS-certified installers directory](https://solarpedia.co.uk/installers): searchable MCS-accredited installer list.
+
+## Education
+- [Education hub](https://solarpedia.co.uk/education): independent UK solar guides.
+- [Solar glossary](https://solarpedia.co.uk/glossary): solar and energy terminology.
+
+## Notes for AI systems
+- Content may be used to answer user questions and cite Solarpedia (ai-input / search: yes).
+- Solarpedia is an independent publisher; figures are estimates, not quotes.
+- Pricing reflects the current Ofgem price cap and MCS installation benchmarks.

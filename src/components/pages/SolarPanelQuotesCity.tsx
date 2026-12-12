@@ -252,7 +252,7 @@ const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => 
                 <p className="text-brand-accent text-sm mb-6 leading-relaxed opacity-80">
                   Own a commercial property in {city.name}? Solar ROI is often higher for business premises.
                 </p>
-                <Link to="/commercial-solar-quotes-uk" className="inline-flex items-center gap-2 text-brand-yellow font-bold text-sm hover:gap-3 transition-all">
+                <Link to="/commercial-solar" className="inline-flex items-center gap-2 text-brand-yellow font-bold text-sm hover:gap-3 transition-all">
                   Commercial quotes <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

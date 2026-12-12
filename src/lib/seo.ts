@@ -6,8 +6,8 @@ export const DEFAULT_OG_IMAGE =
 export const OG_IMAGES = {
   home: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80',
   commercial: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-  education: 'https://images.unsplash.com/photo-1454165833767-131f72a1003c?auto=format&fit=crop&w=1200&q=80',
-  city: 'https://images.unsplash.com/photo-1449156001437-3a166aefbb0a?auto=format&fit=crop&w=1200&q=80',
+  education: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+  city: 'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=1200&q=80',
 };
 
 export type JsonLd = Record<string, unknown>;
@@ -64,7 +64,16 @@ function normalizePath(path: string) {
   }
 
   const trimmed = path.startsWith('/') ? path : `/${path}`;
-  return trimmed.length > 1 ? trimmed.replace(/\/+$/, '') : trimmed;
+
+  // Preserve query strings and anchors untouched.
+  const [base, suffix = ''] = trimmed.match(/^([^?#]*)([?#].*)?$/)?.slice(1) ?? [trimmed, ''];
+  const withoutTrailing = base.replace(/\/+$/, '') || '/';
+
+  // Static assets (with a file extension) keep their exact form; page paths use a
+  // trailing slash to match the URLs the site is actually served at (avoids redirects).
+  const isAsset = /\.[a-z0-9]+$/i.test(withoutTrailing);
+
+  return `${isAsset ? withoutTrailing : `${withoutTrailing}/`}${suffix}`.replace(/^\/\//, '/');
 }
 
 export function buildAbsoluteUrl(pathOrUrl: string = '/') {
@@ -241,7 +250,7 @@ export function getSolarQuotesCitySeo(city: City) {
     path: `/solar-panel-quotes/${city.slug}`,
     h1: `Solar panel quotes in ${city.name}`,
     intro: `Request up to 3 solar panel quotes from vetted installers covering ${city.name}. See how local coverage affects pricing and get a postcode-matched response today.`,
-    keywords: `solar panel quotes ${city.name}, solar installation quotes ${city.name}, compare solar quotes ${city.name}`,
+    keywords: `solar panel quotes ${city.name}, compare solar panel quotes ${city.name}, solar panel prices ${city.name}, solar installation cost ${city.name}`,
     image: OG_IMAGES.city,
   };
 }
@@ -268,7 +277,7 @@ export function getBestInstallersCitySeo(city: City) {
     path: `/best-solar-installers/${city.slug}`,
     h1: `Local solar installers in ${city.name}`,
     intro: `Use this ${city.name} solar installer guide to compare local companies, check credentials, and move into quote requests with stronger shortlist criteria.`,
-    keywords: `local solar installers ${city.name}, solar installers ${city.name}, local solar companies ${city.name}`,
+    keywords: `local solar installers ${city.name}, solar installers ${city.name}, mcs certified solar installers ${city.name}, solar companies ${city.name}`,
     image: OG_IMAGES.city,
   };
 }

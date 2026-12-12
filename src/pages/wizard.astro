@@ -1,11 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Wizard from '../components/pages/Wizard';
-import { createBreadcrumbSchema, createSoftwareApplicationSchema } from '../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema, createFAQSchema } from '../lib/seo';
 
-const title = 'Personalised Solar Assessment | Solarpedia';
-const description = 'Get a personalised estimate of your solar potential, potential savings and payback period.';
-const keywords = 'solar savings calculator UK, solar assessment UK, solar cost calculator UK, solar ROI calculator UK, commercial solar calculator';
+const title = 'Solar Wizard: Personalised UK Solar Assessment | Solarpedia';
+const description =
+  'Use the Solarpedia solar wizard for a personalised estimate of your solar potential, savings and payback period. Free, independent and based on UK data.';
+const keywords =
+  'solar wizard, solar assessment UK, solar savings calculator UK, solar cost calculator UK, solar ROI calculator UK';
+
+const wizardFaqs = [
+  {
+    question: 'What is the Solarpedia solar wizard?',
+    answer:
+      'The solar wizard is a free, step-by-step assessment that estimates how much solar your property could generate, how much you could save, and your likely payback period using UK energy prices and regional sunlight data.',
+  },
+  {
+    question: 'How long does the solar wizard take to complete?',
+    answer:
+      'Most users finish in around two minutes. It asks about your postcode, property type, roof, usage pattern and whether you want battery storage.',
+  },
+  {
+    question: 'Is the solar wizard free and independent?',
+    answer:
+      'Yes. The wizard is completely free and Solarpedia does not sell installations or take a cut from installer sales, so the estimate is designed to be impartial.',
+  },
+  {
+    question: 'What do I get at the end of the solar wizard?',
+    answer:
+      'You receive an indicative system size, estimated annual generation, projected savings and a payback estimate, plus the option to compare quotes from local MCS-certified installers.',
+  },
+];
 
 const schema = [
   createSoftwareApplicationSchema({
@@ -13,6 +38,7 @@ const schema = [
     description: 'Get a personalised estimate of your solar potential, potential savings and payback period.',
     path: '/wizard',
   }),
+  createFAQSchema(wizardFaqs),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Personalised Solar Assessment', path: '/wizard' },
@@ -20,12 +46,76 @@ const schema = [
 ];
 ---
 
-<BaseLayout 
+<BaseLayout
   title={title}
   description={description}
   keywords={keywords}
   schema={schema}
-  canonical="https://solarpedia.co.uk/wizard"
+  canonical={buildAbsoluteUrl('/wizard')}
 >
-  <Wizard client:only="react" />
+  <div class="bg-brand-white">
+    <h1 class="sr-only">Solar Wizard: Personalised UK Solar Assessment</h1>
+
+    <Wizard client:only="react" />
+
+    <section class="py-20 bg-brand-white border-t border-brand-accent">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">How the Solarpedia solar wizard works</h2>
+        <div class="prose prose-lg text-brand-navy/80">
+          <p>
+            The solar wizard walks you through the handful of details that actually change a solar estimate: where
+            the property is, how it is used, what the roof looks like, and whether battery storage is part of the
+            plan. Rather than a single best-case number, it returns a realistic projection grounded in current UK
+            electricity prices and regional solar generation.
+          </p>
+          <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">What the solar wizard factors in</h3>
+          <ul class="list-disc pl-6 mb-6">
+            <li><strong>Your postcode and region:</strong> solar generation varies across the UK, so the wizard adjusts output for your local sunlight hours.</li>
+            <li><strong>Property type and roof:</strong> roof area, orientation and shading determine how much of your energy demand solar can cover.</li>
+            <li><strong>Usage pattern:</strong> daytime consumption drives self-consumption, which is the biggest lever on savings.</li>
+            <li><strong>Battery storage:</strong> the wizard shows how adding a battery changes both upfront cost and payback period.</li>
+            <li><strong>Current energy prices:</strong> savings are modelled against up-to-date UK electricity pricing, including the Ofgem price cap.</li>
+          </ul>
+          <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">Why use an independent solar wizard?</h3>
+          <p>
+            Many online solar wizards are lead-generation funnels that inflate savings to encourage enquiries.
+            Solarpedia's solar wizard is built to give you a defensible starting point, so you can judge whether
+            solar is genuinely worth it for your property before you speak to installers.
+          </p>
+          <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">How your estimate is calculated</h3>
+          <p>
+            The wizard starts from your location and roof, then applies a standard solar yield for that part of the
+            UK (roughly 900–1,100 kWh per installed kWp of capacity per year, with Scotland and the far north at the
+            lower end and southern England at the upper end). It scales that yield to an indicative system size for
+            your roof, then splits the generation between self-consumption and export.
+          </p>
+          <p>
+            Savings are modelled using up-to-date UK electricity prices, including the Ofgem price cap, plus the
+            current Smart Export Guarantee (SEG) rates for exported units. Upfront cost is estimated from typical
+            installed prices per kWp, with battery storage added separately. Payback is the upfront cost divided by
+            annual savings, ignoring financing and assuming no major changes in energy prices.
+          </p>
+          <p>
+            The result is deliberately an <strong>indicative estimate, not a quote</strong>. Actual output, cost and
+            payback depend on your exact roof, shading, tariff and installer pricing, so treat the figures as a
+            starting point and confirm them with an MCS-certified installer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 bg-brand-white">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-brand-navy mb-6">Solar wizard: frequently asked questions</h2>
+        <div class="space-y-6">
+          {wizardFaqs.map((faq) => (
+            <div>
+              <h3 class="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+              <p class="text-brand-muted leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
