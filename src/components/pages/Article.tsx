@@ -19,6 +19,46 @@ const WidgetMap: Record<string, React.FC> = {
   ExportTariff: ExportTariffWidget,
 };
 
+// Contextual links from each guide to the most relevant cost pages and tools.
+const relatedGuidesByCategory: Record<string, { title: string; link: string }[]> = {
+  'Solar Panels': [
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+    { title: 'System size estimator', link: '/tools/system-size' },
+  ],
+  'Solar Batteries': [
+    { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
+    { title: 'Battery ROI calculator', link: '/tools/battery-roi' },
+  ],
+  'Costs & Financing': [
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+    { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
+  ],
+  'Export Tariffs': [
+    { title: 'Export tariff comparison tool', link: '/tools/export-tariffs' },
+    { title: 'The Smart Export Guarantee explained', link: '/education/article/seg-explained' },
+  ],
+  Finance: [
+    { title: 'Export tariff comparison tool', link: '/tools/export-tariffs' },
+    { title: 'The Smart Export Guarantee explained', link: '/education/article/seg-explained' },
+  ],
+  Analysis: [
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+    { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
+  ],
+  'Technical Guides': [
+    { title: 'Roof suitability checker', link: '/tools/roof-suitability' },
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+  ],
+  'Myths & Facts': [
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+    { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
+  ],
+  Commercial: [
+    { title: 'Commercial solar overview', link: '/commercial-solar' },
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+  ],
+};
+
 const Article: React.FC<{ slug?: string }> = ({ slug }) => {
   const article = slug ? ARTICLES_DB[slug] : null;
   const author = article ? AUTHORS[article.authorId] : null;
@@ -40,6 +80,11 @@ const Article: React.FC<{ slug?: string }> = ({ slug }) => {
     { title: 'Compare solar quotes', description: 'Browse city quote pages and move closer to live installer proposals.', link: '/solar-panel-quotes', cta: 'Compare quotes' },
     { title: 'Browse installers', description: 'Review MCS-certified installers and shortlist providers to contact.', link: '/installers', cta: 'Browse installers' },
   ];
+
+  const relatedGuides = (relatedGuidesByCategory[article?.category || ''] || [
+    { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
+    { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
+  ]).filter((guide) => guide.link !== articlePath);
 
   const articleFaqs = article ? [
     {
@@ -297,6 +342,24 @@ const Article: React.FC<{ slug?: string }> = ({ slug }) => {
               </Link>
             </div>
           </div>
+
+          {relatedGuides.length > 0 && (
+            <div className="mt-10 rounded-[2rem] border border-brand-accent bg-white p-8">
+              <h2 className="text-3xl font-serif font-bold text-brand-navy mb-6">Related guides</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.link}
+                    to={guide.link}
+                    className="rounded-[1.25rem] border border-brand-accent bg-brand-white p-5 hover:border-brand-navy transition-colors flex items-center justify-between gap-4 group"
+                  >
+                    <span className="font-serif font-bold text-brand-navy">{guide.title}</span>
+                    <ChevronRight className="h-5 w-5 text-brand-muted group-hover:text-brand-navy transition-colors flex-shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mt-10 rounded-[2rem] border border-brand-accent bg-white p-8">
             <h2 className="text-3xl font-serif font-bold text-brand-navy mb-6">Common questions</h2>

@@ -97,6 +97,14 @@ const articles = [
     category: 'Technical Guides',
     readTime: ARTICLES_DB['planning-permission-for-solar-uk'].readTime,
     image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    title: ARTICLES_DB['seg-explained'].title,
+    slug: 'seg-explained',
+    excerpt: 'What the Smart Export Guarantee means, how SEG tariffs compare, and how to qualify for UK solar export payments.',
+    category: 'Export Tariffs',
+    readTime: ARTICLES_DB['seg-explained'].readTime,
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80'
   }
 ];
 
@@ -193,6 +201,39 @@ const Education: React.FC = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Cost & pricing guides */}
+        <div className="mt-16">
+          <h2 className="text-3xl font-serif font-bold text-brand-navy mb-6">Cost &amp; pricing guides</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link
+              to="/solar-panels-cost"
+              className="bg-white rounded-3xl border border-brand-accent p-8 hover:border-brand-navy transition-colors group flex flex-col"
+            >
+              <Sun className="h-8 w-8 text-brand-navy mb-4 group-hover:text-brand-green transition-colors" />
+              <h3 className="text-xl font-serif font-bold text-brand-navy mb-3">How much do solar panels cost?</h3>
+              <p className="text-brand-muted text-sm leading-relaxed mb-6">
+                Average UK prices for 3kWp to 6kWp+ systems, what drives installation cost, and the current VAT rules.
+              </p>
+              <span className="text-brand-navy font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all w-fit mt-auto">
+                Read the cost guide <ChevronRight className="h-4 w-4" />
+              </span>
+            </Link>
+            <Link
+              to="/solar-battery-cost"
+              className="bg-white rounded-3xl border border-brand-accent p-8 hover:border-brand-navy transition-colors group flex flex-col"
+            >
+              <Battery className="h-8 w-8 text-brand-navy mb-4 group-hover:text-brand-green transition-colors" />
+              <h3 className="text-xl font-serif font-bold text-brand-navy mb-3">How much does a solar battery cost?</h3>
+              <p className="text-brand-muted text-sm leading-relaxed mb-6">
+                Battery prices by capacity, when storage is worth it, and how it works with time-of-use tariffs.
+              </p>
+              <span className="text-brand-navy font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all w-fit mt-auto">
+                Read the cost guide <ChevronRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
         </div>
 
         {/* Latest Updates & News Section */}
