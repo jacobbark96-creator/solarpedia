@@ -182,13 +182,16 @@ const Wizard: React.FC = () => {
         bill_url: data.billUploaded ? 'uploaded_securely' : null
       });
 
-      // Keep FormSubmit email as fallback/notification
-      await fetch('https://formsubmit.co/ajax/support@openlead.co.uk', {
+      // The FormSubmit email relay is a best-effort notification. It can be slow
+      // or unresponsive, so it must never block the redirect to /results — fire it
+      // in the background with keepalive so it survives the navigation.
+      void fetch('https://formsubmit.co/ajax/support@openlead.co.uk', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
+        keepalive: true,
         body: JSON.stringify({
           _subject: `Solar Lead (Score: ${finalScore}): ${data.name} (${data.postcode})`,
           Name: data.name,
@@ -214,7 +217,7 @@ const Wizard: React.FC = () => {
           'Page Views History': visitorData?.page_views ? JSON.stringify(visitorData.page_views) : 'No history',
           'First Seen': visitorData?.first_seen || 'Unknown',
         })
-      });
+      }).catch(() => {});
     } catch (error) {
       console.error('Failed to submit lead', error);
     } finally {
@@ -765,6 +768,13 @@ const Wizard: React.FC = () => {
                       </button>
                     ))}
                   </div>
+
+                  {submitting && (
+                    <div className="flex items-center justify-center gap-3 pt-2 text-brand-navy font-bold">
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-brand-navy" />
+                      Sending your assessment…
+                    </div>
+                  )}
 
                   <div className="mt-4 text-[10px] text-brand-muted leading-relaxed text-center px-4">
                     By submitting your assessment, you accept our Terms & Conditions and Privacy Policy.
