@@ -22,8 +22,21 @@ const getTitle = (id: string) => {
   }
 };
 
+const getDescription = (id: string) => {
+  switch (id) {
+    case 'privacy':
+      return 'How Solarpedia collects, uses and protects your personal data under UK GDPR, including your rights and how to contact us.';
+    case 'terms':
+      return "The terms and conditions for using Solarpedia's solar calculators, guides and quote services, including acceptable use and liability.";
+    case 'cookies':
+      return 'How Solarpedia uses cookies and similar technologies, the categories we set, and how you can control them in your browser.';
+    default:
+      return 'Legal information for Solarpedia, including our privacy policy, terms and conditions and cookie policy.';
+  }
+};
+
 const title = `${getTitle(documentId)} | Solarpedia`;
-const description = 'Read our legal documentation, privacy policy, and terms of service to understand how Solarpedia protects your data.';
+const description = getDescription(documentId);
 ---
 
 <BaseLayout
