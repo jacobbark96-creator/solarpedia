@@ -54,7 +54,9 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 text-brand-accent text-sm">
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4" />
-                <a href="mailto:hello@solarpedia.co.uk" className="hover:text-white transition-colors">hello@solarpedia.co.uk</a>
+                {/* email_off markers stop Cloudflare Email Address Obfuscation rewriting this
+                    mailto into a broken /cdn-cgi/l/email-protection link on Pages. */}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off--><a href="mailto:hello@solarpedia.co.uk" class="hover:text-white transition-colors">hello@solarpedia.co.uk</a><!--/email_off-->' }} />
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4" />

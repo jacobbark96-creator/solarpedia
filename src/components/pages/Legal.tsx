@@ -49,7 +49,8 @@ const Legal: React.FC<LegalProps> = ({ documentId }) => {
             </p>
 
             <p className="mt-12 text-sm">
-              For full legal inquiries, please contact our data protection officer at <a href="mailto:legal@solarpedia.co.uk" className="text-brand-green font-bold hover:underline">legal@solarpedia.co.uk</a>.
+              For full legal inquiries, please contact our data protection officer at{' '}
+              <span dangerouslySetInnerHTML={{ __html: '<!--email_off--><a href="mailto:legal@solarpedia.co.uk" class="text-brand-green font-bold hover:underline">legal@solarpedia.co.uk</a><!--/email_off-->' }} />.
             </p>
           </div>
         </div>
