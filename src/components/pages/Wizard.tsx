@@ -24,6 +24,10 @@ import { lookupPropertyRoofEstimate } from '../../lib/propertyLookup';
 import { trackFormSubmission, getVisitorData, trackWizardStep } from '../../lib/tracking';
 import { NATIONAL_AVERAGES, UK_REGIONS_DATA } from '../../data/mockData';
 
+// Web3Forms access key for lead-notification emails. It is safe to keep in
+// client-side code — it only routes submissions to the linked inbox.
+const WEB3FORMS_ACCESS_KEY = 'e6bbf406-90d1-4601-a058-d89dcbc4f0ad';
+
 const steps = [
   { id: 1, title: 'Location' },
   { id: 2, title: 'Property' },
@@ -182,10 +186,10 @@ const Wizard: React.FC = () => {
         bill_url: data.billUploaded ? 'uploaded_securely' : null
       });
 
-      // The FormSubmit email relay is a best-effort notification. It can be slow
-      // or unresponsive, so it must never block the redirect to /results — fire it
-      // in the background with keepalive so it survives the navigation.
-      void fetch('https://formsubmit.co/ajax/support@openlead.co.uk', {
+      // Email notification is best-effort: it must never block the redirect to
+      // /results, so fire it in the background with keepalive. Web3Forms responds
+      // quickly and reliably, unlike the formsubmit.co relay it replaces.
+      void fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -193,7 +197,10 @@ const Wizard: React.FC = () => {
         },
         keepalive: true,
         body: JSON.stringify({
-          _subject: `Solar Lead (Score: ${finalScore}): ${data.name} (${data.postcode})`,
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Solar Lead (Score: ${finalScore}): ${data.name} (${data.postcode})`,
+          from_name: 'Solarpedia Savings Wizard',
+          replyto: data.email,
           Name: data.name,
           Email: data.email,
           Phone: data.phone,
