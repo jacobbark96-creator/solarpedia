@@ -27,4 +27,7 @@ export default defineConfig({
   ],
   site: 'https://solarpedia.co.uk',
   output: 'static',
+  // Match how Cloudflare Pages serves the site (directory URLs end in a slash).
+  // Keeps Astro's URLs/canonicals consistent so links never trigger a 308 redirect.
+  trailingSlash: 'always',
 });

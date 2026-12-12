@@ -86,7 +86,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
           <h3 class="!mt-0 !mb-1 text-lg font-bold text-brand-navy">Want to see your own numbers?</h3>
           <p class="!my-0 text-sm text-brand-muted">Use our free tool to estimate your roof's savings.</p>
         </div>
-        <a href="/wizard" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Check Savings</a>
+        <a href="/wizard/" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Check Savings</a>
       </div>
 
       <h2>The Financial Reality of ${currentYear}</h2>
@@ -171,7 +171,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
           <h3 class="!mt-0 !mb-1 text-lg font-bold text-brand-navy">Compare live installation prices</h3>
           <p class="!my-0 text-sm text-brand-muted">Get up to 3 local quotes tailored to your postcode.</p>
         </div>
-        <a href="/solar-panel-quotes" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Compare Quotes</a>
+        <a href="/solar-panel-quotes/" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Compare Quotes</a>
       </div>
 
       <h2>What actually drives system cost?</h2>
@@ -274,7 +274,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
           <h3 class="!mt-0 !mb-1 text-lg font-bold text-brand-navy">Calculate your ideal battery size</h3>
           <p class="!my-0 text-sm text-brand-muted">Use our wizard to model different battery capacities against your bills.</p>
         </div>
-        <a href="/wizard" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Model Battery Savings</a>
+        <a href="/wizard/" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Model Battery Savings</a>
       </div>
 
       <h2>Standard sizing recommendations for UK homes</h2>
@@ -399,7 +399,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
           <h3 class="!mt-0 !mb-1 text-lg font-bold text-brand-navy">Ready to calculate your export income?</h3>
           <p class="!my-0 text-sm text-brand-muted">Model how different tariffs impact your payback period.</p>
         </div>
-        <a href="/wizard" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Calculate Payback</a>
+        <a href="/wizard/" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Calculate Payback</a>
       </div>
 
       <h3>1. Outgoing Octopus (Fixed)</h3>
