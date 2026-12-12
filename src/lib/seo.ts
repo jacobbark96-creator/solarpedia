@@ -42,12 +42,6 @@ type CollectionSchemaInput = {
   about?: string;
 };
 
-type SoftwareApplicationSchemaInput = {
-  name: string;
-  description: string;
-  path: string;
-};
-
 type FAQSchemaInput = {
   question: string;
   answer: string;
@@ -188,28 +182,6 @@ export function createCollectionPageSchema({
     url: buildAbsoluteUrl(path),
     about,
     isPartOf: buildAbsoluteUrl('/'),
-  };
-}
-
-export function createSoftwareApplicationSchema({
-  name,
-  description,
-  path,
-}: SoftwareApplicationSchemaInput): JsonLd {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name,
-    description,
-    applicationCategory: 'FinanceApplication',
-    operatingSystem: 'Web',
-    url: buildAbsoluteUrl(path),
-    publisher: createOrganizationSchema(),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'GBP',
-    },
   };
 }
 

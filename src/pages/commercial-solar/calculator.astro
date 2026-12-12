@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Wizard from '../../components/pages/Wizard';
-import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema } from '../../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema } from '../../lib/seo';
 
 const title = 'Commercial Solar Calculator: Business ROI Assessment | Solarpedia';
 const description = 'Calculate your commercial solar ROI, payback period, and generation potential. Free independent assessment for UK businesses, factories and farms.';
@@ -9,11 +9,6 @@ const keywords = 'commercial solar calculator, business solar calculator, commer
 const path = '/commercial-solar/calculator';
 
 const schema = [
-  createSoftwareApplicationSchema({
-    name: 'Solarpedia Commercial Solar Calculator',
-    description: 'Calculate commercial solar ROI, payback period, and generation potential for UK businesses.',
-    path: path,
-  }),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Commercial Solar', path: '/commercial-solar' },

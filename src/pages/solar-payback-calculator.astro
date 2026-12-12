@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Wizard from '../components/pages/Wizard';
-import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema } from '../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema } from '../lib/seo';
 
 const title = 'Solar Payback Calculator UK: Find Your ROI | Solarpedia';
 const description = 'Calculate the exact payback period for solar panels in the UK. Free, independent assessment based on your local sunlight and energy usage.';
@@ -9,11 +9,6 @@ const keywords = 'solar payback calculator, solar ROI calculator, solar panel pa
 const path = '/solar-payback-calculator';
 
 const schema = [
-  createSoftwareApplicationSchema({
-    name: 'Solarpedia Solar Payback Calculator',
-    description: 'Calculate the payback period and ROI for solar panels in the UK.',
-    path: path,
-  }),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Solar Payback Calculator', path: path },

@@ -1,18 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ExportTariffCompare from '../../components/pages/tools/ExportTariffCompare';
-import { buildAbsoluteUrl, createBreadcrumbSchema, createSoftwareApplicationSchema } from '../../lib/seo';
+import { buildAbsoluteUrl, createBreadcrumbSchema } from '../../lib/seo';
 
 const title = "Solar Export Tariff Comparison Calculator UK | Solarpedia";
 const description = "Compare Octopus Flux, E.ON Next, and standard SEG rates to see how much you could earn by exporting solar energy to the UK grid.";
 const url = buildAbsoluteUrl('/tools/export-tariffs');
 
 const schema = [
-  createSoftwareApplicationSchema({
-    name: 'Solarpedia Export Tariff Comparison',
-    description: 'Compare UK solar export tariffs, including Octopus Flux, E.ON Next and standard SEG rates.',
-    path: '/tools/export-tariffs',
-  }),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Tools', path: '/tools' },

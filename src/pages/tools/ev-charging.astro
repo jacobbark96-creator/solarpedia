@@ -4,7 +4,6 @@ import EVChargingCalculator from '../../components/pages/tools/EVChargingCalcula
 import {
   buildAbsoluteUrl,
   createBreadcrumbSchema,
-  createSoftwareApplicationSchema,
   createFAQSchema,
 } from '../../lib/seo';
 
@@ -43,12 +42,6 @@ const evFaqs = [
 ];
 
 const schema = [
-  createSoftwareApplicationSchema({
-    name: 'Solarpedia EV Charging Cost Calculator',
-    description:
-      'Calculate the cost of charging an electric car at home in the UK and the savings available by charging from solar panels.',
-    path: '/tools/ev-charging',
-  }),
   createFAQSchema(evFaqs),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
