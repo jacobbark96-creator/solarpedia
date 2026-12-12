@@ -38,6 +38,20 @@
   }
 }
 
+/* Shared presentation for sprite-based icons (see src/components/pages/Installers.tsx).
+   Moves the common stroke attributes off every inline <svg> and onto one class,
+   so repeated icons ship as small <use> references instead of full SVG markup. */
+.ico {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico-fill {
+  fill: currentColor;
+}
+
 /* Custom transitions */
 .page-transition-enter {
   opacity: 0;
