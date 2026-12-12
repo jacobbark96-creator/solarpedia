@@ -9,11 +9,11 @@ const path = '/solar-panels-cost';
 
 const schema = [
   createArticleSchema({
-    title,
+    headline: title,
     description,
     path,
     authorName: 'Solarpedia Research',
-    publishedDate: new Date().toISOString(),
+    datePublished: new Date().toISOString(),
   }),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },

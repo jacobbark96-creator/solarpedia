@@ -238,7 +238,11 @@ const Wizard: React.FC = () => {
     setLookupLoading(true);
 
     try {
-      const result = await lookupPropertyRoofEstimate(data.houseNumber, data.postcode, data.propertyType);
+      const result = await lookupPropertyRoofEstimate(
+        data.houseNumber,
+        data.postcode,
+        data.propertyType === 'commercial' ? 'commercial' : 'residential'
+      );
 
       updateData({
         postcode: data.postcode.toUpperCase().trim(),

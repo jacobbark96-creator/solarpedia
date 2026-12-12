@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Article from '../../../components/pages/Article';
-import { ARTICLES_DB, nextStepsBySlug, AUTHORS } from '../../../data/articles';
+import { ARTICLES_DB, AUTHORS } from '../../../data/articles';
 import { createArticleSchema, createBreadcrumbSchema, createFAQSchema, OG_IMAGES, buildAbsoluteUrl } from '../../../lib/seo';
 
 export async function getStaticPaths() {
