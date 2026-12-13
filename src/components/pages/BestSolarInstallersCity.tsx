@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link } from '../Link';
+import CityHero from '../CityHero';
 import cities from '../../data/ukCities.json';
 import {
   createBreadcrumbSchema,
@@ -96,20 +97,16 @@ const BestSolarInstallersCity: React.FC<{ citySlug?: string }> = ({ citySlug }) 
   }
 
   return (
-    <div className="bg-brand-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-12">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted mb-3">
-            Local Installer Guide
-          </p>
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-brand-navy mb-5">
-            {seo?.h1}
-          </h1>
-          <p className="text-lg text-brand-muted leading-relaxed">
-            {seo?.intro}
-          </p>
-        </div>
+    <div className="bg-brand-white">
+      <CityHero
+        eyebrow="Local Installer Guide"
+        title={seo?.h1 ?? ''}
+        intro={seo?.intro ?? ''}
+        slug={city.slug}
+        cityName={city.name}
+      />
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {/* Installer Listings */}

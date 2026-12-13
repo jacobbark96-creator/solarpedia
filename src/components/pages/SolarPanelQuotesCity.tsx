@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link } from '../Link';
+import CityHero from '../CityHero';
 import { Zap, TrendingUp, ShieldCheck, Database, ArrowRight } from 'lucide-react';
 import cities from '../../data/ukCities.json';
 import { UK_REGIONS_DATA } from '../../data/mockData';
@@ -71,48 +72,42 @@ const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => 
   }
 
   return (
-    <div className="bg-brand-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-16">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted mb-3">
-              UK Regional Guide
-            </p>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-brand-navy mb-5">
-              {seo?.h1}
-            </h1>
-            <p className="text-lg text-brand-muted leading-relaxed max-w-2xl">
-              {seo?.intro}
-            </p>
-          </div>
-
-          {regionData && (
-            <div className="bg-white rounded-3xl p-8 border border-brand-accent shadow-sm">
-              <div className="flex justify-between items-start mb-8">
-                <div>
-                  <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-1">{regionData.region} Benchmark</p>
-                  <h2 className="text-2xl font-serif font-bold text-brand-navy">{city.name}</h2>
-                </div>
-                <div className="bg-brand-green/10 px-3 py-1.5 rounded-xl text-brand-green font-bold text-xs">
-                  +{regionData.roiPercentage}% ROI
-                </div>
+    <div className="bg-brand-white">
+      <CityHero
+        eyebrow="UK Regional Guide"
+        title={seo?.h1 ?? ''}
+        intro={seo?.intro ?? ''}
+        slug={city.slug}
+        cityName={city.name}
+      >
+        {regionData && (
+          <div className="bg-white rounded-3xl p-8 border border-brand-accent shadow-sm">
+            <div className="flex justify-between items-start mb-8">
+              <div>
+                <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-1">{regionData.region} Benchmark</p>
+                <h2 className="text-2xl font-serif font-bold text-brand-navy">{city.name}</h2>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-brand-white rounded-2xl border border-brand-accent">
-                  <Zap className="h-5 w-5 text-brand-yellow mb-2" />
-                  <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Avg. Saving</p>
-                  <p className="text-xl font-serif font-bold">£{regionData.avgBillSavings}</p>
-                </div>
-                <div className="p-4 bg-brand-white rounded-2xl border border-brand-accent">
-                  <TrendingUp className="h-5 w-5 text-brand-green mb-2" />
-                  <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Payback</p>
-                  <p className="text-xl font-serif font-bold">{regionData.paybackPeriodYears} Years</p>
-                </div>
+              <div className="bg-brand-green/10 px-3 py-1.5 rounded-xl text-brand-green font-bold text-xs">
+                +{regionData.roiPercentage}% ROI
               </div>
             </div>
-          )}
-        </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-4 bg-brand-white rounded-2xl border border-brand-accent">
+                <Zap className="h-5 w-5 text-brand-yellow mb-2" />
+                <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Avg. Saving</p>
+                <p className="text-xl font-serif font-bold">£{regionData.avgBillSavings}</p>
+              </div>
+              <div className="p-4 bg-brand-white rounded-2xl border border-brand-accent">
+                <TrendingUp className="h-5 w-5 text-brand-green mb-2" />
+                <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Payback</p>
+                <p className="text-xl font-serif font-bold">{regionData.paybackPeriodYears} Years</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </CityHero>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
