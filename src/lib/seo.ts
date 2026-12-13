@@ -95,7 +95,7 @@ export function createOrganizationSchema(): JsonLd {
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: buildAbsoluteUrl('/logo.png'),
+    logo: buildAbsoluteUrl('/solarpedialogo.png'),
   };
 }
 

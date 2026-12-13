@@ -15,7 +15,7 @@ const Navbar: React.FC = () => {
         <div className="flex justify-between h-28 items-center">
           <div className="flex items-center">
             <Link to="/" className="flex items-center" aria-label="Solarpedia Home">
-              <img src="/logo.png" alt="Solarpedia Logo" width="192" height="48" className="h-48 w-auto max-h-none" />
+              <img src="/solarpedialogo.png" alt="Solarpedia Logo" width="2172" height="724" className="h-24 w-auto max-h-none" />
             </Link>
           </div>
           
