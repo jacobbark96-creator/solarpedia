@@ -13,6 +13,7 @@ import {
   Cell
 } from 'recharts';
 import { Lock, Users, MousePointerClick, UserPlus, Activity, Clock, X, Eye } from 'lucide-react';
+import PartnersAdmin from './PartnersAdmin';
 
 interface Visitor {
   visitor_id: string;
@@ -32,12 +33,14 @@ interface Visitor {
 }
 
 type TimeScale = 'today' | 'wtd' | 'mtd' | 'ytd' | 'all';
+type Tab = 'analytics' | 'partners';
 
 const StatsDashboard: React.FC = () => {
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState('');
   const [timeScale, setTimeScale] = useState<TimeScale>('all');
+  const [tab, setTab] = useState<Tab>('analytics');
   
   const [visitors, setVisitors] = useState<Visitor[]>([]);
   const [loading, setLoading] = useState(false);
@@ -240,6 +243,24 @@ const StatsDashboard: React.FC = () => {
               <option value="ytd">Year to Date (YTD)</option>
               <option value="all">All Time</option>
             </select>
+            <div className="flex items-center gap-1 bg-brand-white border border-brand-accent rounded-xl p-1">
+              <button
+                onClick={() => setTab('analytics')}
+                className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors ${
+                  tab === 'analytics' ? 'bg-brand-navy text-white' : 'text-brand-muted hover:text-brand-navy'
+                }`}
+              >
+                Analytics
+              </button>
+              <button
+                onClick={() => setTab('partners')}
+                className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors ${
+                  tab === 'partners' ? 'bg-brand-navy text-white' : 'text-brand-muted hover:text-brand-navy'
+                }`}
+              >
+                Partners
+              </button>
+            </div>
             <button 
               onClick={() => setIsAuthenticated(false)}
               className="text-sm font-medium text-brand-muted hover:text-brand-navy transition-colors"
@@ -249,6 +270,10 @@ const StatsDashboard: React.FC = () => {
           </div>
         </div>
 
+        {tab === 'partners' && <PartnersAdmin adminToken={password} />}
+
+        {tab === 'analytics' && (
+          <>
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="bg-white p-6 rounded-3xl border border-brand-accent shadow-sm">
@@ -452,6 +477,8 @@ const StatsDashboard: React.FC = () => {
             </table>
           </div>
         </div>
+          </>
+        )}
 
       </div>
 

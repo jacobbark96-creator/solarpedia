@@ -2,6 +2,7 @@
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import LeadCaptureCTA from '../components/LeadCaptureCTA';
+import SunnyWidget from '../components/SunnyWidget';
 import '../index.css';
 
 interface Props {
@@ -23,6 +24,10 @@ const {
   schema = [],
   noindex = false
 } = Astro.props;
+
+const path = Astro.url.pathname;
+// Sunny belongs on public marketing pages only.
+const showSunny = !path.startsWith('/stats') && !path.startsWith('/embed') && !path.startsWith('/thanks');
 ---
 
 <!DOCTYPE html>
@@ -99,5 +104,6 @@ const {
       </main>
       <Footer />
     </div>
+    {showSunny && <SunnyWidget client:visible />}
   </body>
 </html>
