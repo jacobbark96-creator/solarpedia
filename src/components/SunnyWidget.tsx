@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Loader2, MessageCircle, Send, Sun, X } from 'lucide-react';
+import { Loader2, Send, Sun, X } from 'lucide-react';
 
 // The Sunny chat widget. It floats bottom-right on every public page.
 //
-// On first open it asks /api/resolve-partner who the visitor's local partner
-// is. That single answer drives two skins:
+// On mount it asks /api/resolve-partner who the visitor's local partner is, so
+// the launcher itself can wear their branding. That single answer drives two
+// skins:
 //   • generic Sunny      — navy/yellow, leads land as "New Solarpedia Lead"
 //   • a named partner    — the partner's accent colour and logo, leads land as
 //                          "New <Partner> Lead" with the partner named at the
@@ -60,35 +61,38 @@ const SunnyWidget: React.FC = () => {
 
   const accent = partner?.accent_colour || '#1E3A5F';
 
-  // Nudge the visitor once per page load: the welcome bubble rises shortly
-  // after load, then fades out — or goes immediately if the panel is opened.
+  // Nudge the visitor once per page load: the welcome bubble rises once the
+  // partner is known (so it can carry their own greeting), then fades out — or
+  // goes immediately if the panel is opened.
   useEffect(() => {
     if (open) {
       teaserSpent.current = true;
       setTeaser(false);
       return;
     }
-    if (teaserSpent.current) return;
+    if (teaserSpent.current || !resolved) return;
 
-    const show = setTimeout(() => setTeaser(true), 700);
+    const show = setTimeout(() => setTeaser(true), 250);
     const hide = setTimeout(() => {
       setTeaser(false);
       teaserSpent.current = true;
-    }, 5700);
+    }, 5250);
 
     return () => {
       clearTimeout(show);
       clearTimeout(hide);
     };
-  }, [open]);
+  }, [open, resolved]);
 
-  // Resolve the visitor's partner the first time the panel is opened, so
-  // ordinary pageviews cost nothing.
+  // Resolve the visitor's partner on mount: the launcher itself wears the
+  // partner's branding, so it has to be known before the panel is opened.
   useEffect(() => {
-    if (!open || resolved) return;
+    if (resolved) return;
     let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
 
-    fetch('/api/resolve-partner')
+    fetch('/api/resolve-partner', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : { partner: null, area: null }))
       .then((data: { partner?: Partner | null; area?: string | null }) => {
         if (cancelled) return;
@@ -102,12 +106,15 @@ const SunnyWidget: React.FC = () => {
         if (cancelled) return;
         setMessages([{ role: 'assistant', content: GENERIC_GREETING }]);
         setResolved(true);
-      });
+      })
+      .finally(() => clearTimeout(timer));
 
     return () => {
       cancelled = true;
+      controller.abort();
+      clearTimeout(timer);
     };
-  }, [open, resolved]);
+  }, [resolved]);
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -194,6 +201,18 @@ const SunnyWidget: React.FC = () => {
     .map((word) => word[0])
     .join('')
     .toUpperCase();
+
+  // The greeting bubble carries the partner's own welcome message when there is
+  // one, so the launcher branding and the opening line agree.
+  const teaserText = partner ? greetingFor(partner) : "Hi, I'm Sunny — ask me anything about solar.";
+
+  const launcherStyle: React.CSSProperties = open
+    ? { backgroundColor: accent }
+    : partner
+      ? partner.logo_url
+        ? { backgroundColor: '#FFFFFF' }
+        : { backgroundColor: accent }
+      : { backgroundImage: 'linear-gradient(135deg, #FFD700 0%, #FFB800 60%, #F59E0B 100%)' };
 
   return (
     <>
@@ -348,24 +367,65 @@ const SunnyWidget: React.FC = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open Sunny chat"
-        className={`fixed bottom-24 right-4 sm:right-6 z-40 max-w-[16rem] text-left bg-white text-brand-navy border border-brand-accent rounded-2xl rounded-br-sm shadow-xl px-4 py-3 text-sm font-medium transition-all duration-500 ease-out motion-reduce:transition-none ${
+        aria-label={`Open ${title} chat`}
+        className={`fixed bottom-24 right-4 sm:right-6 z-40 w-[16rem] text-left bg-white text-brand-navy border border-brand-accent rounded-2xl rounded-br-sm shadow-xl p-3.5 transition-all duration-500 ease-out motion-reduce:transition-none ${
           teaser ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-3 scale-95 pointer-events-none'
         }`}
       >
-        Hi, I'm Sunny — ask me anything about solar.
+        <span className="flex items-center gap-2 mb-1.5">
+          {partner?.logo_url ? (
+            <img
+              src={partner.logo_url}
+              alt=""
+              className="h-6 w-6 shrink-0 rounded-full bg-brand-white object-contain ring-1 ring-brand-accent"
+            />
+          ) : (
+            <span
+              className="h-6 w-6 shrink-0 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: partner ? accent : '#0A1B3D' }}
+            >
+              {partner ? (
+                <span className="text-white text-[10px] font-bold">{initials}</span>
+              ) : (
+                <Sun className="h-3.5 w-3.5 text-brand-yellow" />
+              )}
+            </span>
+          )}
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-navy/60 truncate">{title}</span>
+        </span>
+        <span className="block text-sm font-medium leading-snug">{teaserText}</span>
         <span className="absolute -bottom-1 right-6 h-3 w-3 rotate-45 bg-white border-b border-r border-brand-accent rounded-br-[2px]" />
       </button>
 
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-label={open ? 'Close Sunny chat' : 'Open Sunny chat'}
-        className="fixed bottom-6 right-4 sm:right-6 z-50 h-14 w-14 rounded-full shadow-2xl flex items-center justify-center text-white transition hover:-translate-y-0.5"
-        style={{ backgroundColor: open ? '#1E3A5F' : accent }}
-      >
-        {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-      </button>
+      <div className="fixed bottom-6 right-4 sm:right-6 z-50">
+        {!open && !partner && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-1 rounded-full bg-brand-yellow/60 blur-md animate-pulse motion-reduce:hidden"
+          />
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? 'Close Sunny chat' : `Chat with ${title}`}
+          className={`relative h-14 w-14 rounded-full shadow-2xl flex items-center justify-center overflow-hidden transition duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${
+            !open && partner?.logo_url ? 'border border-brand-accent bg-white' : ''
+          }`}
+          style={launcherStyle}
+        >
+          {open ? (
+            <X className="h-6 w-6 text-white" />
+          ) : partner ? (
+            partner.logo_url ? (
+              <img src={partner.logo_url} alt={partner.name} className="h-full w-full object-contain p-2" />
+            ) : (
+              <span className="text-white font-bold text-lg">{initials}</span>
+            )
+          ) : (
+            <Sun className="h-7 w-7 text-brand-navy" strokeWidth={2.2} />
+          )}
+        </button>
+      </div>
     </>
   );
 };
