@@ -55,9 +55,9 @@ const REGION_IMAGE: Record<string, { slug: string; name: string }> = {
 const DEFAULT_HERO_IMAGE =
   'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80';
 
-// Inline-SVG flags for the card's location border. Flag emoji render as bare
-// letters on Windows/Linux Chrome, so the flags are drawn by hand instead. Each
-// is stretched to cover and cropped, then masked so only its outer edges show.
+// Inline-SVG flags for the card's background. Flag emoji render as bare letters
+// on Windows/Linux Chrome, so the flags are drawn by hand instead. Each is
+// stretched to cover the card and shown faintly behind the form.
 const SaltireFlag: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="60" height="40" fill="#0065BD" />
@@ -65,8 +65,8 @@ const SaltireFlag: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-// Y Ddraig Goch sits in the centre of the flag, which the border never shows, so
-// only the white-over-green field is drawn — that is all the frame needs.
+// Only the white-over-green field is drawn: Y Ddraig Goch would be a red smudge
+// behind the form at this opacity, and the field already identifies Wales.
 const WelshFlag: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="60" height="20" fill="#FFFFFF" />
@@ -74,8 +74,7 @@ const WelshFlag: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-// At the border only the edges of the flag are seen, so St George's cross reads
-// as red bands crossing a white frame.
+// St George's cross: the two red bands across a white field.
 const StGeorgeFlag: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="60" height="40" fill="#FFFFFF" />
@@ -84,7 +83,7 @@ const StGeorgeFlag: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-// Northern Ireland has no official flag in common use, so a neutral frame is
+// Northern Ireland has no official flag in common use, so a neutral fill is
 // used rather than any emblem.
 const NeutralFlag: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -133,10 +132,10 @@ const Home: React.FC = () => {
 
   const localImage = region ? REGION_IMAGE[region] : undefined;
 
-  // Where we think the visitor is. The nation's flag is drawn across the card's
-  // border, fading inwards, with the place captioned at the top. Nothing renders
-  // when the location is unknown, so nobody sees a region that is not theirs —
-  // Northern Ireland gets a neutral frame, since it has no flag in common use.
+  // Where we think the visitor is. The nation's flag sits faintly behind the
+  // form, with the place captioned at the top. Nothing renders when the location
+  // is unknown, so nobody sees a region that is not theirs — Northern Ireland
+  // gets a neutral fill, since it has no flag in common use.
   const locationFlag = (() => {
     if (nation === 'Scotland') return { Flag: SaltireFlag, label: 'Scotland' };
     if (nation === 'Wales') return { Flag: WelshFlag, label: 'Wales' };
@@ -236,20 +235,12 @@ const Home: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className={`relative z-10 overflow-hidden rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-8 sm:p-10 border border-brand-accent ${locationFlag ? '' : 'bg-white'}`}>
+              <div className="relative z-10 overflow-hidden rounded-[2.5rem] bg-white shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-8 sm:p-10 border border-brand-accent">
                 {locationFlag && (
-                  <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-                    {/* The flag is stretched to cover the card; the inset panel
-                        then washes it out from the middle, leaving a thick flag
-                        edge that fades inwards. */}
+                  <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]" aria-hidden="true">
+                    {/* The flag covers the whole card at low opacity, so the form
+                        reads normally over its own nation's colours. */}
                     <locationFlag.Flag className="h-full w-full" />
-                    <div
-                      className="absolute inset-[16px] rounded-[1.5rem] bg-white"
-                      style={{
-                        boxShadow:
-                          '0 0 6px 0 rgba(253, 252, 251, 0.9), 0 0 14px 0 rgba(253, 252, 251, 0.8), 0 0 24px 0 rgba(253, 252, 251, 0.6)',
-                      }}
-                    />
                   </div>
                 )}
 
