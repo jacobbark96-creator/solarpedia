@@ -49,6 +49,18 @@ export interface SavingsResult {
   suitabilityScore: number;
 }
 
+export interface Partner {
+  id: string;
+  name: string;
+  slug: string;
+  logo_url: string | null;
+  accent_colour: string;
+  greeting: string | null;
+  website_url?: string | null;
+  description?: string | null;
+  features?: string[] | null;
+}
+
 export interface Installer {
   id: string;
   name: string;

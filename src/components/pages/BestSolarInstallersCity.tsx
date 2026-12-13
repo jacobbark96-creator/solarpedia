@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from '../Link';
 import CityHero from '../CityHero';
+import type { Partner } from '../../types';
 import cities from '../../data/ukCities.json';
 import {
   createBreadcrumbSchema,
@@ -31,7 +32,7 @@ const installerContext: Record<string, { market: string; shortlist: string; timi
   },
 };
 
-const BestSolarInstallersCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => {
+const BestSolarInstallersCity: React.FC<{ citySlug?: string; partner?: Partner | null }> = ({ citySlug, partner = null }) => {
 
   const cityList = cities as City[];
   const city = useMemo(() => {
@@ -112,6 +113,55 @@ const BestSolarInstallersCity: React.FC<{ citySlug?: string }> = ({ citySlug }) 
             {/* Installer Listings */}
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
               <h2 className="text-2xl font-serif font-bold text-brand-navy mb-6">Vetted installers covering {city.name}</h2>
+              {partner && (
+                <div
+                  className="mb-8 rounded-[2rem] p-6 md:p-8 border flex flex-col sm:flex-row gap-6 items-start"
+                  style={{ borderColor: partner.accent_colour, backgroundColor: `${partner.accent_colour}0D` }}
+                >
+                  {partner.logo_url ? (
+                    <img
+                      src={partner.logo_url}
+                      alt={partner.name}
+                      className="h-20 w-20 rounded-2xl object-contain bg-white p-2 border flex-shrink-0"
+                      style={{ borderColor: partner.accent_colour }}
+                    />
+                  ) : (
+                    <div
+                      className="h-20 w-20 rounded-2xl flex items-center justify-center flex-shrink-0 text-white font-serif font-bold text-2xl"
+                      style={{ backgroundColor: partner.accent_colour }}
+                    >
+                      {partner.name.charAt(0)}
+                    </div>
+                  )}
+                  <div className="flex-grow">
+                    <div
+                      className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white px-2.5 py-1 rounded-full mb-3"
+                      style={{ backgroundColor: partner.accent_colour }}
+                    >
+                      <ShieldCheck className="h-3 w-3" /> Featured local partner
+                    </div>
+                    <h3 className="text-xl font-serif font-bold text-brand-navy mb-2">{partner.name}</h3>
+                    <p className="text-sm text-brand-muted leading-relaxed mb-5">
+                      {partner.greeting || `${partner.name} is our vetted installer partner covering ${city.name} and the surrounding area.`}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <Link
+                        to="/solar-panel-quotes"
+                        className="inline-block text-white px-6 py-3 rounded-full text-sm font-bold hover:shadow-lg transition-all"
+                        style={{ backgroundColor: partner.accent_colour }}
+                      >
+                        Get a quote from {partner.name}
+                      </Link>
+                      <Link
+                        to={`/partners/${partner.slug}`}
+                        className="text-sm font-bold text-brand-navy hover:text-brand-green transition-colors underline underline-offset-4"
+                      >
+                        More about {partner.name}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )}
               {localInstallers.length > 0 ? (
                 <div className="space-y-6">
                   {localInstallers.map((inst) => (
@@ -155,7 +205,7 @@ const BestSolarInstallersCity: React.FC<{ citySlug?: string }> = ({ citySlug }) 
                     Solarpedia lists only MCS-certified installers who pass our internal survey and workmanship audit.
                   </p>
                 </div>
-              ) : (
+              ) : !partner ? (
                 <div className="text-center py-10">
                   <Award className="h-12 w-12 text-brand-accent mx-auto mb-4" />
                   <p className="text-brand-muted leading-relaxed mb-6">
@@ -165,7 +215,7 @@ const BestSolarInstallersCity: React.FC<{ citySlug?: string }> = ({ citySlug }) 
                     Match me with installers
                   </Link>
                 </div>
-              )}
+              ) : null}
             </div>
 
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">

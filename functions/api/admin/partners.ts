@@ -27,6 +27,9 @@ interface PartnerPayload {
   logo_url?: string | null;
   accent_colour?: string;
   greeting?: string | null;
+  website_url?: string | null;
+  description?: string | null;
+  features?: string[];
   active?: boolean;
   areas?: string[];
 }
@@ -133,6 +136,11 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
     accent_colour: body.accent_colour || '#1E3A5F',
     greeting: body.greeting?.trim() || null,
     logo_url: body.logo_url || null,
+    website_url: body.website_url?.trim() || null,
+    description: body.description?.trim() || null,
+    features: (body.features || [])
+      .map((feature) => String(feature).trim())
+      .filter(Boolean),
     active: body.active !== false,
   };
 

@@ -22,6 +22,9 @@ interface Partner {
   logo_url: string | null;
   accent_colour: string;
   greeting: string | null;
+  website_url: string | null;
+  description: string | null;
+  features: string[] | null;
   active: boolean;
   areas: string[];
 }
@@ -32,6 +35,9 @@ interface Draft {
   slug: string;
   accent_colour: string;
   greeting: string;
+  website_url: string;
+  description: string;
+  features: string;
   active: boolean;
   logo_url: string | null;
   areas: string[];
@@ -54,6 +60,9 @@ const emptyDraft = (): Draft => ({
   slug: '',
   accent_colour: DEFAULT_COLOUR,
   greeting: '',
+  website_url: '',
+  description: '',
+  features: '',
   active: true,
   logo_url: null,
   areas: [],
@@ -191,6 +200,9 @@ const PartnersAdmin: React.FC<Props> = ({ adminToken }) => {
       slug: partner.slug,
       accent_colour: partner.accent_colour || DEFAULT_COLOUR,
       greeting: partner.greeting || '',
+      website_url: partner.website_url || '',
+      description: partner.description || '',
+      features: (partner.features || []).join('\n'),
       active: partner.active,
       logo_url: partner.logo_url,
       areas: [...partner.areas],
@@ -245,7 +257,14 @@ const PartnersAdmin: React.FC<Props> = ({ adminToken }) => {
       const res = await fetch('/api/admin/partners', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-admin-token': adminToken },
-        body: JSON.stringify({ ...draft, logo_url: logoUrl }),
+        body: JSON.stringify({
+          ...draft,
+          logo_url: logoUrl,
+          features: draft.features
+            .split('\n')
+            .map((feature) => feature.trim())
+            .filter(Boolean),
+        }),
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || 'Could not save the partner.');
@@ -473,6 +492,51 @@ const PartnersAdmin: React.FC<Props> = ({ adminToken }) => {
                   placeholder="Optional — e.g. Hi from CloseCooper"
                   className="w-full px-4 py-2.5 rounded-xl border border-brand-accent focus:ring-2 focus:ring-brand-navy focus:border-brand-navy outline-none transition-all"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1.5">
+                  Website URL
+                </label>
+                <input
+                  type="url"
+                  value={draft.website_url}
+                  onChange={(e) => setDraft({ ...draft, website_url: e.target.value })}
+                  placeholder="https://example.co.uk"
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-accent focus:ring-2 focus:ring-brand-navy focus:border-brand-navy outline-none transition-all"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1.5">
+                  Intro / description
+                </label>
+                <textarea
+                  rows={4}
+                  value={draft.description}
+                  onChange={(e) => setDraft({ ...draft, description: e.target.value })}
+                  placeholder="A short introduction shown on the partner's public page."
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-accent focus:ring-2 focus:ring-brand-navy focus:border-brand-navy outline-none transition-all resize-y"
+                />
+                <p className="text-[11px] text-brand-muted mt-1">
+                  Shown on /partners/{draft.slug || 'slug'}. Leave blank to hide the section.
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1.5">
+                  Features
+                </label>
+                <textarea
+                  rows={5}
+                  value={draft.features}
+                  onChange={(e) => setDraft({ ...draft, features: e.target.value })}
+                  placeholder={'One per line, e.g.\nSolar PV panels\nBattery storage\nEV charging'}
+                  className="w-full px-4 py-2.5 rounded-xl border border-brand-accent focus:ring-2 focus:ring-brand-navy focus:border-brand-navy outline-none transition-all resize-y font-mono text-sm"
+                />
+                <p className="text-[11px] text-brand-muted mt-1">
+                  One per line. These become the “What they offer” list.
+                </p>
               </div>
 
               <div>

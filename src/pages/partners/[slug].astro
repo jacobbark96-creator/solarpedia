@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PartnerProfile from '../../components/pages/PartnerProfile';
+import { getActivePartners, type PartnerProfile as PartnerRecord } from '../../lib/partners';
+import { createBreadcrumbSchema, createServiceSchema, buildAbsoluteUrl } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  let partners: PartnerRecord[];
+  try {
+    partners = await getActivePartners();
+  } catch (error) {
+    throw new Error(
+      'Could not load partners from Supabase while building the /partners pages. ' +
+        'Check that the partner migrations have been applied and that this build can reach Supabase. ' +
+        `Original error: ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
+
+  return partners.map((partner) => ({
+    params: { slug: partner.slug },
+    props: { partner },
+  }));
+}
+
+const { partner } = Astro.props;
+const path = `/partners/${partner.slug}`;
+
+const rawDescription =
+  partner.description?.trim() ||
+  `${partner.name} is a vetted Solarpedia solar installer partner.`;
+const description =
+  rawDescription.length > 158
+    ? `${rawDescription.slice(0, 157).replace(/\s+\S*$/, '')}…`
+    : rawDescription;
+
+const schema = [
+  createServiceSchema({
+    name: partner.name,
+    description,
+    path,
+    serviceType: 'Solar installer',
+    areaServed: partner.areas,
+  }),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: partner.name, path },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${partner.name} | Solar Installer Partner | Solarpedia`}
+  description={description}
+  canonical={buildAbsoluteUrl(path)}
+  schema={schema}
+>
+  <PartnerProfile partner={partner} client:load />
+</BaseLayout>

@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BestSolarInstallersCity from '../../components/pages/BestSolarInstallersCity';
 import cities from '../../data/ukCities.json';
+import { CITY_POSTCODE_AREAS } from '../../data/cityPostcodeAreas';
+import { getPartnerForAreas } from '../../lib/partners';
 import {
   createBreadcrumbSchema,
   createServiceSchema,
@@ -21,6 +23,9 @@ const { citySlug } = Astro.params;
 const { city } = Astro.props;
 
 const seo = getBestInstallersCitySeo(city);
+
+// Feature the partner covering this city's postcode area, if there is one.
+const partner = await getPartnerForAreas(CITY_POSTCODE_AREAS[city.slug] ?? []);
 
 const cityFaqs = [
   {
@@ -62,5 +67,5 @@ const schema = [
   schema={schema}
   canonical={buildAbsoluteUrl(seo.path)}
 >
-  <BestSolarInstallersCity citySlug={citySlug} client:load />
+  <BestSolarInstallersCity citySlug={citySlug} partner={partner} client:load />
 </BaseLayout>
