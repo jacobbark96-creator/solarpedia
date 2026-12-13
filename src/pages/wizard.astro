@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Wizard from '../components/pages/Wizard';
 import { buildAbsoluteUrl, createBreadcrumbSchema, createFAQSchema } from '../lib/seo';
 
-const title = 'Solar Wizard: Personalised UK Solar Assessment | Solarpedia';
+const title = 'Solar Savings Calculator UK | Free Solar Assessment | Solarpedia';
 const description =
-  'Use the Solarpedia solar wizard for a personalised estimate of your solar potential, savings and payback period. Free, independent and based on UK data.';
+  'Use the Solarpedia solar savings calculator for a personalised estimate of your solar potential, savings and payback period. Free, independent and based on UK data.';
 const keywords =
   'solar wizard, solar assessment UK, solar savings calculator UK, solar cost calculator UK, solar ROI calculator UK';
 
@@ -49,7 +49,7 @@ const schema = [
   canonical={buildAbsoluteUrl('/wizard')}
 >
   <div class="bg-brand-white">
-    <h1 class="sr-only">Solar Wizard: Personalised UK Solar Assessment</h1>
+    <h1 class="sr-only">Solar Savings Calculator UK: Free Personalised Solar Assessment</h1>
 
     <Wizard client:only="react" />
 

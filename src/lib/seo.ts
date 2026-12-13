@@ -92,9 +92,10 @@ export function createOrganizationSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: buildAbsoluteUrl('/vite.svg'),
+    logo: buildAbsoluteUrl('/logo.png'),
   };
 }
 
@@ -104,7 +105,7 @@ export function createWebsiteSchema(): JsonLd {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    publisher: createOrganizationSchema(),
+    publisher: { '@id': `${SITE_URL}/#organization` },
   };
 }
 
@@ -202,15 +203,15 @@ export function createFAQSchema(faqs: FAQSchemaInput): JsonLd {
 
 export function getSolarQuotesHubSeo() {
   return {
-    title: 'Solar Panel Quotes by City',
+    title: 'Solar Panel Quotes by City | Compare Local Quotes',
     description:
-      'Compare solar panel quotes by UK city, review installer availability, and request up to 3 free quotes tailored to your postcode.',
+      'Compare solar panel quotes by UK city, review local installer availability, and request up to 3 free quotes matched to your postcode.',
     path: '/solar-panel-quotes',
     h1: 'Solar panel quotes by UK city',
     intro:
       'Choose your city to compare solar panel quotes, check local installer coverage, and start a postcode-matched enquiry.',
     keywords:
-      'solar panel quotes UK, solar panel quotes by city, compare solar quotes, free solar quotes',
+      'solar panel quotes by city, compare solar quotes by city, local solar quotes, free solar quotes UK',
     image: OG_IMAGES.city,
   };
 }
@@ -227,39 +228,12 @@ export function getSolarQuotesCitySeo(city: City) {
   };
 }
 
-export function getBestInstallersHubSeo() {
-  return {
-    title: 'Local Solar Installers by City',
-    description:
-      'Find local solar installers by UK city, compare MCS-certified providers, and request quotes from companies covering your area.',
-    path: '/best-solar-installers',
-    h1: 'Local solar installers by UK city',
-    intro:
-      'Browse UK city pages to compare local solar installers, shortlist MCS-certified companies, and move into quote collection faster.',
-    keywords:
-      'local solar installers UK, local solar installers by city, compare solar installers, solar companies near me',
-    image: OG_IMAGES.city,
-  };
-}
-
-export function getBestInstallersCitySeo(city: City) {
-  return {
-    title: `Local Solar Installers ${city.name} | Compare Local Companies`,
-    description: `Find local solar installers in ${city.name}. Compare local companies, review MCS-certified options, and request quotes matched to your postcode.`,
-    path: `/best-solar-installers/${city.slug}`,
-    h1: `Local solar installers in ${city.name}`,
-    intro: `Use this ${city.name} solar installer guide to compare local companies, check credentials, and move into quote requests with stronger shortlist criteria.`,
-    keywords: `local solar installers ${city.name}, solar installers ${city.name}, mcs certified solar installers ${city.name}, solar companies ${city.name}`,
-    image: OG_IMAGES.city,
-  };
-}
-
 export function getCommercialQuotesSeo() {
   return {
     title: 'Commercial Solar Quotes UK | Compare 3 Free Quotes',
     description:
       'Compare commercial solar quotes across the UK for warehouses, offices, schools, farms, and retail sites. Request 3 free postcode-routed quotes.',
-    path: '/commercial-solar-quotes-uk',
+    path: '/commercial-solar/quotes',
     h1: 'Commercial solar quotes UK',
     intro:
       'Request commercial solar quotes for UK business premises, compare installer responses, and speed up supplier selection with postcode-led routing.',

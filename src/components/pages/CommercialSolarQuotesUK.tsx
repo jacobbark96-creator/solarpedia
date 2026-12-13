@@ -1,10 +1,25 @@
 import React from 'react';
 import { Link } from '../Link';
-import {
-  createBreadcrumbSchema,
-  createServiceSchema,
-  getCommercialQuotesSeo,
-} from '../../lib/seo';
+import { getCommercialQuotesSeo } from '../../lib/seo';
+import { COMMERCIAL_PAGE_LINKS } from '../../data/commercialPages';
+
+export const commercialFaqs = [
+  {
+    question: 'How many commercial solar quotes should I get?',
+    answer:
+      'Three is usually enough to compare price, equipment, design approach and aftercare without slowing the process down. Compare them on a like-for-like basis rather than on headline cost alone.',
+  },
+  {
+    question: 'What information speeds up a commercial solar quote?',
+    answer:
+      'Your site address and postcode, approximate annual electricity usage or bills, roof or land details, and any known constraints. The more accurate the inputs, the more realistic the proposals you will receive.',
+  },
+  {
+    question: 'Is there a difference between residential and commercial solar quotes?',
+    answer:
+      'Yes. Commercial projects are quoted per kilowatt-peak at a larger scale and include considerations such as export limits, switchgear, three-phase supply and phasing that do not apply to a typical home.',
+  },
+];
 
 const CommercialSolarQuotesUK: React.FC = () => {
   const seo = getCommercialQuotesSeo();
@@ -22,6 +37,20 @@ const CommercialSolarQuotesUK: React.FC = () => {
           <p className="text-lg text-brand-muted leading-relaxed">
             {seo.intro}
           </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <Link
+              to="/commercial-solar/calculator"
+              className="bg-brand-navy text-white px-8 py-4 rounded-full font-bold text-base hover:shadow-2xl hover:-translate-y-0.5 transition-all text-center"
+            >
+              Model your ROI first
+            </Link>
+            <Link
+              to="/installers"
+              className="bg-white border border-brand-accent text-brand-navy px-8 py-4 rounded-full font-bold text-base hover:border-brand-navy transition-all text-center"
+            >
+              Browse commercial installers
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -43,6 +72,13 @@ const CommercialSolarQuotesUK: React.FC = () => {
                   </div>
                 ))}
               </div>
+              <p className="text-sm text-brand-muted leading-relaxed mt-6">
+                For a deeper breakdown of how these factors translate into price, see our{' '}
+                <a href="/commercial-solar/costs/" className="text-brand-green font-bold hover:underline">
+                  commercial solar costs
+                </a>{' '}
+                guide.
+              </p>
             </div>
 
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
@@ -56,10 +92,10 @@ const CommercialSolarQuotesUK: React.FC = () => {
               </ul>
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Link
-                  to="/business"
+                  to="/commercial-solar"
                   className="bg-white border border-brand-accent text-brand-navy px-8 py-4 rounded-full font-bold text-base hover:border-brand-navy transition-all text-center"
                 >
-                  Learn about business solar
+                  Explore business solar
                 </Link>
                 <Link
                   to="/wizard"
@@ -69,9 +105,38 @@ const CommercialSolarQuotesUK: React.FC = () => {
                 </Link>
               </div>
             </div>
+
+            <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
+              <h2 className="text-2xl font-serif font-bold text-brand-navy mb-4">Commercial solar: frequently asked</h2>
+              <div className="space-y-4">
+                {commercialFaqs.map((faq) => (
+                  <div key={faq.question} className="border-b border-brand-accent pb-4 last:border-0 last:pb-0">
+                    <h3 className="text-lg font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+                    <p className="text-brand-muted leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <aside className="space-y-6">
+            <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8">
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted mb-3">
+                Commercial solar section
+              </div>
+              <div className="space-y-3">
+                {COMMERCIAL_PAGE_LINKS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="block bg-brand-white border border-brand-accent rounded-2xl px-4 py-3 hover:border-brand-navy transition-colors"
+                  >
+                    <div className="text-sm font-bold text-brand-navy">{item.label}</div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8">
               <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted mb-3">
                 Also explore
@@ -84,16 +149,10 @@ const CommercialSolarQuotesUK: React.FC = () => {
                   <div className="text-sm font-bold text-brand-navy">Solar panel quotes by city</div>
                 </Link>
                 <Link
-                  to="/best-solar-installers"
-                  className="block bg-brand-white border border-brand-accent rounded-2xl px-4 py-3 hover:border-brand-navy transition-colors"
-                >
-                  <div className="text-sm font-bold text-brand-navy">Local solar installers by city</div>
-                </Link>
-                <Link
                   to="/installers"
                   className="block bg-brand-white border border-brand-accent rounded-2xl px-4 py-3 hover:border-brand-navy transition-colors"
                 >
-                  <div className="text-sm font-bold text-brand-navy">Vetted installers directory</div>
+                  <div className="text-sm font-bold text-brand-navy">MCS-certified installers</div>
                 </Link>
               </div>
             </div>

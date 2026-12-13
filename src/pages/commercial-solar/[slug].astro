@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CommercialSubPage from '../../components/pages/CommercialSubPage';
+import { COMMERCIAL_PAGES } from '../../data/commercialPages';
+import {
+  buildAbsoluteUrl,
+  createBreadcrumbSchema,
+  createFAQSchema,
+  createServiceSchema,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return COMMERCIAL_PAGES.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const path = `/commercial-solar/${page.slug}`;
+
+const schema = [
+  createServiceSchema({
+    name: page.h1,
+    description: page.description,
+    path,
+    serviceType: 'Commercial solar guidance',
+  }),
+  createFAQSchema(page.faqs),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Commercial Solar', path: '/commercial-solar' },
+    { name: page.navLabel, path },
+  ]),
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  keywords={page.keywords}
+  image={page.heroImage}
+  schema={schema}
+  canonical={buildAbsoluteUrl(path)}
+>
+  <CommercialSubPage page={page} client:load />
+</BaseLayout>

@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { listCategories, getArticlesByCategory } from '../../../data/education';
+import { buildAbsoluteUrl, createBreadcrumbSchema, createCollectionPageSchema, OG_IMAGES } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  return listCategories()
+    .filter((category) => category.count > 0)
+    .map((category) => ({
+      params: { slug: category.slug },
+      props: { category },
+    }));
+}
+
+const { category } = Astro.props;
+const articles = getArticlesByCategory(category.name);
+
+const categoryPath = `/education/category/${category.slug}`;
+const title = `${category.name} Guides | Solarpedia`;
+const description = category.description;
+const keywords = articles
+  .map((article) => article.primaryKeyword)
+  .filter(Boolean)
+  .join(', ');
+
+const schema = [
+  createCollectionPageSchema({
+    name: `${category.name} Guides`,
+    description,
+    path: categoryPath,
+    about: `Solar ${category.name.toLowerCase()} in the United Kingdom`,
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${category.name} articles`,
+    itemListElement: articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.title,
+      url: buildAbsoluteUrl(`/education/article/${article.slug}`),
+    })),
+  },
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Education', path: '/education' },
+    { name: category.name, path: categoryPath },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  image={OG_IMAGES.education}
+  schema={schema}
+  canonical={buildAbsoluteUrl(categoryPath)}
+>
+  <div class="bg-brand-white min-h-screen pt-12 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-sm text-brand-muted mb-8 overflow-x-auto whitespace-nowrap pb-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-brand-navy transition-colors">Home</a>
+        <span class="text-brand-accent">/</span>
+        <a href="/education/" class="hover:text-brand-navy transition-colors">Education Hub</a>
+        <span class="text-brand-accent">/</span>
+        <span class="text-brand-navy font-medium">{category.name}</span>
+      </nav>
+
+      <header class="max-w-3xl mb-14">
+        <p class="text-brand-green font-bold uppercase tracking-widest text-xs mb-4">Topic</p>
+        <h1 class="text-5xl font-serif font-bold text-brand-navy mb-5">{category.name}</h1>
+        <p class="text-lg text-brand-muted leading-relaxed">{category.description}</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {articles.map((article) => (
+          <a
+            href={`/education/article/${article.slug}/`}
+            class="bg-white rounded-3xl overflow-hidden border border-brand-accent shadow-sm flex flex-col hover:border-brand-navy transition-colors group"
+          >
+            {article.image && (
+              <img
+                src={article.image}
+                alt={article.title}
+                width="800"
+                height="600"
+                loading="lazy"
+                class="h-48 w-full object-cover"
+              />
+            )}
+            <div class="p-8 flex-grow flex flex-col">
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-green bg-brand-green/10 px-2 py-1 rounded">
+                  {article.category}
+                </span>
+                <span class="text-xs text-brand-muted">{article.readTime}</span>
+              </div>
+              <h2 class="text-xl font-serif font-bold text-brand-navy mb-4 leading-snug">
+                {article.title}
+              </h2>
+              <p class="text-brand-muted text-sm leading-relaxed mb-6">
+                {article.excerpt}
+              </p>
+              <span class="text-brand-navy font-bold flex items-center gap-1 group-hover:gap-2 transition-all w-fit mt-auto">
+                Read more
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-16 rounded-[2rem] border border-brand-accent bg-brand-accent/20 p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-serif font-bold text-brand-navy mb-2">Ready to move from reading to quotes?</h2>
+          <p class="text-brand-muted">Estimate your own savings, then compare MCS-certified installers near you.</p>
+        </div>
+        <a href="/solar-panel-quotes/" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">
+          Compare solar quotes
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

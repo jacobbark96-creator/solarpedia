@@ -98,7 +98,7 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
   'seg-explained': {
     title: 'The Smart Export Guarantee (SEG) Explained',
     description: 'SEG explained: what the Smart Export Guarantee means, how SEG tariffs and EDF SEG rates compare, and how to qualify for UK solar export payments.',
-    category: 'Finance',
+    category: 'Export Tariffs',
     date: `${currentMonth} ${currentYear}`,
     authorId: 'solarpedia-team',
     readTime: '10 min read',

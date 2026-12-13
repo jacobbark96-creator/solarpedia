@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import LeadCaptureCTA from '../components/LeadCaptureCTA';
 import SunnyWidget from '../components/SunnyWidget';
+import { createOrganizationSchema } from '../lib/seo';
 import '../index.css';
 
 interface Props {
@@ -28,22 +29,37 @@ const {
 const path = Astro.url.pathname;
 // Sunny belongs on public marketing pages only.
 const showSunny = !path.startsWith('/stats') && !path.startsWith('/embed') && !path.startsWith('/thanks');
+
+// The Organization entity is emitted once per page so the brand is always
+// available to search engines; pages can reference it by @id.
+const pageSchema = [createOrganizationSchema(), ...schema];
+
+// Reporting IDs. These are public values (they appear in the rendered HTML), so
+// the live IDs are the defaults here; PUBLIC_GA4_ID / PUBLIC_GSC_VERIFICATION
+// can still override them from the build environment.
+const GA4_ID = import.meta.env.PUBLIC_GA4_ID || 'G-DRCH3MBSR4';
+const GSC_VERIFICATION =
+  import.meta.env.PUBLIC_GSC_VERIFICATION || 'y0eGR6JLBm5O34hghMRzPA_5SADwskn-CikmKj1QfwQ';
+// gtag.js only needs loading once; prefer the GA4 id when available.
+const GTAG_LOAD_ID = GA4_ID || 'AW-18287243813';
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18287243813" is:inline></script>
-    <script is:inline>
+    <!-- Google tag (gtag.js): Google Ads, plus GA4 when configured -->
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_LOAD_ID}`} is:inline></script>
+    <script is:inline set:html={`
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      ${GA4_ID ? `gtag('config', ${JSON.stringify(GA4_ID)});` : ''}
       gtag('config', 'AW-18287243813');
-    </script>
+    `}></script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {GSC_VERIFICATION && <meta name="google-site-verification" content={GSC_VERIFICATION} />}
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +85,7 @@ const showSunny = !path.startsWith('/stats') && !path.startsWith('/embed') && !p
     <meta name="twitter:image" content={image}>
     
     <!-- Structured Data -->
-    {schema.map(s => (
+    {pageSchema.map(s => (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />
     ))}
 
@@ -86,16 +102,6 @@ const showSunny = !path.startsWith('/stats') && !path.startsWith('/embed') && !p
     </script>
   </head>
   <body class="bg-brand-white text-brand-navy antialiased">
-    <form name="get-3-free-solar-quotes" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="get-3-free-solar-quotes" />
-      <input name="bot-field" />
-      <input name="name" />
-      <input name="email" />
-      <input name="phone" />
-      <input name="postcode" />
-      <input name="propertyType" />
-      <input name="page" />
-    </form>
     <div class="flex flex-col min-h-screen">
       <Navbar client:load />
       <main class="flex-grow">

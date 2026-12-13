@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from '../Link';
 import { ChevronLeft, ChevronRight, Calendar, User, Clock, ShieldCheck, BookOpen, Link as LinkIcon } from 'lucide-react';
-import { createArticleSchema, createBreadcrumbSchema, createFAQSchema, OG_IMAGES } from '../../lib/seo';
-import { ARTICLES_DB, nextStepsBySlug, AUTHORS } from '../../data/articles';
+import { nextStepsBySlug, AUTHORS } from '../../data/articles';
+import { ALL_ARTICLES, getArticleMeta, listArticles, listCategories } from '../../data/education';
 
 // Import Widgets
 import BatteryROIWidget from '../widgets/BatteryROIWidget';
@@ -37,10 +37,6 @@ const relatedGuidesByCategory: Record<string, { title: string; link: string }[]>
     { title: 'Export tariff comparison tool', link: '/tools/export-tariffs' },
     { title: 'The Smart Export Guarantee explained', link: '/education/article/seg-explained' },
   ],
-  Finance: [
-    { title: 'Export tariff comparison tool', link: '/tools/export-tariffs' },
-    { title: 'The Smart Export Guarantee explained', link: '/education/article/seg-explained' },
-  ],
   Analysis: [
     { title: 'Solar panel costs in the UK', link: '/solar-panels-cost' },
     { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
@@ -60,20 +56,14 @@ const relatedGuidesByCategory: Record<string, { title: string; link: string }[]>
 };
 
 const Article: React.FC<{ slug?: string }> = ({ slug }) => {
-  const article = slug ? ARTICLES_DB[slug] : null;
+  const article = slug ? ALL_ARTICLES[slug] : null;
+  const meta = slug ? getArticleMeta(slug) : undefined;
   const author = article ? AUTHORS[article.authorId] : null;
   const articlePath = slug ? `/education/article/${slug}` : '/education';
-  const articleDescription = article
-    ? (article.description || `Read Solarpedia's guide to ${article.title.toLowerCase()} with UK-focused analysis, practical context, and buying guidance.`)
-    : 'Read the full analysis and expert breakdown on Solarpedia.';
-  const relatedArticles = Object.entries(ARTICLES_DB)
-    .filter(([entrySlug, entry]) => entrySlug !== slug && entry.category === article?.category)
-    .slice(0, 3)
-    .map(([entrySlug, entry]) => ({
-      slug: entrySlug,
-      title: entry.title,
-      category: entry.category,
-    }));
+  const category = article ? listCategories().find((entry) => entry.name === article.category) : undefined;
+  const relatedArticles = listArticles()
+    .filter((entry) => entry.slug !== slug && entry.category === article?.category)
+    .slice(0, 3);
 
   const nextSteps = nextStepsBySlug[slug || ''] || [
     { title: 'Check your solar savings', description: 'Use the wizard to move from research into a tailored property estimate.', link: '/wizard', cta: 'Run the wizard' },
@@ -86,20 +76,7 @@ const Article: React.FC<{ slug?: string }> = ({ slug }) => {
     { title: 'Solar battery costs in the UK', link: '/solar-battery-cost' },
   ]).filter((guide) => guide.link !== articlePath);
 
-  const articleFaqs = article ? [
-    {
-      question: `How should I use this ${article.category.toLowerCase()} guide?`,
-      answer: 'Use it as a decision-support page, then move into the savings wizard, quote pages, or installer directory depending on how close you are to buying.',
-    },
-    {
-      question: 'Should I compare quotes before speaking to installers?',
-      answer: 'Yes. Shortlisting installers, understanding likely costs, and knowing your roof and usage assumptions will usually lead to stronger and more comparable proposals.',
-    },
-    {
-      question: 'What is the next best step after reading this article?',
-      answer: 'If you are still researching, continue through the education hub. If you are moving toward purchase, use the wizard or city quote pages so you can compare real options.',
-    },
-  ] : [];
+  const articleFaqs = meta?.faqs ?? [];
 
   if (!article) {
     return (
@@ -143,11 +120,19 @@ const Article: React.FC<{ slug?: string }> = ({ slug }) => {
           <ChevronRight className="h-4 w-4 flex-shrink-0" />
           <Link to="/education" className="hover:text-brand-navy transition-colors">Education Hub</Link>
           <ChevronRight className="h-4 w-4 flex-shrink-0" />
-          <span className="text-brand-navy font-medium truncate">{article.category}</span>
+          {category ? (
+            <>
+              <Link to={`/education/category/${category.slug}`} className="hover:text-brand-navy transition-colors">{article.category}</Link>
+              <ChevronRight className="h-4 w-4 flex-shrink-0" />
+              <span className="text-brand-navy font-medium truncate">{article.title}</span>
+            </>
+          ) : (
+            <span className="text-brand-navy font-medium truncate">{article.category}</span>
+          )}
         </div>
 
         <Link 
-          to="/education" 
+          to={category ? `/education/category/${category.slug}` : '/education'} 
           className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy hover:text-brand-green transition-colors mb-6 bg-white border border-brand-accent px-4 py-2 rounded-full shadow-sm"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -361,17 +346,19 @@ const Article: React.FC<{ slug?: string }> = ({ slug }) => {
             </div>
           )}
 
-          <div className="mt-10 rounded-[2rem] border border-brand-accent bg-white p-8">
-            <h2 className="text-3xl font-serif font-bold text-brand-navy mb-6">Common questions</h2>
-            <div className="space-y-5">
-              {articleFaqs.map((faq) => (
-                <div key={faq.question}>
-                  <h3 className="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
-                  <p className="text-brand-muted leading-relaxed">{faq.answer}</p>
-                </div>
-              ))}
+          {articleFaqs.length > 0 && (
+            <div className="mt-10 rounded-[2rem] border border-brand-accent bg-white p-8">
+              <h2 className="text-3xl font-serif font-bold text-brand-navy mb-6">Common questions</h2>
+              <div className="space-y-5">
+                {articleFaqs.map((faq) => (
+                  <div key={faq.question}>
+                    <h3 className="text-xl font-serif font-bold text-brand-navy mb-2">{faq.question}</h3>
+                    <p className="text-brand-muted leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </article>
           </div>
 

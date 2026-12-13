@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CommercialSolarQuotesUK, { commercialFaqs } from '../../components/pages/CommercialSolarQuotesUK';
+import {
+  buildAbsoluteUrl,
+  createBreadcrumbSchema,
+  createFAQSchema,
+  getCommercialQuotesSeo,
+} from '../../lib/seo';
+
+const seo = getCommercialQuotesSeo();
+
+const schema = [
+  createFAQSchema(commercialFaqs),
+  createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Commercial Solar', path: '/commercial-solar' },
+    { name: 'Commercial Solar Quotes', path: seo.path },
+  ]),
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+  image={seo.image}
+  schema={schema}
+  canonical={buildAbsoluteUrl(seo.path)}
+>
+  <CommercialSolarQuotesUK client:load />
+</BaseLayout>

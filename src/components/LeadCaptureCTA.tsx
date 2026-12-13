@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ShieldCheck, MapPin } from 'lucide-react';
 import { useWizardStore } from '../hooks/useWizardStore';
 import { trackFormSubmission, getVisitorData } from '../lib/tracking';
+import { trackLeadConversion } from '../lib/analytics';
 
 type LeadCaptureValues = {
   name: string;
@@ -137,6 +138,11 @@ const LeadCaptureCTA: React.FC = () => {
           'First Seen': visitorData?.first_seen || 'Unknown',
           'Last Seen': visitorData?.last_seen || 'Unknown',
         })
+      });
+
+      trackLeadConversion({
+        category: values.propertyType === 'Commercial' ? 'commercial' : 'residential',
+        source: 'lead_capture_cta',
       });
 
       window.location.href = '/thanks';

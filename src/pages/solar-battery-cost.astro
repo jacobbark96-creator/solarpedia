@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildAbsoluteUrl, createBreadcrumbSchema, createArticleSchema } from '../lib/seo';
 
-const title = 'Solar Battery Storage Cost UK (2024 Guide) | Solarpedia';
+const guideYear = new Date().getFullYear();
+const title = `Solar Battery Storage Cost UK (${guideYear} Guide) | Solarpedia`;
 const description = 'How much does a solar battery cost in the UK? Discover average prices, ROI, and whether battery storage is worth the investment.';
 const keywords = 'solar battery cost UK, solar battery storage cost, how much is a solar battery, solar battery prices, is a solar battery worth it';
 const path = '/solar-battery-cost';
@@ -33,7 +34,7 @@ const schema = [
     <article class="max-w-4xl mx-auto px-4">
       <header class="text-center mb-16">
         <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-navy mb-6">
-          Solar Battery Storage Cost in the UK (2024 Guide)
+          Solar Battery Storage Cost in the UK ({guideYear} Guide)
         </h1>
         <p class="text-xl text-brand-muted leading-relaxed max-w-2xl mx-auto">
           Adding a battery to your solar panels allows you to use free electricity at night. But how much do they cost, and are they actually worth the money?
@@ -45,7 +46,7 @@ const schema = [
         <p class="text-white/80 mb-6 max-w-xl mx-auto">
           Battery viability depends entirely on your daytime energy usage. Use our independent calculator to see if a battery improves your ROI.
         </p>
-        <a href="/solar-payback-calculator/" class="inline-block bg-brand-accent text-brand-navy px-8 py-4 rounded-xl font-bold text-lg hover:bg-white transition-colors">
+        <a href="/wizard/" class="inline-block bg-brand-accent text-brand-navy px-8 py-4 rounded-xl font-bold text-lg hover:bg-white transition-colors">
           Calculate My ROI With a Battery
         </a>
       </div>
@@ -53,7 +54,7 @@ const schema = [
       <div class="prose prose-lg text-brand-navy/80 max-w-none">
         <h2>Average UK Solar Battery Prices</h2>
         <p>
-          In 2024, a standard lithium-ion solar battery in the UK costs between <strong>£2,500 and £6,000</strong> fully installed, depending largely on its storage capacity (measured in kWh).
+          In {guideYear}, a standard lithium-ion solar battery in the UK costs between <strong>£2,500 and £6,000</strong> fully installed, depending largely on its storage capacity (measured in kWh).
         </p>
         <p>
           Here is a breakdown of estimated costs for popular battery sizes:

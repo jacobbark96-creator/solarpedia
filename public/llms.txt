@@ -8,8 +8,6 @@
 
 ## Core tools
 - [Solar savings wizard](https://solarpedia.co.uk/wizard): personalised solar potential, savings and payback estimate.
-- [Solar panel calculator](https://solarpedia.co.uk/solar-calculator): UK solar savings and ROI estimator.
-- [Solar payback calculator](https://solarpedia.co.uk/solar-payback-calculator): estimate payback period for UK panels.
 - [EV charging cost calculator](https://solarpedia.co.uk/tools/ev-charging): cost of charging an electric car at home, on grid vs solar.
 - [Battery ROI calculator](https://solarpedia.co.uk/tools/battery-roi): solar battery return on investment.
 - [System size estimator](https://solarpedia.co.uk/tools/system-size): recommended solar system size in kWp.
@@ -21,10 +19,18 @@
 - [Solar battery cost](https://solarpedia.co.uk/solar-battery-cost): UK battery storage prices.
 - [Commercial solar](https://solarpedia.co.uk/commercial-solar): business and commercial solar guidance.
 - [Commercial solar calculator](https://solarpedia.co.uk/commercial-solar/calculator): business solar ROI assessment.
+- [Commercial solar installation](https://solarpedia.co.uk/commercial-solar/installation): project stages and installer selection.
+- [Commercial solar costs](https://solarpedia.co.uk/commercial-solar/costs): cost per kWp at commercial scale.
+- [Commercial solar ROI](https://solarpedia.co.uk/commercial-solar/roi): payback and returns with stated assumptions.
+- [Commercial battery storage](https://solarpedia.co.uk/commercial-solar/battery-storage): business battery storage guidance.
+- [Warehouse solar](https://solarpedia.co.uk/commercial-solar/warehouse-solar): solar for warehouses and distribution centres.
+- [Agricultural solar](https://solarpedia.co.uk/commercial-solar/agricultural-solar): solar for farms and agricultural businesses.
+- [Industrial solar](https://solarpedia.co.uk/commercial-solar/industrial-solar): solar for factories and manufacturing.
+- [Office solar](https://solarpedia.co.uk/commercial-solar/office-solar): solar for offices and commercial buildings.
 
 ## Quotes and installers
 - [Solar panel quotes by city](https://solarpedia.co.uk/solar-panel-quotes): city quote pages.
-- [Local solar installers by city](https://solarpedia.co.uk/best-solar-installers): city installer pages.
+- [Commercial solar quotes](https://solarpedia.co.uk/commercial-solar/quotes): commercial enquiry and quote comparison.
 - [MCS-certified installers directory](https://solarpedia.co.uk/installers): searchable MCS-accredited installer list.
 
 ## Education

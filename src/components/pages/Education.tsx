@@ -1,115 +1,29 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '../Link';
-import { Search, BookOpen, MessageCircle, FileText, ChevronRight, Newspaper, Battery, Sun, Zap } from 'lucide-react';
+import { Search, BookOpen, MessageCircle, FileText, ChevronRight, Newspaper, Battery, Sun, Zap, Building2, Home } from 'lucide-react';
 import { useLiveNews } from '../../hooks/useLiveNews';
-import { buildAbsoluteUrl, createBreadcrumbSchema, createCollectionPageSchema } from '../../lib/seo';
-import { ARTICLES_DB } from '../../data/articles';
+import { listCategories, listArticles } from '../../data/education';
 
-const categories = [
-  { name: 'Solar Panels', icon: Sun, count: 2 },
-  { name: 'Solar Batteries', icon: Battery, count: 2 },
-  { name: 'Export Tariffs', icon: Zap, count: 2 },
-  { name: 'Costs & Financing', icon: FileText, count: 2 },
-  { name: 'Analysis', icon: Search, count: 2 },
-  { name: 'Myths & Facts', icon: MessageCircle, count: 1 },
-  { name: 'Technical Guides', icon: BookOpen, count: 1 },
-  { name: 'Glossary', icon: BookOpen, count: 114, link: '/glossary' },
-];
-
-const articles = [
-  {
-    title: ARTICLES_DB['is-solar-worth-it-uk'].title,
-    slug: 'is-solar-worth-it-uk',
-    excerpt: 'An impartial look at the current energy landscape, installation costs, and smart export guarantees.',
-    category: 'Analysis',
-    readTime: ARTICLES_DB['is-solar-worth-it-uk'].readTime,
-    image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['solar-myths-explained'].title,
-    slug: 'solar-myths-explained',
-    excerpt: 'We debunk the most common misconceptions about solar panels in the UK climate.',
-    category: 'Myths & Facts',
-    readTime: ARTICLES_DB['solar-myths-explained'].readTime,
-    image: 'https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['best-export-tariffs-uk'].title,
-    slug: 'best-export-tariffs-uk',
-    excerpt: 'Octopus Energy dominates the UK export market in 2026. Compare the best export tariffs available today.',
-    category: 'Export Tariffs',
-    readTime: ARTICLES_DB['best-export-tariffs-uk'].readTime,
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['solar-panel-installation-cost-uk'].title,
-    slug: 'solar-panel-installation-cost-uk',
-    excerpt: 'A practical breakdown of what actually drives install cost, from system size to batteries and roof complexity.',
-    category: 'Costs & Financing',
-    readTime: ARTICLES_DB['solar-panel-installation-cost-uk'].readTime,
-    image: 'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['lfp-vs-nmc-solar-batteries'].title,
-    slug: 'lfp-vs-nmc-solar-batteries',
-    excerpt: 'LFP is the dominant and recommended home battery chemistry. It offers 6,000+ cycles and 15-20 years of life.',
-    category: 'Solar Batteries',
-    readTime: ARTICLES_DB['lfp-vs-nmc-solar-batteries'].readTime,
-    image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['solar-battery-sizing-guide'].title,
-    slug: 'solar-battery-sizing-guide',
-    excerpt: 'The ideal solar battery size depends on your evening electricity usage and solar array size.',
-    category: 'Solar Batteries',
-    readTime: ARTICLES_DB['solar-battery-sizing-guide'].readTime,
-    image: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['solar-panel-bird-proofing'].title,
-    slug: 'solar-panel-bird-proofing',
-    excerpt: 'Bird proofing prevents pigeons from nesting under solar panels, which can cause cable damage and noise.',
-    category: 'Solar Panels',
-    readTime: ARTICLES_DB['solar-panel-bird-proofing'].readTime,
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['solar-panel-cleaning-maintenance'].title,
-    slug: 'solar-panel-cleaning-maintenance',
-    excerpt: 'In the UK, natural rainfall cleans most residential solar panels effectively. Learn when manual cleaning is needed.',
-    category: 'Solar Panels',
-    readTime: ARTICLES_DB['solar-panel-cleaning-maintenance'].readTime,
-    image: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['commercial-solar-for-business-uk'].title,
-    slug: 'commercial-solar-for-business-uk',
-    excerpt: 'A buyer-focused guide to commercial solar economics, procurement, and what to compare in an installer proposal.',
-    category: 'Commercial',
-    readTime: ARTICLES_DB['commercial-solar-for-business-uk'].readTime,
-    image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['planning-permission-for-solar-uk'].title,
-    slug: 'planning-permission-for-solar-uk',
-    excerpt: 'What usually falls under permitted development, what can trigger extra checks, and why it pays to confirm early.',
-    category: 'Technical Guides',
-    readTime: ARTICLES_DB['planning-permission-for-solar-uk'].readTime,
-    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80'
-  },
-  {
-    title: ARTICLES_DB['seg-explained'].title,
-    slug: 'seg-explained',
-    excerpt: 'What the Smart Export Guarantee means, how SEG tariffs compare, and how to qualify for UK solar export payments.',
-    category: 'Export Tariffs',
-    readTime: ARTICLES_DB['seg-explained'].readTime,
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80'
-  }
-];
+// One icon per category slug. Categories themselves come from the education
+// data layer so the hub can never drift from the pages it links to.
+const CATEGORY_ICONS: Record<string, React.FC<{ className?: string }>> = {
+  'solar-panels': Sun,
+  'solar-batteries': Battery,
+  'export-tariffs': Zap,
+  'costs-and-financing': FileText,
+  analysis: Search,
+  'myths-and-facts': MessageCircle,
+  'technical-guides': BookOpen,
+  commercial: Building2,
+  applications: Home,
+};
 
 const Education: React.FC = () => {
   const { news: liveNews, loading: newsLoading } = useLiveNews();
+  const categories = listCategories().filter((category) => category.count > 0);
+  const articles = listArticles();
+  const [featured, ...rest] = articles;
 
   return (
     <div className="bg-brand-white min-h-screen pt-12 pb-24">
@@ -121,28 +35,30 @@ const Education: React.FC = () => {
 
         {/* Categories */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-          {categories.map((cat) => (
-            cat.link ? (
-              <Link 
-                key={cat.name} 
-                to={cat.link}
+          {categories.map((cat) => {
+            const Icon = CATEGORY_ICONS[cat.slug] || BookOpen;
+            return (
+              <Link
+                key={cat.slug}
+                to={`/education/category/${cat.slug}`}
                 className="bg-white p-6 rounded-3xl border border-brand-accent hover:border-brand-navy transition-all text-left group"
               >
-                <cat.icon className="h-8 w-8 text-brand-navy mb-4 group-hover:text-brand-green transition-colors" />
+                <Icon className="h-8 w-8 text-brand-navy mb-4 group-hover:text-brand-green transition-colors" />
                 <h2 className="font-bold text-brand-navy text-lg">{cat.name}</h2>
-                <p className="text-xs text-brand-muted uppercase font-bold tracking-wider">{cat.count} {cat.name === 'Glossary' ? 'Terms' : 'Articles'}</p>
+                <p className="text-xs text-brand-muted uppercase font-bold tracking-wider">
+                  {cat.count} {cat.count === 1 ? 'Article' : 'Articles'}
+                </p>
               </Link>
-            ) : (
-              <button 
-                key={cat.name} 
-                className="bg-white p-6 rounded-3xl border border-brand-accent hover:border-brand-navy transition-all text-left group"
-              >
-                <cat.icon className="h-8 w-8 text-brand-navy mb-4 group-hover:text-brand-green transition-colors" />
-                <h2 className="font-bold text-brand-navy text-lg">{cat.name}</h2>
-                <p className="text-xs text-brand-muted uppercase font-bold tracking-wider">{cat.count} Articles</p>
-              </button>
-            )
-          ))}
+            );
+          })}
+          <Link
+            to="/glossary"
+            className="bg-white p-6 rounded-3xl border border-brand-accent hover:border-brand-navy transition-all text-left group"
+          >
+            <BookOpen className="h-8 w-8 text-brand-navy mb-4 group-hover:text-brand-green transition-colors" />
+            <h2 className="font-bold text-brand-navy text-lg">Glossary</h2>
+            <p className="text-xs text-brand-muted uppercase font-bold tracking-wider">114 Terms</p>
+          </Link>
         </div>
 
         {/* Featured Article */}
@@ -150,7 +66,7 @@ const Education: React.FC = () => {
           <div className="bg-brand-navy rounded-[2rem] overflow-hidden flex flex-col lg:flex-row shadow-2xl">
             <div className="lg:w-1/2">
               <img 
-                src={articles[0].image} 
+                src={featured.image} 
                 alt="Featured"
                 width="800"
                 height="600"
@@ -158,14 +74,14 @@ const Education: React.FC = () => {
               />
             </div>
             <div className="lg:w-1/2 p-12 flex flex-col justify-center">
-              <span className="text-brand-yellow font-bold uppercase tracking-widest text-xs mb-4">Featured Analysis</span>
+              <span className="text-brand-yellow font-bold uppercase tracking-widest text-xs mb-4">Featured {featured.category}</span>
               <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mb-6 leading-tight">
-                {articles[0].title}
+                {featured.title}
               </h2>
               <p className="text-brand-accent text-lg mb-8 leading-relaxed">
-                {articles[0].excerpt}
+                {featured.excerpt}
               </p>
-              <Link to={`/education/article/${articles[0].slug}`} className="inline-flex items-center gap-2 text-white font-bold border-b-2 border-brand-yellow pb-1 hover:text-brand-yellow transition-colors w-fit">
+              <Link to={`/education/article/${featured.slug}`} className="inline-flex items-center gap-2 text-white font-bold border-b-2 border-brand-yellow pb-1 hover:text-brand-yellow transition-colors w-fit">
                 Read Full Analysis
                 <ChevronRight className="h-5 w-5" />
               </Link>
@@ -175,7 +91,7 @@ const Education: React.FC = () => {
 
         {/* Article Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {articles.slice(1).map((article) => (
+          {rest.map((article) => (
             <motion.div 
               key={article.title}
               whileHover={{ y: -8 }}

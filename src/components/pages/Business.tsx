@@ -1,9 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Building2, TrendingUp, ShieldCheck, Factory, Warehouse, Building, ArrowRight } from 'lucide-react';
 import { Link } from '../Link';
-
-import { createBreadcrumbSchema, createServiceSchema } from '../../lib/seo';
+import { COMMERCIAL_PAGE_LINKS } from '../../data/commercialPages';
 
 const Business: React.FC = () => {
   return (
@@ -28,7 +26,7 @@ const Business: React.FC = () => {
                   Get Commercial Estimate
                   <ArrowRight className="h-5 w-5" />
                 </Link>
-                <Link to="/commercial-solar/calculator" className="bg-white/5 border border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center">
+                <Link to="/commercial-solar/quotes" className="bg-white/5 border border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center">
                   Get Commercial Quotes
                 </Link>
               </div>
@@ -47,11 +45,11 @@ const Business: React.FC = () => {
                     <TrendingUp className="h-6 w-6 text-brand-green" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-brand-muted uppercase">Typical ROI</p>
-                    <p className="text-xl font-serif font-bold">18.5% - 24%</p>
+                    <p className="text-xs font-bold text-brand-muted uppercase">Indicative payback</p>
+                    <p className="text-xl font-serif font-bold">4 - 8 years</p>
                   </div>
                 </div>
-                <p className="text-[10px] text-brand-muted">Based on current UK commercial energy prices.</p>
+                <p className="text-[10px] text-brand-muted max-w-[190px]">Illustrative range for daytime-heavy UK sites. Your result depends on load profile and tariff. <a href="/commercial-solar/roi/" className="underline">See assumptions</a>.</p>
               </div>
             </div>
           </div>
@@ -102,20 +100,58 @@ const Business: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { icon: Warehouse, name: 'Warehousing', roi: '3.5 - 5 Years', feature: 'Large roof area optimization' },
-            { icon: Factory, name: 'Manufacturing', roi: '4 - 6 Years', feature: 'High daytime usage matching' },
-            { icon: Building, name: 'Office Blocks', roi: '5 - 8 Years', feature: 'ESG compliance reporting' },
+            { icon: Warehouse, name: 'Warehousing', roi: 'Typical 4 - 7 Years', feature: 'Large roof area optimization', to: '/commercial-solar/warehouse-solar' },
+            { icon: Factory, name: 'Manufacturing', roi: 'Typical 4 - 8 Years', feature: 'High daytime usage matching', to: '/commercial-solar/industrial-solar' },
+            { icon: Building, name: 'Office Blocks', roi: 'Typical 5 - 9 Years', feature: 'ESG compliance reporting', to: '/commercial-solar/office-solar' },
           ].map((type) => (
-            <div key={type.name} className="bg-white p-8 rounded-[2rem] border border-brand-accent shadow-sm hover:shadow-md transition-all">
+            <Link key={type.name} to={type.to} className="group block bg-white p-8 rounded-[2rem] border border-brand-accent shadow-sm hover:shadow-md transition-all">
               <type.icon className="h-10 w-10 text-brand-navy mb-6" />
               <h3 className="text-xl font-serif font-bold text-brand-navy mb-2">{type.name}</h3>
               <div className="flex justify-between items-center mb-4 pb-4 border-b border-brand-accent">
                 <span className="text-sm text-brand-muted">Est. Payback</span>
                 <span className="font-bold text-brand-green">{type.roi}</span>
               </div>
-              <p className="text-sm text-brand-muted leading-relaxed">{type.feature}</p>
-            </div>
+              <p className="text-sm text-brand-muted leading-relaxed mb-4">{type.feature}</p>
+              <span className="inline-flex items-center gap-2 text-brand-navy font-bold group-hover:text-brand-green transition-colors">
+                Read the {type.name.toLowerCase()} guide
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
           ))}
+        </div>
+        <p className="text-xs text-brand-muted text-center mt-8 max-w-2xl mx-auto">
+          Payback ranges are illustrative planning assumptions for daytime-heavy UK sites, not quotes. Your result depends on load profile, tariff and site conditions.
+        </p>
+      </section>
+
+      {/* Explore the commercial solar section */}
+      <section className="py-24 bg-brand-white border-t border-brand-accent">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12">
+            <h2 className="text-4xl font-serif font-bold text-brand-navy mb-4">Explore the commercial solar section</h2>
+            <p className="text-brand-muted text-lg leading-relaxed">
+              Go deeper on the part of commercial solar that matters most to your project - installation, costs, returns, storage, or your specific premises type.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {COMMERCIAL_PAGE_LINKS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="flex items-center justify-between bg-white border border-brand-accent rounded-2xl px-6 py-4 hover:border-brand-navy transition-colors"
+              >
+                <span className="font-bold text-brand-navy">{item.label}</span>
+                <ArrowRight className="h-4 w-4 text-brand-muted" />
+              </Link>
+            ))}
+            <Link
+              to="/commercial-solar/quotes"
+              className="flex items-center justify-between bg-brand-navy text-white rounded-2xl px-6 py-4 hover:shadow-lg transition-all"
+            >
+              <span className="font-bold">Get Commercial Quotes</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -171,9 +207,9 @@ const Business: React.FC = () => {
               <h2 className="text-4xl font-serif font-bold text-brand-navy mb-8">Financial & Tax Efficiency</h2>
               <div className="space-y-6">
                 {[
-                  { title: 'Super-deduction Capital Allowance', desc: 'Claim up to 130% capital allowance on solar plant and machinery.' },
-                  { title: 'VAT for Businesses', desc: 'Understanding VAT recovery on installation and maintenance costs.' },
-                  { title: 'Smart Export Guarantee (SEG)', desc: 'Generate revenue by selling excess energy back to the grid.' },
+                  { title: 'Capital allowances', desc: 'Many UK businesses can claim capital allowances (for example, Full Expensing) on qualifying solar plant and machinery. Confirm eligibility with your accountant.' },
+                  { title: 'VAT for businesses', desc: 'VAT-registered businesses can usually recover VAT charged on installation and maintenance costs.' },
+                  { title: 'Export income', desc: 'Smaller commercial generators may earn income from qualifying exports under the Smart Export Guarantee; larger sites often use a Power Purchase Agreement.' },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-4">
                     <div className="mt-1 h-5 w-5 rounded-full bg-brand-green flex items-center justify-center flex-shrink-0">
@@ -186,25 +222,29 @@ const Business: React.FC = () => {
                   </div>
                 ))}
               </div>
+              <p className="text-xs text-brand-muted mt-6 max-w-md">
+                Tax and incentive treatment varies by business and changes over time. This is general information, not tax advice.
+              </p>
             </div>
             <div className="lg:w-1/2 bg-brand-navy rounded-3xl p-8 text-white">
-              <h3 className="text-xl font-serif font-bold mb-6">Commercial Savings Calculator</h3>
+              <h3 className="text-xl font-serif font-bold mb-2">Commercial savings model</h3>
+              <p className="text-sm text-brand-accent mb-6">Illustrative planning assumptions - model your own figures with the calculator.</p>
               <div className="space-y-4 mb-8">
-                <div className="flex justify-between text-sm">
-                  <span>Annual Energy Bill</span>
-                  <span className="font-bold">£25,000+</span>
-                </div>
-                <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                  <div className="h-full bg-brand-yellow w-3/4" />
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Potential Annual Savings</span>
-                  <span className="font-bold text-brand-yellow">£18,750</span>
-                </div>
+                {[
+                  { label: 'Daytime self-consumption', value: '60% - 90%' },
+                  { label: 'Modelled payback', value: '4 - 8 years' },
+                  { label: 'System design life', value: '25+ years' },
+                ].map((row) => (
+                  <div key={row.label} className="flex justify-between text-sm border-b border-white/10 pb-3">
+                    <span>{row.label}</span>
+                    <span className="font-bold text-brand-yellow">{row.value}</span>
+                  </div>
+                ))}
               </div>
               <Link to="/wizard" className="w-full bg-white text-brand-navy py-4 rounded-full font-bold hover:bg-brand-accent transition-all flex items-center justify-center">
                 Run Detailed ROI Simulation
               </Link>
+              <p className="text-[10px] text-brand-accent mt-4">Not a quotation. Actual results depend on your site survey, load profile and tariff.</p>
             </div>
           </div>
         </div>

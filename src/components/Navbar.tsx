@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
           
           <div className="hidden md:flex items-center space-x-6">
             <Link to="/solar-panel-quotes" onClick={handleNavClick} className="text-brand-navy hover:text-brand-green text-sm font-medium transition-colors">Quotes</Link>
-            <Link to="/best-solar-installers" onClick={handleNavClick} className="text-brand-navy hover:text-brand-green text-sm font-medium transition-colors">Local Installers</Link>
+            <Link to="/installers" onClick={handleNavClick} className="text-brand-navy hover:text-brand-green text-sm font-medium transition-colors">Local Installers</Link>
             <Link to="/education" onClick={handleNavClick} className="text-brand-navy hover:text-brand-green text-sm font-medium transition-colors">Education</Link>
             <Link to="/tools" onClick={handleNavClick} className="text-brand-navy hover:text-brand-green text-sm font-medium transition-colors">Tools</Link>
             <Link to="/commercial-solar" onClick={handleNavClick} className="text-brand-navy hover:text-brand-green text-sm font-medium transition-colors">Commercial</Link>
@@ -47,7 +47,7 @@ const Navbar: React.FC = () => {
       {isOpen && (
         <div className="md:hidden bg-brand-white border-b border-brand-accent py-4 px-4 space-y-4 shadow-lg">
           <Link to="/solar-panel-quotes" className="block text-brand-navy font-medium" onClick={handleNavClick}>Solar Quotes</Link>
-          <Link to="/best-solar-installers" className="block text-brand-navy font-medium" onClick={handleNavClick}>Local Installers</Link>
+          <Link to="/installers" className="block text-brand-navy font-medium" onClick={handleNavClick}>Local Installers</Link>
           <Link to="/education" className="block text-brand-navy font-medium" onClick={handleNavClick}>Education</Link>
           <Link to="/tools" className="block text-brand-navy font-medium" onClick={handleNavClick}>Calculators & Tools</Link>
           <Link to="/commercial-solar" className="block text-brand-navy font-medium" onClick={handleNavClick}>Commercial Solar</Link>

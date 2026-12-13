@@ -28,11 +28,10 @@ const Footer: React.FC = () => {
             <h4 className="font-bold text-lg mb-6">Explore</h4>
             <ul className="space-y-4 text-brand-accent text-sm">
               <li><Link to="/solar-panel-quotes" onClick={handleFooterClick} className="hover:text-white transition-colors">Get Solar Quotes</Link></li>
-              <li><Link to="/best-solar-installers" onClick={handleFooterClick} className="hover:text-white transition-colors">Local Solar Installers</Link></li>
+              <li><Link to="/installers" onClick={handleFooterClick} className="hover:text-white transition-colors">Local Solar Installers</Link></li>
               <li><Link to="/education" onClick={handleFooterClick} className="hover:text-white transition-colors">Education Hub</Link></li>
               <li><Link to="/tools" onClick={handleFooterClick} className="hover:text-white transition-colors">Calculators & Tools</Link></li>
               <li><Link to="/commercial-solar" onClick={handleFooterClick} className="hover:text-white transition-colors">Commercial Solar</Link></li>
-              <li><Link to="/installers" onClick={handleFooterClick} className="hover:text-white transition-colors">Vetted Installers</Link></li>
               <li><Link to="/wizard" onClick={handleFooterClick} className="hover:text-white transition-colors">Savings Wizard</Link></li>
             </ul>
           </div>

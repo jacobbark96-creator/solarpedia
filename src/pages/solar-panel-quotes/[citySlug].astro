@@ -9,6 +9,14 @@ import {
   createFAQSchema,
   buildAbsoluteUrl,
 } from '../../lib/seo';
+import {
+  getCityContext,
+  getCityFaqs,
+  getNearbyCities,
+  getPostcodeAreas,
+  getRegion,
+} from '../../data/cityLocalInfo';
+import { getInstallerCountForCity } from '../../lib/cityInstallers';
 
 export async function getStaticPaths() {
   return cities.map((city) => ({
@@ -21,21 +29,13 @@ const { citySlug } = Astro.params;
 const { city } = Astro.props;
 
 const seo = getSolarQuotesCitySeo(city);
+const region = getRegion(city.regionCode);
+const installerCount = getInstallerCountForCity(city.slug);
+const postcodeAreas = getPostcodeAreas(city.slug);
+const context = getCityContext(city.slug);
+const nearbyCities = getNearbyCities(city.slug);
 
-const cityFaqs = [
-  {
-    question: `How many solar quotes should I compare in ${city.name}?`,
-    answer: `Three is usually enough to compare price, equipment, installation approach, and warranty terms without creating unnecessary noise in the buying process.`,
-  },
-  {
-    question: `Does postcode matter when requesting quotes in ${city.name}?`,
-    answer: `Yes. Postcode helps route your enquiry to installers who actually cover your part of ${city.name} and influences travel, survey speed, and installer availability.`,
-  },
-  {
-    question: `What should I prepare before asking for solar quotes in ${city.name}?`,
-    answer: 'Have your postcode, roof details, approximate bill size, and any battery or EV plans ready so installers can scope the project more accurately.',
-  },
-];
+const cityFaqs = getCityFaqs(city, region, installerCount);
 
 const schema = [
   createServiceSchema({
@@ -62,7 +62,7 @@ const schema = [
   schema={schema}
   canonical={buildAbsoluteUrl(seo.path)}
 >
-  <SolarPanelQuotesCity citySlug={citySlug} client:load />
+  <SolarPanelQuotesCity citySlug={citySlug} installerCount={installerCount} faqs={cityFaqs} client:load />
 
   <section class="py-20 bg-brand-white border-t border-brand-accent">
     <div class="max-w-4xl mx-auto px-4">
@@ -70,12 +70,20 @@ const schema = [
         Getting solar panel quotes in {city.name}
       </h2>
       <div class="prose prose-lg text-brand-navy/80">
+        {context && <p>{context}</p>}
         <p>
           Most of the spread between quotes in {city.name} comes down to how completely your enquiry is scoped.
           A request that includes postcode, roof details, usage pattern, and any battery or EV plans routes to
           installers who actually cover your area, which means the quotes you receive are comparable rather than
           rough guesses.
         </p>
+        {region && (
+          <p>
+            For planning purposes, our {region.region} benchmark models roughly £{region.avgBillSavings} in average
+            annual bill savings and about {region.paybackPeriodYears} years payback for a typical 4kWp system.
+            These are regional planning figures, not quotes — your own result depends on your roof, usage and tariff.
+          </p>
+        )}
         <h3 class="text-2xl font-serif font-bold text-brand-navy mt-10 mb-4">
           What a complete solar quote in {city.name} should include
         </h3>
@@ -92,8 +100,26 @@ const schema = [
           {' '}<a href="/tools/" class="text-brand-green font-bold hover:underline">solar calculators</a> give you an
           independent read on system size, generation, and payback for {city.name}, so you can tell whether each
           proposal is realistic. If you want to check who is behind the quotes first, review
-          {' '}<a href={`/best-solar-installers/${city.slug}/`} class="text-brand-green font-bold hover:underline">local solar panel installers in {city.name}</a>.
+          {' '}<a href="/installers/" class="text-brand-green font-bold hover:underline">MCS-certified solar installers covering {city.name}</a>.
         </p>
+        {postcodeAreas.length > 0 && (
+          <p>
+            This page covers the {postcodeAreas.join(', ')} postcode areas. Installers are more efficient when
+            they already work regularly across these areas, so your postcode is used to route your enquiry to
+            relevant local coverage.
+          </p>
+        )}
+        {nearbyCities.length > 0 && (
+          <p>
+            Comparing nearby areas? You can also request quotes in
+            {' '}{nearbyCities.map((nearby, index) => (
+              <>
+                {index > 0 && (index === nearbyCities.length - 1 ? ' and ' : ', ')}
+                <a href={`/solar-panel-quotes/${nearby.slug}/`} class="text-brand-green font-bold hover:underline">{nearby.name}</a>
+              </>
+            ))}.
+          </p>
+        )}
       </div>
     </div>
   </section>

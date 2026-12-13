@@ -4,13 +4,18 @@ import CityHero from '../CityHero';
 import { Zap, TrendingUp, ShieldCheck, Database, ArrowRight } from 'lucide-react';
 import cities from '../../data/ukCities.json';
 import { UK_REGIONS_DATA } from '../../data/mockData';
+import { getNearbyCities, getPostcodeAreas } from '../../data/cityLocalInfo';
 import { 
   getSolarQuotesCitySeo, 
 } from '../../lib/seo';
 
 type City = { name: string; slug: string; regionCode: string };
 
-const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => {
+const SolarPanelQuotesCity: React.FC<{
+  citySlug?: string;
+  installerCount?: number;
+  faqs?: { question: string; answer: string }[];
+}> = ({ citySlug, installerCount = 0, faqs = [] }) => {
 
   const cityList = cities as City[];
   const city = useMemo(() => {
@@ -22,35 +27,18 @@ const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => 
     return UK_REGIONS_DATA[city.regionCode] || null;
   }, [city]);
 
+  // Real geographic neighbours rather than an arbitrary offset in the city list.
   const nearbyCities = useMemo(() => {
     if (!city) return [];
-    const index = cityList.findIndex((c) => c.slug === city.slug);
-    const offsets = [-2, -1, 1, 2];
-    return offsets
-      .map((offset) => cityList[index + offset])
-      .filter(Boolean)
-      .slice(0, 4);
-  }, [city, cityList]);
+    return getNearbyCities(city.slug);
+  }, [city]);
+
+  const postcodeAreas = useMemo(() => {
+    if (!city) return [];
+    return getPostcodeAreas(city.slug);
+  }, [city]);
 
   const seo = city ? getSolarQuotesCitySeo(city) : null;
-
-  const cityFaqs = useMemo(() => {
-    if (!city) return [];
-    return [
-      {
-        question: `How many solar quotes should I compare in ${city.name}?`,
-        answer: `Three is usually enough to compare price, equipment, installation approach, and warranty terms without creating unnecessary noise in the buying process.`,
-      },
-      {
-        question: `Does postcode matter when requesting quotes in ${city.name}?`,
-        answer: `Yes. Postcode helps route your enquiry to installers who actually cover your part of ${city.name} and influences travel, survey speed, and installer availability.`,
-      },
-      {
-        question: `What should I prepare before asking for solar quotes in ${city.name}?`,
-        answer: 'Have your postcode, roof details, approximate bill size, and any battery or EV plans ready so installers can scope the project more accurately.',
-      },
-    ];
-  }, [city]);
 
   if (!city) {
     return (
@@ -129,6 +117,47 @@ const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => 
               </div>
             </div>
 
+            {(installerCount > 0 || postcodeAreas.length > 0) && (
+              <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
+                <h2 className="text-2xl font-serif font-bold text-brand-navy mb-4">
+                  MCS-certified installer coverage in {city.name}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                  {installerCount > 0 && (
+                    <div className="p-5 bg-brand-white rounded-2xl border border-brand-accent">
+                      <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-2">
+                        Installers covering {city.name}
+                      </p>
+                      <p className="text-3xl font-serif font-bold text-brand-navy">{installerCount}</p>
+                      <p className="text-xs text-brand-muted mt-1">
+                        listed in Solarpedia's MCS-sourced directory
+                      </p>
+                    </div>
+                  )}
+                  {postcodeAreas.length > 0 && (
+                    <div className="p-5 bg-brand-white rounded-2xl border border-brand-accent">
+                      <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-2">
+                        Postcode areas
+                      </p>
+                      <p className="text-sm font-bold text-brand-navy">{postcodeAreas.join(', ')}</p>
+                      <p className="text-xs text-brand-muted mt-1">covered by this page</p>
+                    </div>
+                  )}
+                </div>
+                <p className="text-sm text-brand-muted leading-relaxed mb-6">
+                  The count reflects directory installers that list {city.name} within their coverage area. We don't
+                  publish ratings or reviews we can't verify, so always check an installer's MCS certification number
+                  before you commit.
+                </p>
+                <Link
+                  to="/installers"
+                  className="inline-flex items-center gap-2 text-brand-navy font-bold text-sm hover:gap-3 transition-all"
+                >
+                  Browse MCS-certified installers <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
+
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
               <h2 className="text-2xl font-serif font-bold text-brand-navy mb-4">Local installation factors for {city.name}</h2>
               <p className="text-brand-muted leading-relaxed mb-6">
@@ -169,10 +198,10 @@ const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => 
                   Estimate savings for my roof
                 </Link>
                 <Link
-                  to={`/best-solar-installers/${city.slug}`}
+                  to="/installers"
                   className="bg-white border border-brand-accent text-brand-navy px-8 py-4 rounded-full font-bold text-base hover:border-brand-navy transition-all text-center"
                 >
-                  View installers in {city.name}
+                  Browse MCS-certified installers
                 </Link>
               </div>
             </div>
@@ -204,7 +233,7 @@ const SolarPanelQuotesCity: React.FC<{ citySlug?: string }> = ({ citySlug }) => 
             <div className="bg-white border border-brand-accent rounded-[2.5rem] p-8 md:p-10">
               <h2 className="text-2xl font-serif font-bold text-brand-navy mb-4">Common questions in {city.name}</h2>
               <div className="space-y-6">
-                {cityFaqs.map((item) => (
+                {faqs.map((item) => (
                   <div key={item.question}>
                     <h3 className="text-xl font-serif font-bold text-brand-navy mb-2">{item.question}</h3>
                     <p className="text-brand-muted leading-relaxed">{item.answer}</p>

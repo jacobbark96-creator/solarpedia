@@ -1,54 +1,52 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Article from '../../../components/pages/Article';
-import { ARTICLES_DB, AUTHORS } from '../../../data/articles';
+import { AUTHORS } from '../../../data/articles';
+import { ALL_ARTICLES, getArticleMeta, listCategories } from '../../../data/education';
 import { createArticleSchema, createBreadcrumbSchema, createFAQSchema, OG_IMAGES, buildAbsoluteUrl } from '../../../lib/seo';
 
 export async function getStaticPaths() {
-  return Object.keys(ARTICLES_DB).map((slug) => ({
+  return Object.keys(ALL_ARTICLES).map((slug) => ({
     params: { slug },
   }));
 }
 
 const { slug } = Astro.params;
-const article = ARTICLES_DB[slug];
-const author = article ? AUTHORS[article.authorId] : null;
+const article = ALL_ARTICLES[slug];
 
 if (!article) {
   return Astro.redirect('/404');
 }
 
-const articlePath = `/education/article/${slug}`;
-const articleDescription = article.description || `Read Solarpedia's guide to ${article.title.toLowerCase()} with UK-focused analysis, practical context, and buying guidance.`;
+const meta = getArticleMeta(slug);
 
-const articleFaqs = [
-  {
-    question: `How should I use this ${article.category.toLowerCase()} guide?`,
-    answer: 'Use it as a decision-support page, then move into the savings wizard, quote pages, or installer directory depending on how close you are to buying.',
-  },
-  {
-    question: 'Should I compare quotes before speaking to installers?',
-    answer: 'Yes. Shortlisting installers, understanding likely costs, and knowing your roof and usage assumptions will usually lead to stronger and more comparable proposals.',
-  },
-  {
-    question: 'What is the next best step after reading this article?',
-    answer: 'If you are still researching, continue through the education hub. If you are moving toward purchase, use the wizard or city quote pages so you can compare real options.',
-  },
-];
+const author = AUTHORS[article.authorId];
+const articlePath = `/education/article/${slug}`;
+const articleDescription = meta?.excerpt
+  || article.description
+  || `Read Solarpedia's guide to ${article.title.toLowerCase()} with UK-focused analysis, practical context, and buying guidance.`;
+
+// Per-article FAQs (kept in the data layer so the visible copy and the
+// FAQPage schema are always identical).
+const articleFaqs = meta?.faqs ?? [];
+
+const category = listCategories().find((entry) => entry.name === article.category);
 
 const schema = [
   createArticleSchema({
     headline: article.title,
     description: articleDescription,
     path: articlePath,
+    image: meta?.image,
     authorName: author?.name || article.authorId,
     datePublished: article.date,
     dateModified: article.date,
   }),
-  createFAQSchema(articleFaqs),
+  ...(articleFaqs.length ? [createFAQSchema(articleFaqs)] : []),
   createBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Education', path: '/education' },
+    ...(category ? [{ name: article.category, path: `/education/category/${category.slug}` }] : []),
     { name: article.title, path: articlePath },
   ]),
 ];
@@ -57,7 +55,8 @@ const schema = [
 <BaseLayout 
   title={`${article.title} | Solarpedia`}
   description={articleDescription}
-  image={OG_IMAGES.education}
+  keywords={meta?.keywords}
+  image={meta?.image || OG_IMAGES.education}
   schema={schema}
   canonical={buildAbsoluteUrl(articlePath)}
 >

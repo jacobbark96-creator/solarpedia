@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   ArrowRight, TrendingUp, Shield, Zap, ShieldCheck, Scale,
   Database, Newspaper, ChevronRight, Info, Calendar
 } from 'lucide-react';
 import { Link } from '../Link';
-import { NATIONAL_AVERAGES } from '../../data/mockData';
+import { NATIONAL_AVERAGES, UK_REGIONS_DATA } from '../../data/mockData';
+import type { PostcodeData } from '../../types';
 import UKMap from '../UKMap';
 import { useLiveNews } from '../../hooks/useLiveNews';
 import cities from '../../data/ukCities.json';
@@ -13,25 +14,96 @@ import { createBreadcrumbSchema, createWebsiteSchema, createFAQSchema, OG_IMAGES
 
 const homeFaqs = [
   {
-    question: 'Is solar worth it in the UK?',
+    question: 'How do I get solar panel quotes in the UK?',
     answer:
-      'For many homes and businesses, yes. The answer depends on roof area, direction, daytime electricity use, battery plans, and local installation costs.',
+      'Enter your postcode, property type and energy usage, then compare up to 3 free, no-obligation quotes from MCS-certified installers covering your area. Every quote is matched to your roof and electricity demand.',
   },
   {
     question: 'How much do solar panels cost in the UK?',
     answer:
-      'Costs vary by system size, roof complexity, battery storage, scaffolding, and electrical upgrades. That is why city quote pages and the savings wizard are useful starting points.',
+      'Costs vary by system size, roof complexity, battery storage, scaffolding, and electrical upgrades. That is why city quote pages and the savings wizard are useful starting points before you request quotes.',
   },
   {
     question: 'How do I compare solar installers properly?',
     answer:
       'Check MCS certification, survey quality, workmanship warranties, projected generation, battery specification, monitoring, and aftercare support rather than comparing only the headline price.',
   },
+  {
+    question: 'Is solar worth it in the UK?',
+    answer:
+      'For many homes and businesses, yes. The answer depends on roof area, direction, daytime electricity use, battery plans, and local installation costs.',
+  },
 ];
+
+// The city photo that stands in for each region on the hero card. Regions with
+// no entry (East of England) keep the generic solar image.
+const REGION_IMAGE: Record<string, { slug: string; name: string }> = {
+  SCO: { slug: 'edinburgh', name: 'Edinburgh' },
+  NE: { slug: 'newcastle', name: 'Newcastle' },
+  NW: { slug: 'manchester', name: 'Manchester' },
+  YOR: { slug: 'leeds', name: 'Leeds' },
+  WAL: { slug: 'cardiff', name: 'Cardiff' },
+  WM: { slug: 'birmingham', name: 'Birmingham' },
+  EM: { slug: 'nottingham', name: 'Nottingham' },
+  SW: { slug: 'bristol', name: 'Bristol' },
+  SE: { slug: 'southampton', name: 'Southampton' },
+  LON: { slug: 'london', name: 'London' },
+  NI: { slug: 'belfast', name: 'Belfast' },
+};
+
+const DEFAULT_HERO_IMAGE =
+  'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80';
+
+// Until the visitor's own region is known the hero card shows a UK-wide
+// average, so nobody is ever shown a region that is not theirs.
+const UK_AVERAGE: PostcodeData = (() => {
+  const regions = Object.values(UK_REGIONS_DATA);
+  const mean = (pick: (region: PostcodeData) => number) =>
+    regions.reduce((total, region) => total + pick(region), 0) / regions.length;
+
+  return {
+    postcode: 'UK',
+    region: 'United Kingdom',
+    avgInstallCost: Math.round(mean((r) => r.avgInstallCost)),
+    avgSunlightHours: Math.round(mean((r) => r.avgSunlightHours)),
+    avgBillSavings: Math.round(mean((r) => r.avgBillSavings)),
+    paybackPeriodYears: Number(mean((r) => r.paybackPeriodYears).toFixed(1)),
+    efficiencyScore: Math.round(mean((r) => r.efficiencyScore)),
+    roiPercentage: Number(mean((r) => r.roiPercentage).toFixed(1)),
+  };
+})();
 
 const Home: React.FC = () => {
   const { news: liveNews, loading: newsLoading } = useLiveNews();
   const topCityPages = (cities as { name: string; slug: string }[]).slice(0, 6);
+
+  const [region, setRegion] = useState<string | null>(null);
+
+  // Ask the edge where the visitor is, so the hero benchmark — and its photo —
+  // reflect their own region rather than a fixed one. A slow or failed call
+  // simply leaves the UK-wide figures in place.
+  useEffect(() => {
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+
+    fetch('/api/resolve-partner', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : { region: null }))
+      .then((data: { region?: string | null }) => {
+        if (!cancelled && data.region && UK_REGIONS_DATA[data.region]) setRegion(data.region);
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      clearTimeout(timer);
+    };
+  }, []);
+
+  const benchmark = region ? UK_REGIONS_DATA[region] : UK_AVERAGE;
+  const localImage = region ? REGION_IMAGE[region] : undefined;
 
   return (
     <div className="bg-brand-white">
@@ -75,18 +147,18 @@ const Home: React.FC = () => {
               transition={{ duration: 0.6 }}
             >
               <h1 className="text-5xl lg:text-6xl font-serif font-bold text-brand-navy leading-[1.1] mb-8">
-                Find out if solar is <span className="text-brand-green italic">actually</span> worth it for your property.
+                Compare solar panel <span className="text-brand-green italic">quotes</span> from trusted UK installers.
               </h1>
               <p className="text-xl text-brand-muted leading-relaxed mb-10 max-w-xl">
-                Independent UK solar insights, cost estimates and savings forecasts powered by real energy data. We are not installers—just data-driven guidance for your home or business.
+                Get up to 3 free, no-obligation solar panel quotes from MCS-certified installers covering your postcode. Independent guidance and real UK cost data for your home or business.
               </p>
               <div className="flex flex-col sm:flex-row gap-5">
                 <Link to="/wizard" className="bg-brand-navy text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 group">
-                  Check Your Potential Savings
+                  Get Your Free Solar Quotes
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link to="/education" className="bg-white border border-brand-accent text-brand-navy px-8 py-4 rounded-full font-bold text-lg hover:border-brand-navy transition-all flex items-center justify-center">
-                  Explore Solar Costs
+                <Link to="/installers" className="bg-white border border-brand-accent text-brand-navy px-8 py-4 rounded-full font-bold text-lg hover:border-brand-navy transition-all flex items-center justify-center">
+                  Compare Local Installers
                 </Link>
               </div>
               
@@ -114,10 +186,10 @@ const Home: React.FC = () => {
                 <div className="flex justify-between items-start mb-10">
                   <div>
                     <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-2">Regional Benchmark</p>
-                    <h2 className="text-3xl font-serif font-bold text-brand-navy">South West England</h2>
+                    <h2 className="text-3xl font-serif font-bold text-brand-navy">{benchmark.region}</h2>
                   </div>
                   <div className="bg-brand-green/10 px-4 py-2 rounded-2xl text-brand-green font-bold text-sm">
-                    +15.2% ROI
+                    +{benchmark.roiPercentage}% ROI
                   </div>
                 </div>
 
@@ -125,24 +197,24 @@ const Home: React.FC = () => {
                   <div className="p-6 bg-brand-white rounded-3xl border border-brand-accent">
                     <Zap className="h-6 w-6 text-brand-yellow mb-4" />
                     <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Annual Savings</p>
-                    <p className="text-2xl font-serif font-bold">£1,240</p>
+                    <p className="text-2xl font-serif font-bold">£{benchmark.avgBillSavings.toLocaleString()}</p>
                   </div>
                   <div className="p-6 bg-brand-white rounded-3xl border border-brand-accent">
                     <TrendingUp className="h-6 w-6 text-brand-green mb-4" />
                     <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Payback</p>
-                    <p className="text-2xl font-serif font-bold">7.2 Years</p>
+                    <p className="text-2xl font-serif font-bold">{benchmark.paybackPeriodYears} Years</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
                     <span className="text-brand-muted">Suitability Score</span>
-                    <span className="text-brand-navy">92%</span>
+                    <span className="text-brand-navy">{benchmark.efficiencyScore}%</span>
                   </div>
                   <div className="h-3 bg-brand-accent/30 rounded-full overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
-                      animate={{ width: '92%' }}
+                      animate={{ width: `${benchmark.efficiencyScore}%` }}
                       transition={{ duration: 1, delay: 1 }}
                       className="h-full bg-brand-navy"
                     />
@@ -150,11 +222,12 @@ const Home: React.FC = () => {
                 </div>
               </div>
 
-              {/* Decorative images */}
+              {/* Decorative images — the top square carries the visitor's area
+                  once their region is known, and a generic solar roof until. */}
               <div className="absolute -top-12 -right-12 w-64 h-64 rounded-[2rem] overflow-hidden shadow-2xl -z-0 rotate-6 border-4 border-white">
                 <img 
-                  src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80" 
-                  alt="Solar Roof"
+                  src={localImage ? `/images/locations/${localImage.slug}.jpg` : DEFAULT_HERO_IMAGE} 
+                  alt={localImage ? `A view of ${localImage.name}` : 'Solar panels on a UK roof'}
                   width="600"
                   height="600"
                   className="w-full h-full object-cover"
@@ -253,14 +326,14 @@ const Home: React.FC = () => {
               Popular solar searches
             </p>
             <h2 className="text-4xl font-serif font-bold text-brand-navy mb-5">
-              Explore solar quotes, installers, and business solar in one place
+              Explore solar quotes, costs, batteries and business solar
             </h2>
             <p className="text-lg text-brand-muted leading-relaxed">
               Solarpedia is built to answer both research-stage and buyer-stage searches. Whether you want to understand solar costs, compare installers, or request commercial solar quotes, start from the hub that matches your intent.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             {[
               {
                 title: 'Solar panel quotes by city',
@@ -269,16 +342,34 @@ const Home: React.FC = () => {
                 cta: 'Browse quote pages',
               },
               {
-                title: 'Local solar installers by city',
-                desc: 'Use city installer pages and directory content to compare providers, credentials, and next-step actions.',
-                link: '/best-solar-installers',
-                cta: 'Compare installers',
+                title: 'Local solar installers',
+                desc: 'Search the MCS-certified installer directory and compare providers by area, technology and accreditation.',
+                link: '/installers',
+                cta: 'Search installers',
+              },
+              {
+                title: 'Solar panel costs',
+                desc: 'See typical UK installation prices by system size and understand what drives the final quote you receive.',
+                link: '/solar-panels-cost',
+                cta: 'View cost guide',
+              },
+              {
+                title: 'Solar battery storage',
+                desc: 'Understand battery costs, payback periods and how adding storage changes the savings from your panels.',
+                link: '/solar-battery-cost',
+                cta: 'Explore batteries',
               },
               {
                 title: 'Commercial solar UK',
                 desc: 'Find commercial solar guidance for warehouses, offices, schools, farms, retail sites, and industrial premises.',
                 link: '/commercial-solar',
                 cta: 'Explore commercial solar',
+              },
+              {
+                title: 'Savings calculator',
+                desc: 'Estimate your roof suitability, annual generation, savings and payback period in a couple of minutes.',
+                link: '/wizard',
+                cta: 'Run the calculator',
               },
             ].map((item) => (
               <div key={item.title} className="bg-brand-white rounded-[2rem] border border-brand-accent p-8">

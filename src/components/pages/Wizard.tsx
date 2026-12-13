@@ -22,6 +22,7 @@ import {
 
 import { lookupPropertyRoofEstimate } from '../../lib/propertyLookup';
 import { trackFormSubmission, getVisitorData, trackWizardStep } from '../../lib/tracking';
+import { trackLeadConversion } from '../../lib/analytics';
 import { NATIONAL_AVERAGES, UK_REGIONS_DATA } from '../../data/mockData';
 
 // Web3Forms access key for lead-notification emails. It is safe to keep in
@@ -185,6 +186,16 @@ const Wizard: React.FC = () => {
         solar_data: solarData,
         bill_url: data.billUploaded ? 'uploaded_securely' : null
       });
+
+      // GA4 / Ads conversion for a captured lead (residential or commercial).
+      if (lead) {
+        trackLeadConversion({
+          category: data.propertyType === 'commercial' ? 'commercial' : 'residential',
+          source: 'wizard',
+          leadScore: finalScore,
+          intent: intentValue,
+        });
+      }
 
       // Email notification is best-effort: it must never block the redirect to
       // /results, so fire it in the background with keepalive. Web3Forms responds

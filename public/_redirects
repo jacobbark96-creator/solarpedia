@@ -3,4 +3,14 @@ https://www.solarpedia.co.uk/* https://solarpedia.co.uk/:splat 301!
 
 # Commercial pillar redirects
 /business /commercial-solar 301
-/commercial-solar-quotes-uk /commercial-solar 301
+/commercial-solar-quotes-uk /commercial-solar/quotes 301
+
+# Consolidate the two installer directories onto the MCS-certified directory
+/best-solar-installers /installers 301
+/best-solar-installers/* /installers 301
+
+# Consolidate duplicate calculators onto the canonical savings wizard
+/solar-calculator /wizard 301
+/solar-calculator/* /wizard 301
+/solar-payback-calculator /wizard 301
+/solar-payback-calculator/* /wizard 301

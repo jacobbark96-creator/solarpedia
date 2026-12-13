@@ -1,16 +1,21 @@
 // Cloudflare Pages Function — /api/resolve-partner
 //
-// Decides which partner the Sunny widget should present to a visitor:
+// Reports where the caller is, and which partner the Sunny widget should show:
 //
 //   1. Cloudflare's own geo data (request.cf) gives a latitude/longitude for
 //      the caller, so no third-party geolocation call is needed in production.
-//   2. A ray-cast point-in-polygon test against public/postcode-areas.geojson
-//      turns that point into a postcode area (e.g. M, SK, AB).
+//   2. A ray-cast point-in-polygon test against public/uk-regions.json resolves
+//      the region (e.g. SW, LON) behind the home-page benchmark, and against
+//      public/postcode-areas.geojson the postcode area (e.g. M, SK, AB).
 //   3. The publicly readable partner tables map that area to a partner.
 //
-// Every step falls through to { partner: null }, which renders the generic
-// Sunny skin. Northern Ireland always falls through, since the shapes are GB
-// only. Only the anon key is used here — nothing on this path can write.
+// Every step falls through to null: an unknown caller gets
+// { area: null, region: null, partner: null }, which renders the generic Sunny
+// skin and the UK-wide benchmark. Northern Ireland has no partner coverage,
+// since the postcode-area shapes are GB only. Only the anon key is used here —
+// nothing on this path can write.
+
+import { feature } from 'topojson-client';
 
 const SUPABASE_URL = 'https://zzkbhamiclvktzrrkwxd.supabase.co';
 const SUPABASE_ANON_KEY =
@@ -38,8 +43,25 @@ interface Location {
   country: string | null;
 }
 
+// The 12 regions the map is drawn from, as named in public/uk-regions.json.
+const NAME_TO_CODE: Record<string, string> = {
+  Scotland: 'SCO',
+  'North East': 'NE',
+  'North West': 'NW',
+  'Yorkshire and The Humber': 'YOR',
+  Wales: 'WAL',
+  'West Midlands': 'WM',
+  'East Midlands': 'EM',
+  'East of England': 'EE',
+  'South West': 'SW',
+  'South East': 'SE',
+  London: 'LON',
+  'Northern Ireland': 'NI',
+};
+
 // Parsed once per isolate, then reused for every request it serves.
 let shapes: AreaShape[] | null = null;
+let regions: AreaShape[] | null = null;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -51,6 +73,27 @@ const json = (body: unknown, status = 200) =>
       'Cache-Control': 'private, max-age=600',
     },
   });
+
+/** Bounds plus polygons for one named shape, so lookups can reject fast. */
+const toShape = (name: string, polygons: number[][][][]): AreaShape => {
+  let minLon = Infinity;
+  let minLat = Infinity;
+  let maxLon = -Infinity;
+  let maxLat = -Infinity;
+
+  for (const polygon of polygons) {
+    for (const ring of polygon) {
+      for (const [lon, lat] of ring) {
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      }
+    }
+  }
+
+  return { area: name, bbox: [minLon, minLat, maxLon, maxLat], polygons };
+};
 
 /** Loads and indexes the postcode-area boundaries from the site's own assets. */
 const loadShapes = async (request: Request, env: Env): Promise<AreaShape[]> => {
@@ -64,31 +107,42 @@ const loadShapes = async (request: Request, env: Env): Promise<AreaShape[]> => {
     features: Array<{ properties: { area: string }; geometry: { coordinates: number[][][][] } }>;
   };
 
-  shapes = geo.features.map((feature) => {
-    let minLon = Infinity;
-    let minLat = Infinity;
-    let maxLon = -Infinity;
-    let maxLat = -Infinity;
+  shapes = geo.features.map((shape) => toShape(shape.properties.area, shape.geometry.coordinates));
+  return shapes;
+};
 
-    for (const polygon of feature.geometry.coordinates) {
-      for (const ring of polygon) {
-        for (const [lon, lat] of ring) {
-          if (lon < minLon) minLon = lon;
-          if (lon > maxLon) maxLon = lon;
-          if (lat < minLat) minLat = lat;
-          if (lat > maxLat) maxLat = lat;
-        }
-      }
-    }
+/**
+ * Loads the region boundaries. They ship as TopoJSON (that is what the map
+ * renders), so they are decoded to plain polygons first and then indexed with
+ * the same ray-cast the postcode areas use. Each region is stored under the
+ * code the site's benchmark data is keyed by.
+ */
+const loadRegions = async (request: Request, env: Env): Promise<AreaShape[]> => {
+  if (regions) return regions;
 
-    return {
-      area: feature.properties.area,
-      bbox: [minLon, minLat, maxLon, maxLat],
-      polygons: feature.geometry.coordinates,
-    };
+  const url = new URL('/uk-regions.json', request.url);
+  const res = env.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url);
+  if (!res.ok) throw new Error(`uk-regions.json unavailable (${res.status})`);
+
+  const topology = (await res.json()) as { objects: { rgn: unknown } };
+  const decoded = feature(topology as never, topology.objects.rgn as never) as unknown as {
+    features: Array<{
+      properties: { areanm?: string };
+      geometry: { type: string; coordinates: number[][][][] };
+    }>;
+  };
+
+  regions = decoded.features.flatMap((shape) => {
+    const code = shape.properties.areanm ? NAME_TO_CODE[shape.properties.areanm] : undefined;
+    if (!code) return [];
+    const polygons =
+      shape.geometry.type === 'Polygon'
+        ? [shape.geometry.coordinates as unknown as number[][][]]
+        : shape.geometry.coordinates;
+    return [toShape(code, polygons as number[][][][])];
   });
 
-  return shapes;
+  return regions;
 };
 
 /** Standard crossing-number test for a single ring. */
@@ -178,16 +232,25 @@ const findPartner = async (area: string): Promise<Record<string, unknown> | null
 export const onRequestGet = async ({ request, env }: Ctx) => {
   const location = await locate(request);
   if (!location || (location.country && location.country !== 'GB')) {
-    return json({ area: null, partner: null });
+    return json({ area: null, region: null, partner: null });
+  }
+
+  // The region drives the benchmark on the home page; if it cannot be resolved
+  // the visitor simply keeps the UK-wide one.
+  let region: string | null = null;
+  try {
+    region = areaAt(await loadRegions(request, env), location.lon, location.lat);
+  } catch {
+    region = null;
   }
 
   let area: string | null = null;
   try {
     area = areaAt(await loadShapes(request, env), location.lon, location.lat);
   } catch {
-    return json({ area: null, partner: null });
+    return json({ area: null, region, partner: null });
   }
-  if (!area) return json({ area: null, partner: null });
+  if (!area) return json({ area: null, region, partner: null });
 
-  return json({ area, partner: await findPartner(area) });
+  return json({ area, region, partner: await findPartner(area) });
 };
