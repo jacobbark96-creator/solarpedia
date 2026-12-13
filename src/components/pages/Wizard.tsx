@@ -30,8 +30,8 @@ import { NATIONAL_AVERAGES, UK_REGIONS_DATA } from '../../data/mockData';
 const WEB3FORMS_ACCESS_KEY = 'e6bbf406-90d1-4601-a058-d89dcbc4f0ad';
 
 const steps = [
-  { id: 1, title: 'Location' },
-  { id: 2, title: 'Property' },
+  { id: 1, title: 'Property' },
+  { id: 2, title: 'Location' },
   { id: 3, title: 'Ownership' },
   { id: 4, title: 'Costs' },
   { id: 5, title: 'Usage' },
@@ -375,8 +375,34 @@ const Wizard: React.FC = () => {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Step 1: Location */}
+              {/* Step 1: Property Type */}
               {step === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h2 className="text-2xl font-serif font-bold text-brand-navy mb-2">Are you looking for a commercial or residential solar quote?</h2>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {[
+                      { id: 'residential', label: 'Home', icon: HomeIcon },
+                      { id: 'commercial', label: 'Business', icon: Building2 },
+                      { id: 'farm', label: 'Farm / Agricultural', icon: Compass },
+                      { id: 'other', label: 'Other', icon: Search }
+                    ].map((type) => (
+                      <button
+                        key={type.id}
+                        onClick={() => { updateData({ propertyType: type.id as any }); handleNext(); }}
+                        className={`p-6 rounded-xl border-2 transition-all flex flex-col items-center gap-4 ${data.propertyType === type.id ? 'border-brand-navy bg-brand-navy/5' : 'border-brand-accent hover:border-brand-navy/30'}`}
+                      >
+                        <type.icon className={`h-8 w-8 ${data.propertyType === type.id ? 'text-brand-navy' : 'text-brand-muted'}`} />
+                        <span className="font-bold text-brand-navy text-lg">{type.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Location */}
+              {step === 2 && (
                 <div className="space-y-6">
                   <div className="text-center">
                     <h2 className="text-2xl font-serif font-bold text-brand-navy mb-2">Where is the property?</h2>
@@ -414,32 +440,6 @@ const Wizard: React.FC = () => {
                       Check Location
                     </button>
                     <p className="text-[10px] text-center text-brand-muted uppercase tracking-wider">Independent solar information</p>
-                  </div>
-                </div>
-              )}
-
-              {/* Step 2: Property Type */}
-              {step === 2 && (
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <h2 className="text-2xl font-serif font-bold text-brand-navy mb-2">What type of property are you looking to install solar on?</h2>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {[
-                      { id: 'residential', label: 'Home', icon: HomeIcon },
-                      { id: 'commercial', label: 'Business', icon: Building2 },
-                      { id: 'farm', label: 'Farm / Agricultural', icon: Compass },
-                      { id: 'other', label: 'Other', icon: Search }
-                    ].map((type) => (
-                      <button
-                        key={type.id}
-                        onClick={() => { updateData({ propertyType: type.id as any }); handleNext(); }}
-                        className={`p-6 rounded-xl border-2 transition-all flex flex-col items-center gap-4 ${data.propertyType === type.id ? 'border-brand-navy bg-brand-navy/5' : 'border-brand-accent hover:border-brand-navy/30'}`}
-                      >
-                        <type.icon className={`h-8 w-8 ${data.propertyType === type.id ? 'text-brand-navy' : 'text-brand-muted'}`} />
-                        <span className="font-bold text-brand-navy text-lg">{type.label}</span>
-                      </button>
-                    ))}
                   </div>
                 </div>
               )}

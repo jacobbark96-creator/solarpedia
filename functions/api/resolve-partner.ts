@@ -41,7 +41,19 @@ interface Location {
   lat: number;
   lon: number;
   country: string | null;
+  city: string | null;
 }
+
+// How a resolved region code rolls up to a nation, for the home-page location
+// badge. Everything that is not Scotland, Wales or Northern Ireland is England.
+const NATION_OF_REGION: Record<string, string> = {
+  SCO: 'Scotland',
+  WAL: 'Wales',
+  NI: 'Northern Ireland',
+};
+
+const nationOf = (region: string | null): string | null =>
+  region ? NATION_OF_REGION[region] ?? 'England' : null;
 
 // The 12 regions the map is drawn from, as named in public/uk-regions.json.
 const NAME_TO_CODE: Record<string, string> = {
@@ -181,11 +193,13 @@ const areaAt = (all: AreaShape[], lon: number, lat: number): string | null => {
 
 /** Cloudflare's edge geo first; ipapi.co only as a fallback (local dev). */
 const locate = async (request: Request): Promise<Location | null> => {
-  const cf = (request as unknown as { cf?: { latitude?: string; longitude?: string; country?: string } }).cf;
+  const cf = (
+    request as unknown as { cf?: { latitude?: string; longitude?: string; country?: string; city?: string } }
+  ).cf;
   const cfLat = Number(cf?.latitude);
   const cfLon = Number(cf?.longitude);
   if (Number.isFinite(cfLat) && Number.isFinite(cfLon)) {
-    return { lat: cfLat, lon: cfLon, country: cf?.country ?? null };
+    return { lat: cfLat, lon: cfLon, country: cf?.country ?? null, city: cf?.city ?? null };
   }
 
   const ip = request.headers.get('CF-Connecting-IP');
@@ -196,9 +210,19 @@ const locate = async (request: Request): Promise<Location | null> => {
       headers: { 'User-Agent': 'solarpedia-partner-resolver' },
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as { latitude?: number; longitude?: number; country_code?: string };
+    const data = (await res.json()) as {
+      latitude?: number;
+      longitude?: number;
+      country_code?: string;
+      city?: string;
+    };
     if (!Number.isFinite(data.latitude) || !Number.isFinite(data.longitude)) return null;
-    return { lat: data.latitude as number, lon: data.longitude as number, country: data.country_code ?? null };
+    return {
+      lat: data.latitude as number,
+      lon: data.longitude as number,
+      country: data.country_code ?? null,
+      city: data.city ?? null,
+    };
   } catch {
     return null;
   }
@@ -232,11 +256,11 @@ const findPartner = async (area: string): Promise<Record<string, unknown> | null
 export const onRequestGet = async ({ request, env }: Ctx) => {
   const location = await locate(request);
   if (!location || (location.country && location.country !== 'GB')) {
-    return json({ area: null, region: null, partner: null });
+    return json({ area: null, region: null, partner: null, city: null, nation: null });
   }
 
-  // The region drives the benchmark on the home page; if it cannot be resolved
-  // the visitor simply keeps the UK-wide one.
+  // The region drives the benchmark and location badge on the home page; if it
+  // cannot be resolved the visitor keeps the UK-wide figures and no badge.
   let region: string | null = null;
   try {
     region = areaAt(await loadRegions(request, env), location.lon, location.lat);
@@ -244,13 +268,16 @@ export const onRequestGet = async ({ request, env }: Ctx) => {
     region = null;
   }
 
+  const city = location.city;
+  const nation = nationOf(region);
+
   let area: string | null = null;
   try {
     area = areaAt(await loadShapes(request, env), location.lon, location.lat);
   } catch {
-    return json({ area: null, region, partner: null });
+    return json({ area: null, region, partner: null, city, nation });
   }
-  if (!area) return json({ area: null, region, partner: null });
+  if (!area) return json({ area: null, region, partner: null, city, nation });
 
-  return json({ area, region, partner: await findPartner(area) });
+  return json({ area, region, partner: await findPartner(area), city, nation });
 };

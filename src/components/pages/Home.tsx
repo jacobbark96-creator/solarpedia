@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  ArrowRight, TrendingUp, Shield, Zap, ShieldCheck, Scale,
-  Database, Newspaper, ChevronRight, Info, Calendar
+  ArrowRight, Shield, Zap, ShieldCheck, Scale,
+  Database, Newspaper, ChevronRight, Info, Calendar,
+  Home as HomeIcon, Building2, MapPin
 } from 'lucide-react';
 import { Link } from '../Link';
+import { useWizardStore } from '../../hooks/useWizardStore';
 import { NATIONAL_AVERAGES, UK_REGIONS_DATA } from '../../data/mockData';
-import type { PostcodeData } from '../../types';
 import UKMap from '../UKMap';
 import { useLiveNews } from '../../hooks/useLiveNews';
 import cities from '../../data/ukCities.json';
@@ -54,43 +55,61 @@ const REGION_IMAGE: Record<string, { slug: string; name: string }> = {
 const DEFAULT_HERO_IMAGE =
   'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80';
 
-// Until the visitor's own region is known the hero card shows a UK-wide
-// average, so nobody is ever shown a region that is not theirs.
-const UK_AVERAGE: PostcodeData = (() => {
-  const regions = Object.values(UK_REGIONS_DATA);
-  const mean = (pick: (region: PostcodeData) => number) =>
-    regions.reduce((total, region) => total + pick(region), 0) / regions.length;
+// Subtle inline-SVG marks for the location badge. Flag emoji render as bare
+// letters on Windows/Linux Chrome, so the flags are drawn by hand instead.
+const SaltireFlag: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 60 40" className={className} aria-hidden="true" focusable="false">
+    <rect width="60" height="40" fill="#0065BD" />
+    <path d="M0 0 L60 40 M60 0 L0 40" stroke="#FFFFFF" strokeWidth="9" />
+  </svg>
+);
 
-  return {
-    postcode: 'UK',
-    region: 'United Kingdom',
-    avgInstallCost: Math.round(mean((r) => r.avgInstallCost)),
-    avgSunlightHours: Math.round(mean((r) => r.avgSunlightHours)),
-    avgBillSavings: Math.round(mean((r) => r.avgBillSavings)),
-    paybackPeriodYears: Number(mean((r) => r.paybackPeriodYears).toFixed(1)),
-    efficiencyScore: Math.round(mean((r) => r.efficiencyScore)),
-    roiPercentage: Number(mean((r) => r.roiPercentage).toFixed(1)),
-  };
-})();
+// A deliberately simplified Y Ddraig Goch. At badge size the white-over-green
+// field carries the identification, so the dragon is a light red glyph rather
+// than a faithful illustration.
+const WelshFlag: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 60 40" className={className} aria-hidden="true" focusable="false">
+    <rect width="60" height="20" fill="#FFFFFF" />
+    <rect y="20" width="60" height="20" fill="#007A33" />
+    <g fill="#D30000">
+      <path d="M15 31c-1-4.2 1-7.4 5-8.4 3-.8 6-.2 8 1.6l1.8 2-3 1.4-1.6-1.6c-1.8-1.6-4.4-1.6-6 .1-1.4 1.4-1.6 3.7-.6 5.5z" />
+      <path d="M37 24.6c2-2.7 5.7-3.5 8.1-2 1.6 1 2.1 3 1.1 4.7l2.6-.9.6 1.9-4 1.4c-1.6 1.6-4.3 1.8-6.1.6-1.9-1.3-2.5-3.8-1.4-5.7z" />
+      <path d="M25 18.8c2.6 1.7 6.1 1.7 8.7 0-.4 3.1-2.7 5.3-5.5 5.3-1.6 0-3-.6-4.1-1.7z" />
+      <path d="M18 32c-2.4.7-4.1-.3-5.1-2 2.6.1 4.3-.8 5.3-2.9z" />
+    </g>
+    <g stroke="#D30000" strokeWidth="1.6" strokeLinecap="round">
+      <path d="M27 31.6l-1.6 3.3M33 31.6l-.7 3.3" />
+    </g>
+  </svg>
+);
 
 const Home: React.FC = () => {
   const { news: liveNews, loading: newsLoading } = useLiveNews();
   const topCityPages = (cities as { name: string; slug: string }[]).slice(0, 6);
 
   const [region, setRegion] = useState<string | null>(null);
+  const [nation, setNation] = useState<string | null>(null);
+  const [city, setCity] = useState<string | null>(null);
 
-  // Ask the edge where the visitor is, so the hero benchmark — and its photo —
-  // reflect their own region rather than a fixed one. A slow or failed call
-  // simply leaves the UK-wide figures in place.
+  // The two answers the hero quick-start collects, handed to the full wizard.
+  const [heroType, setHeroType] = useState<'residential' | 'commercial'>('residential');
+  const [heroPostcode, setHeroPostcode] = useState('');
+
+  // Ask the edge where the visitor is, so the hero — its location badge and its
+  // photo — reflect their own area rather than a fixed one. A slow or failed
+  // call simply leaves the badge hidden and the generic image in place.
   useEffect(() => {
     let cancelled = false;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2500);
 
     fetch('/api/resolve-partner', { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : { region: null }))
-      .then((data: { region?: string | null }) => {
-        if (!cancelled && data.region && UK_REGIONS_DATA[data.region]) setRegion(data.region);
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data: { region?: string | null; nation?: string | null; city?: string | null }) => {
+        if (cancelled) return;
+        if (data.region && UK_REGIONS_DATA[data.region]) setRegion(data.region);
+        if (data.nation) setNation(data.nation);
+        if (data.city) setCity(data.city);
       })
       .catch(() => {})
       .finally(() => clearTimeout(timer));
@@ -102,8 +121,32 @@ const Home: React.FC = () => {
     };
   }, []);
 
-  const benchmark = region ? UK_REGIONS_DATA[region] : UK_AVERAGE;
   const localImage = region ? REGION_IMAGE[region] : undefined;
+
+  // Where we think the visitor is. Scotland, Wales and Northern Ireland get a
+  // mark; England gets the place name the IP resolved to. Nothing renders when
+  // the location is unknown, so nobody is ever shown a region that is not theirs.
+  const locationBadge = (() => {
+    if (nation === 'Scotland') return { mark: <SaltireFlag className="h-4 w-6 rounded-[3px]" />, label: 'Scotland' };
+    if (nation === 'Wales') return { mark: <WelshFlag className="h-4 w-6 rounded-[3px]" />, label: 'Wales' };
+    if (nation === 'Northern Ireland') return { mark: <MapPin className="h-4 w-4 text-brand-muted" />, label: 'Northern Ireland' };
+    if (nation === 'England') {
+      const place = city || (region ? UK_REGIONS_DATA[region]?.region : '') || 'England';
+      return { mark: <MapPin className="h-4 w-4 text-brand-green" />, label: place };
+    }
+    return null;
+  })();
+
+  const startWizard = () => {
+    const postcode = heroPostcode.trim().toUpperCase();
+    if (!postcode) return;
+    // Seed the wizard with the two answers the hero collected and open it on the
+    // postcode step, so the visitor is not asked the same questions twice.
+    const store = useWizardStore.getState();
+    store.updateData({ propertyType: heroType, postcode });
+    store.setStep(2);
+    window.location.href = '/wizard';
+  };
 
   return (
     <div className="bg-brand-white">
@@ -182,44 +225,72 @@ const Home: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className="relative z-10 bg-white rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-10 border border-brand-accent">
-                <div className="flex justify-between items-start mb-10">
-                  <div>
-                    <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-2">Regional Benchmark</p>
-                    <h2 className="text-3xl font-serif font-bold text-brand-navy">{benchmark.region}</h2>
+              <div className="relative z-10 bg-white rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-8 sm:p-10 border border-brand-accent">
+                {locationBadge && (
+                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-accent bg-brand-white px-3 py-1.5">
+                    {locationBadge.mark}
+                    <span className="text-xs font-bold tracking-wide text-brand-navy">{locationBadge.label}</span>
                   </div>
-                  <div className="bg-brand-green/10 px-4 py-2 rounded-2xl text-brand-green font-bold text-sm">
-                    +{benchmark.roiPercentage}% ROI
-                  </div>
+                )}
+
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-brand-navy mb-2">
+                  Get your free solar estimate
+                </h2>
+                <p className="text-sm text-brand-muted leading-relaxed mb-6">
+                  Two quick questions, then a personalised estimate of your solar potential, savings and payback period.
+                </p>
+
+                <p className="text-[10px] font-bold text-brand-muted uppercase tracking-[0.2em] mb-2">
+                  I'm looking for
+                </p>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  {[
+                    { id: 'residential', label: 'Home', icon: HomeIcon },
+                    { id: 'commercial', label: 'Business', icon: Building2 },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setHeroType(opt.id as 'residential' | 'commercial')}
+                      className={`flex items-center justify-center gap-2 rounded-2xl border-2 p-4 font-bold transition-all ${
+                        heroType === opt.id
+                          ? 'border-brand-navy bg-brand-navy/5 text-brand-navy'
+                          : 'border-brand-accent text-brand-muted hover:border-brand-navy/30'
+                      }`}
+                    >
+                      <opt.icon className="h-5 w-5" />
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
 
-                <div className="grid grid-cols-2 gap-6 mb-10">
-                  <div className="p-6 bg-brand-white rounded-3xl border border-brand-accent">
-                    <Zap className="h-6 w-6 text-brand-yellow mb-4" />
-                    <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Annual Savings</p>
-                    <p className="text-2xl font-serif font-bold">£{benchmark.avgBillSavings.toLocaleString()}</p>
-                  </div>
-                  <div className="p-6 bg-brand-white rounded-3xl border border-brand-accent">
-                    <TrendingUp className="h-6 w-6 text-brand-green mb-4" />
-                    <p className="text-[10px] font-bold text-brand-muted uppercase mb-1">Payback</p>
-                    <p className="text-2xl font-serif font-bold">{benchmark.paybackPeriodYears} Years</p>
-                  </div>
-                </div>
+                <label className="block text-[10px] font-bold text-brand-navy uppercase tracking-[0.15em] mb-1.5">
+                  Postcode
+                </label>
+                <input
+                  type="text"
+                  value={heroPostcode}
+                  onChange={(e) => setHeroPostcode(e.target.value.toUpperCase())}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') startWizard();
+                  }}
+                  placeholder="e.g. SW1A 1AA"
+                  className="w-full rounded-2xl border-2 border-brand-accent p-4 text-lg font-bold outline-none transition-all focus:border-brand-navy"
+                />
 
-                <div className="space-y-4">
-                  <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
-                    <span className="text-brand-muted">Suitability Score</span>
-                    <span className="text-brand-navy">{benchmark.efficiencyScore}%</span>
-                  </div>
-                  <div className="h-3 bg-brand-accent/30 rounded-full overflow-hidden">
-                    <motion.div 
-                      initial={{ width: 0 }}
-                      animate={{ width: `${benchmark.efficiencyScore}%` }}
-                      transition={{ duration: 1, delay: 1 }}
-                      className="h-full bg-brand-navy"
-                    />
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={startWizard}
+                  disabled={!heroPostcode.trim()}
+                  className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-brand-navy px-6 py-4 text-base font-bold text-white transition-all hover:bg-brand-navy/90 disabled:opacity-50"
+                >
+                  Get my free estimate
+                  <ArrowRight className="h-5 w-5" />
+                </button>
+
+                <p className="mt-4 text-center text-[10px] font-bold uppercase tracking-wider text-brand-muted">
+                  Free &amp; independent &middot; No obligation
+                </p>
               </div>
 
               {/* Decorative images — the top square carries the visitor's area
