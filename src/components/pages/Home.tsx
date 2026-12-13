@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { 
   ArrowRight, Shield, Zap, ShieldCheck, Scale,
   Database, Newspaper, ChevronRight, Info, Calendar,
-  Home as HomeIcon, Building2, MapPin
+  Home as HomeIcon, Building2
 } from 'lucide-react';
 import { Link } from '../Link';
 import { useWizardStore } from '../../hooks/useWizardStore';
@@ -55,31 +55,41 @@ const REGION_IMAGE: Record<string, { slug: string; name: string }> = {
 const DEFAULT_HERO_IMAGE =
   'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80';
 
-// Subtle inline-SVG marks for the location badge. Flag emoji render as bare
-// letters on Windows/Linux Chrome, so the flags are drawn by hand instead.
+// Inline-SVG flags for the card's location border. Flag emoji render as bare
+// letters on Windows/Linux Chrome, so the flags are drawn by hand instead. Each
+// is stretched to cover and cropped, then masked so only its outer edges show.
 const SaltireFlag: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 60 40" className={className} aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="60" height="40" fill="#0065BD" />
     <path d="M0 0 L60 40 M60 0 L0 40" stroke="#FFFFFF" strokeWidth="9" />
   </svg>
 );
 
-// A deliberately simplified Y Ddraig Goch. At badge size the white-over-green
-// field carries the identification, so the dragon is a light red glyph rather
-// than a faithful illustration.
+// Y Ddraig Goch sits in the centre of the flag, which the border never shows, so
+// only the white-over-green field is drawn — that is all the frame needs.
 const WelshFlag: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 60 40" className={className} aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="60" height="20" fill="#FFFFFF" />
     <rect y="20" width="60" height="20" fill="#007A33" />
-    <g fill="#D30000">
-      <path d="M15 31c-1-4.2 1-7.4 5-8.4 3-.8 6-.2 8 1.6l1.8 2-3 1.4-1.6-1.6c-1.8-1.6-4.4-1.6-6 .1-1.4 1.4-1.6 3.7-.6 5.5z" />
-      <path d="M37 24.6c2-2.7 5.7-3.5 8.1-2 1.6 1 2.1 3 1.1 4.7l2.6-.9.6 1.9-4 1.4c-1.6 1.6-4.3 1.8-6.1.6-1.9-1.3-2.5-3.8-1.4-5.7z" />
-      <path d="M25 18.8c2.6 1.7 6.1 1.7 8.7 0-.4 3.1-2.7 5.3-5.5 5.3-1.6 0-3-.6-4.1-1.7z" />
-      <path d="M18 32c-2.4.7-4.1-.3-5.1-2 2.6.1 4.3-.8 5.3-2.9z" />
-    </g>
-    <g stroke="#D30000" strokeWidth="1.6" strokeLinecap="round">
-      <path d="M27 31.6l-1.6 3.3M33 31.6l-.7 3.3" />
-    </g>
+  </svg>
+);
+
+// At the border only the edges of the flag are seen, so St George's cross reads
+// as red bands crossing a white frame.
+const StGeorgeFlag: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="60" height="40" fill="#FFFFFF" />
+    <rect x="25" width="10" height="40" fill="#CE1126" />
+    <rect y="15" width="60" height="10" fill="#CE1126" />
+  </svg>
+);
+
+// Northern Ireland has no official flag in common use, so a neutral frame is
+// used rather than any emblem.
+const NeutralFlag: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 60 40" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="60" height="20" fill="#F3F4F6" />
+    <rect y="20" width="60" height="20" fill="#D1D5DB" />
   </svg>
 );
 
@@ -123,16 +133,17 @@ const Home: React.FC = () => {
 
   const localImage = region ? REGION_IMAGE[region] : undefined;
 
-  // Where we think the visitor is. Scotland, Wales and Northern Ireland get a
-  // mark; England gets the place name the IP resolved to. Nothing renders when
-  // the location is unknown, so nobody is ever shown a region that is not theirs.
-  const locationBadge = (() => {
-    if (nation === 'Scotland') return { mark: <SaltireFlag className="h-4 w-6 rounded-[3px]" />, label: 'Scotland' };
-    if (nation === 'Wales') return { mark: <WelshFlag className="h-4 w-6 rounded-[3px]" />, label: 'Wales' };
-    if (nation === 'Northern Ireland') return { mark: <MapPin className="h-4 w-4 text-brand-muted" />, label: 'Northern Ireland' };
+  // Where we think the visitor is. The nation's flag is drawn across the card's
+  // border, fading inwards, with the place captioned at the top. Nothing renders
+  // when the location is unknown, so nobody sees a region that is not theirs —
+  // Northern Ireland gets a neutral frame, since it has no flag in common use.
+  const locationFlag = (() => {
+    if (nation === 'Scotland') return { Flag: SaltireFlag, label: 'Scotland' };
+    if (nation === 'Wales') return { Flag: WelshFlag, label: 'Wales' };
+    if (nation === 'Northern Ireland') return { Flag: NeutralFlag, label: 'Northern Ireland' };
     if (nation === 'England') {
       const place = city || (region ? UK_REGIONS_DATA[region]?.region : '') || 'England';
-      return { mark: <MapPin className="h-4 w-4 text-brand-green" />, label: place };
+      return { Flag: StGeorgeFlag, label: place };
     }
     return null;
   })();
@@ -225,12 +236,27 @@ const Home: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className="relative z-10 bg-white rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-8 sm:p-10 border border-brand-accent">
-                {locationBadge && (
-                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-accent bg-brand-white px-3 py-1.5">
-                    {locationBadge.mark}
-                    <span className="text-xs font-bold tracking-wide text-brand-navy">{locationBadge.label}</span>
+              <div className={`relative z-10 overflow-hidden rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] p-8 sm:p-10 border border-brand-accent ${locationFlag ? '' : 'bg-white'}`}>
+                {locationFlag && (
+                  <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+                    {/* The flag is stretched to cover the card; the inset panel
+                        then washes it out from the middle, leaving a thick flag
+                        edge that fades inwards. */}
+                    <locationFlag.Flag className="h-full w-full" />
+                    <div
+                      className="absolute inset-[16px] rounded-[1.5rem] bg-white"
+                      style={{
+                        boxShadow:
+                          '0 0 6px 0 rgba(253, 252, 251, 0.9), 0 0 14px 0 rgba(253, 252, 251, 0.8), 0 0 24px 0 rgba(253, 252, 251, 0.6)',
+                      }}
+                    />
                   </div>
+                )}
+
+                {locationFlag && (
+                  <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted">
+                    Your area &middot; {locationFlag.label}
+                  </p>
                 )}
 
                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-brand-navy mb-2">
