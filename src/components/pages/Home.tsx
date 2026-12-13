@@ -38,25 +38,29 @@ const Home: React.FC = () => {
       {/* Live Ticker */}
       <div className="bg-brand-navy border-b border-brand-accent py-2.5 overflow-hidden whitespace-nowrap">
         <motion.div 
-          animate={{ x: [0, -1000] }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="inline-flex gap-16 text-[11px] font-bold uppercase tracking-[0.2em] text-white/80"
+          animate={{ x: ['0%', '-25%'] }}
+          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+          className="inline-flex text-[11px] font-bold uppercase tracking-[0.2em] text-white/80"
         >
-          {[1,2,3].map(i => (
-            <React.Fragment key={i}>
+          {/* Four identical copies. Shifting the strip by exactly 25% of its own
+              width lands on the next copy, so the loop restarts seamlessly and
+              stays in step with the content width. Each copy carries its own
+              trailing gap so the copies are evenly spaced and equal in width. */}
+          {[0,1,2,3].map(i => (
+            <span key={i} className="flex gap-16 pr-16">
               <span className="flex items-center gap-2">
                 <Zap className="h-3 w-3 text-brand-yellow" />
-                OFGEM PRICE CAP (Q2 2026): <span className="text-white">{(NATIONAL_AVERAGES.energyPrice * 100).toFixed(2)}p/kWh</span>
+                OFGEM PRICE CAP (Q4 2026): <span className="text-white">{(NATIONAL_AVERAGES.energyPrice * 100).toFixed(2)}p/kWh</span>
               </span>
               <span className="flex items-center gap-2">
                 <Calendar className="h-3 w-3 text-brand-accent" />
-                NEXT REVIEW (JULY): <span className="text-brand-yellow">~{(NATIONAL_AVERAGES.nextEnergyPrice * 100).toFixed(2)}p/kWh (+13%)</span>
+                NEXT REVIEW (1 JAN 2027): <span className="text-brand-yellow">{(NATIONAL_AVERAGES.nextEnergyPrice * 100).toFixed(2)}p/kWh (+24%)</span>
               </span>
               <span className="flex items-center gap-2">
                 <ShieldCheck className="h-3 w-3 text-brand-green" />
                 AVG. ANNUAL SAVINGS: <span className="text-white">£{NATIONAL_AVERAGES.annualSavings}</span>
               </span>
-            </React.Fragment>
+            </span>
           ))}
         </motion.div>
       </div>
@@ -235,7 +239,7 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-16">
             <h2 className="text-4xl font-serif font-bold text-brand-navy mb-4">Interactive UK Solar Map</h2>
-            <p className="text-lg text-brand-muted">Click a region to see actual installation benchmarks, ROI estimates, and local energy price variations based on Q2 2026 data.</p>
+            <p className="text-lg text-brand-muted">Click a region to see actual installation benchmarks, ROI estimates, and local energy price variations based on Q4 2026 data.</p>
           </div>
           <UKMap />
         </div>

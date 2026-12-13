@@ -6,7 +6,7 @@ const BatteryROIWidget: React.FC = () => {
   const [batteryCost, setBatteryCost] = useState<number>(3500);
   const [cyclesPerYear, setCyclesPerYear] = useState<number>(300);
 
-  const gridRate = 0.245; 
+  const gridRate = 0.2632; 
   const offPeakRate = 0.07; 
   const exportRate = 0.12; 
   const roundTripEfficiency = 0.90; 

@@ -6,7 +6,7 @@ const EVChargingWidget: React.FC = () => {
   const [efficiency, setEfficiency] = useState<number>(3.5);
   const [solarChargePercent, setSolarChargePercent] = useState<number>(30);
   
-  const gridRate = 0.245; 
+  const gridRate = 0.2632; 
   const evTariffOffPeak = 0.07; 
   const solarOpportunityCost = 0.12; 
 
@@ -90,7 +90,7 @@ const EVChargingWidget: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-2xl border bg-white border-brand-accent">
           <div>
             <h4 className="font-bold text-brand-navy">Standard Variable Tariff</h4>
-            <p className="text-sm text-brand-muted">Charging at ~24.5p / kWh</p>
+            <p className="text-sm text-brand-muted">Charging at ~26.3p / kWh</p>
           </div>
           <div className="mt-2 sm:mt-0 sm:text-right">
             <div className="text-2xl font-bold font-serif text-brand-navy flex items-center sm:justify-end">
