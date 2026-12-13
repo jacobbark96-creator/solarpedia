@@ -53,9 +53,34 @@ const SunnyWidget: React.FC = () => {
   const [lead, setLead] = useState({ name: '', email: '', phone: '', postcode: '' });
   const [leadState, setLeadState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
+  const [teaser, setTeaser] = useState(false);
+  const teaserSpent = useRef(false);
+
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const accent = partner?.accent_colour || '#1E3A5F';
+
+  // Nudge the visitor once per page load: the welcome bubble rises shortly
+  // after load, then fades out — or goes immediately if the panel is opened.
+  useEffect(() => {
+    if (open) {
+      teaserSpent.current = true;
+      setTeaser(false);
+      return;
+    }
+    if (teaserSpent.current) return;
+
+    const show = setTimeout(() => setTeaser(true), 700);
+    const hide = setTimeout(() => {
+      setTeaser(false);
+      teaserSpent.current = true;
+    }, 5700);
+
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, [open]);
 
   // Resolve the visitor's partner the first time the panel is opened, so
   // ordinary pageviews cost nothing.
@@ -319,6 +344,18 @@ const SunnyWidget: React.FC = () => {
           </div>
         </div>
       )}
+
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Open Sunny chat"
+        className={`fixed bottom-24 right-4 sm:right-6 z-40 max-w-[16rem] text-left bg-white text-brand-navy border border-brand-accent rounded-2xl rounded-br-sm shadow-xl px-4 py-3 text-sm font-medium transition-all duration-500 ease-out motion-reduce:transition-none ${
+          teaser ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-3 scale-95 pointer-events-none'
+        }`}
+      >
+        Hi, I'm Sunny — ask me anything about solar.
+        <span className="absolute -bottom-1 right-6 h-3 w-3 rotate-45 bg-white border-b border-r border-brand-accent rounded-br-[2px]" />
+      </button>
 
       <button
         type="button"
