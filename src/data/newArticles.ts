@@ -442,6 +442,383 @@ export const NEW_ARTICLES: Record<string, ArticleData> = {
       { name: 'Energy Saving Trust', link: 'https://energysavingtrust.org.uk/' },
     ],
   },
+  'solar-panel-cost-uk': {
+    title: 'How Much Do Solar Panels Cost in the UK in 2027?',
+    description: 'Find out how much solar panels cost in the UK in 2027. Compare installation prices, system sizes, battery costs, potential savings and available government support.',
+    category: 'Costs & Financing',
+    date: `${currentMonth} ${currentYear}`,
+    authorId: 'solarpedia-team',
+    readTime: '10 min read',
+    aiSummary: 'Energy Saving Trust estimates put a typical UK domestic installation at around £7,600 for a system of roughly 4.5kWp, while DESNZ figures for 2025/26 show a median of about £1,595 per kW for systems up to 4kW. Your own price depends on system size, panel and inverter specification, roof complexity and whether a battery is included. Zero-rated VAT on qualifying installations is scheduled to end on 31 March 2027.',
+    content: `
+      <p>Installing solar panels is becoming an increasingly attractive option for UK homeowners looking to reduce their electricity bills, protect themselves against rising energy prices and become less reliant on the national grid.</p>
+
+      <p>But how much does it actually cost to install solar panels in 2027?</p>
+
+      <p>A typical residential solar installation in the UK costs approximately £7,600, according to Energy Saving Trust estimates. The final price depends on the size of the system, the equipment selected, the property and the complexity of the installation.</p>
+
+      <p>Adding battery storage increases the initial investment but can allow homeowners to use more of the electricity they generate rather than purchasing it from their energy supplier. With electricity prices continuing to put pressure on household budgets, understanding the costs, potential savings and long-term benefits of solar energy is more important than ever.</p>
+
+      <div class="my-8 bg-brand-white border border-brand-accent p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="!mt-0 !mb-1 text-lg font-bold text-brand-navy">Estimate your own installation and savings</h3>
+          <p class="!my-0 text-sm text-brand-muted">Use your postcode, roof and usage to model system size, savings and payback.</p>
+        </div>
+        <a href="/wizard/" class="bg-brand-navy text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity whitespace-nowrap">Check My Numbers</a>
+      </div>
+
+      <p>This guide covers system sizes, battery storage, installation considerations and how long it takes to recover your investment.</p>
+
+      <h2>1. Average solar panel installation costs in the UK</h2>
+      <p>The cost of solar panels depends primarily on the size of the system you need. The latest government installation statistics, published by the Department for Energy Security and Net Zero (DESNZ), provide a useful benchmark for residential solar installation costs.</p>
+      <p>For 2025/26, the median installation cost was:</p>
+      <ul>
+        <li>£1,595 per kW for systems up to 4kW.</li>
+        <li>£1,546 per kW for systems between 4kW and 10kW.</li>
+        <li>£1,204 per kW for systems between 10kW and 50kW.</li>
+      </ul>
+      <p>These figures are based on total installed capacity and exclude battery storage. Using them, the table below provides indicative installation costs for different system sizes.</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-navy text-white">
+              <th class="p-4 rounded-tl-xl font-bold">System size</th>
+              <th class="p-4 rounded-tr-xl font-bold">Estimated installed cost</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-muted">
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">3kWp</td>
+              <td class="p-4">£4,785</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">4kWp</td>
+              <td class="p-4">£6,380</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">4.5kWp</td>
+              <td class="p-4">£6,957</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">5kWp</td>
+              <td class="p-4">£7,730</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">6kWp</td>
+              <td class="p-4">£9,276</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">8kWp</td>
+              <td class="p-4">£12,368</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">10kWp</td>
+              <td class="p-4">£15,460</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Prices are calculated using the relevant DESNZ median cost per kW for 2025/26. They are indicative benchmarks, not individual installation quotations, and battery storage is excluded.</p>
+      <p>Energy Saving Trust estimates put a typical domestic solar installation at approximately 4.5kWp, with an average installation cost of around £7,600. For most households, a system between 3kWp and 6kWp is a reasonable starting point for assessing requirements.</p>
+      <p>Choosing the right system is not simply about installing as many panels as possible. Your electricity consumption, available roof space, orientation and future energy requirements should all influence the final design.</p>
+
+      <h2>2. How many solar panels do you need?</h2>
+      <p>One of the most important considerations when planning a solar installation is determining how much electricity your household actually uses. Rather than choosing a system based on the number of bedrooms in a property, installers should consider annual electricity consumption.</p>
+      <p>Modern residential solar panels commonly have capacities of approximately 450W, which means:</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-navy text-white">
+              <th class="p-4 font-bold">Number of panels</th>
+              <th class="p-4 font-bold">Individual panel capacity</th>
+              <th class="p-4 rounded-tr-xl font-bold">Total system size</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-muted">
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">6</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">2.7kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">7</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">3.15kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">9</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">4.05kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">10</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">4.5kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">12</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">5.4kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">14</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">6.3kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">17</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">7.65kWp</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">22</td>
+              <td class="p-4">450W</td>
+              <td class="p-4">9.9kWp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The actual number of panels required will depend on the panel specification and the available roof space.</p>
+
+      <h3>Choosing a system based on electricity consumption</h3>
+      <p>A useful starting point is to estimate how much electricity a solar installation could generate annually. For illustration, these figures use an estimated UK generation yield of 850kWh per kWp annually.</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-navy text-white">
+              <th class="p-4 font-bold">Annual household usage</th>
+              <th class="p-4 font-bold">Example system size</th>
+              <th class="p-4 rounded-tr-xl font-bold">Approximate annual generation</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-muted">
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">2,000kWh</td>
+              <td class="p-4">2.7kWp</td>
+              <td class="p-4">2,295kWh</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">3,000kWh</td>
+              <td class="p-4">3.6kWp</td>
+              <td class="p-4">3,060kWh</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">4,000kWh</td>
+              <td class="p-4">4.8kWp</td>
+              <td class="p-4">4,080kWh</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">5,000kWh</td>
+              <td class="p-4">6kWp</td>
+              <td class="p-4">5,100kWh</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">6,000kWh</td>
+              <td class="p-4">7.2kWp</td>
+              <td class="p-4">6,120kWh</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>These are illustrative comparisons, not recommended system sizes. Actual solar generation varies according to geographical location, roof orientation, pitch, shading and system performance.</p>
+      <p>Generating the same amount of electricity your household consumes annually does not necessarily mean you will be self-sufficient. Solar generation is highest during the summer months, while household electricity consumption may be higher during winter. A properly designed system should consider when you use electricity, not just how much you use.</p>
+
+      <h2>3. How much does solar battery storage cost?</h2>
+      <p>Solar panels generate electricity during daylight hours, but households do not always use electricity when it is being generated. This is where battery storage becomes useful: it allows you to store surplus electricity generated during the day and use it later, such as during the evening or overnight, reducing the amount you need to purchase from your energy supplier.</p>
+      <p>Typical battery storage costs vary depending on capacity, manufacturer and installation requirements.</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-navy text-white">
+              <th class="p-4 rounded-tl-xl font-bold">Battery capacity</th>
+              <th class="p-4 rounded-tr-xl font-bold">Indicative installed cost</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-muted">
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">3–5kWh</td>
+              <td class="p-4">£1,500–£4,000</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">5–8kWh</td>
+              <td class="p-4">£3,000–£5,500</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">10kWh</td>
+              <td class="p-4">£4,000–£7,000</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">13–15kWh</td>
+              <td class="p-4">£5,000–£9,000</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">20kWh</td>
+              <td class="p-4">£7,000–£12,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>These are indicative market estimates rather than official government median prices. Actual quotations depend on battery technology, inverter compatibility and installation requirements.</p>
+      <p>Some homeowners choose to install solar panels without battery storage initially and add a battery later, although installing both together can sometimes reduce overall installation costs.</p>
+
+      <h3>Is a solar battery worth it?</h3>
+      <p>A solar battery can increase the amount of solar electricity you use yourself rather than exporting it to the grid. Whether it is financially worthwhile depends on several factors:</p>
+      <ul>
+        <li>How much electricity your household consumes.</li>
+        <li>How much surplus electricity your panels generate.</li>
+        <li>The price you pay for electricity.</li>
+        <li>The export tariff available from your energy supplier.</li>
+        <li>Whether you can benefit from cheaper overnight electricity tariffs.</li>
+      </ul>
+      <p>For households with high evening electricity consumption, battery storage can be particularly attractive. For more detail, read our guide to <a href="/education/article/battery-storage-worth-it-uk/">whether battery storage is worth it in the UK</a>.</p>
+
+      <h2>4. What factors affect the cost of solar panels?</h2>
+      <p>There is no single price for solar panel installation because every property is different. Several factors can influence the final quotation.</p>
+
+      <h3>System size</h3>
+      <p>Larger installations cost more overall but can offer better value per kilowatt of installed capacity. Your installer will calculate the appropriate system size based on your electricity requirements and available roof space.</p>
+
+      <h3>Solar panel quality</h3>
+      <p>Different manufacturers offer different levels of efficiency, performance and warranty protection. Higher-efficiency panels can generate more electricity from a smaller roof area, which is particularly beneficial for properties with limited space.</p>
+
+      <h3>Roof type and condition</h3>
+      <p>The condition, pitch and construction of your roof can influence installation costs, and older roofs may require additional work before solar panels can be safely installed. Complex roof designs, difficult access and shading can also increase costs.</p>
+
+      <h3>Battery storage</h3>
+      <p>Adding battery storage increases the initial investment but can provide greater control over when you use the electricity you generate.</p>
+
+      <h3>Inverter technology</h3>
+      <p>An inverter converts the electricity generated by your solar panels into usable electricity for your home. The choice of inverter, including standard string inverters and microinverters, can influence the overall installation price.</p>
+
+      <p>For a closer look at how these variables play out in real quotations, read our guide to <a href="/education/article/solar-panel-installation-cost-uk/">what drives solar panel installation costs in the UK</a>.</p>
+
+      <h2>5. Can you get government support for solar panels in 2027?</h2>
+      <p>Government support can make renewable energy installations more affordable for eligible households. However, it is important to understand which schemes are currently available and their eligibility requirements.</p>
+
+      <h3>VAT on solar panel installations</h3>
+      <p>One important financial consideration in 2027 is VAT. The installation of qualifying energy-saving materials, including solar panels and battery storage, currently benefits from a zero-rate VAT provision. However, this temporary relief is scheduled to end on 31 March 2027, and from 1 April 2027 the reduced VAT rate of 5% is scheduled to apply to qualifying installations.</p>
+      <p>This means homeowners planning an installation should factor the timing of their purchase into their budget. Always confirm the applicable VAT treatment with your installer before signing a contract.</p>
+
+      <h3>The Warm Homes Plan</h3>
+      <p>The government's Warm Homes Plan is intended to support improvements to household energy efficiency and the adoption of low-carbon technologies. The Energy Saving Trust identifies the potential for fully funded support for eligible low-income households, alongside loan support for homeowners, but specific eligibility requirements and delivery arrangements matter. Homeowners should check the latest government guidance before making financial decisions.</p>
+
+      <h3>Smart Export Guarantee</h3>
+      <p>The Smart Export Guarantee (SEG) allows eligible households to receive payments for surplus electricity exported to the grid, so you can potentially earn money from electricity your panels generate but your household does not use. Different energy suppliers offer different export tariffs, so comparing available rates is important. Read our guide to <a href="/education/article/seg-explained/">how the Smart Export Guarantee works</a>.</p>
+
+      <h2>6. How much money can solar panels save you?</h2>
+      <p>One of the biggest advantages of solar panels is the potential to reduce your electricity bills. The amount you save depends on how much electricity your system generates and how much of that electricity you use yourself. A household that uses a significant amount of electricity during daylight hours may benefit more than one that is empty throughout the day, and battery storage can help address this by allowing surplus daytime generation to be used later.</p>
+      <p>Potential savings are influenced by:</p>
+      <ul>
+        <li>The size and efficiency of your solar installation.</li>
+        <li>Your geographical location.</li>
+        <li>The direction and pitch of your roof.</li>
+        <li>Your household electricity consumption.</li>
+        <li>The amount of electricity exported to the grid.</li>
+        <li>Your electricity and export tariff rates.</li>
+      </ul>
+      <p>The Energy Saving Trust provides illustrative annual savings for a typical three-bedroom semi-detached property with a 4.5kWp solar system. Its estimates, without export payments, include:</p>
+
+      <div class="overflow-x-auto my-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-brand-navy text-white">
+              <th class="p-4 rounded-tl-xl font-bold">Location</th>
+              <th class="p-4 font-bold">Home all day</th>
+              <th class="p-4 font-bold">Home half the day</th>
+              <th class="p-4 rounded-tr-xl font-bold">Out all day</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-muted">
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">South of England</td>
+              <td class="p-4">£330</td>
+              <td class="p-4">£270</td>
+              <td class="p-4">£200</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">North of England</td>
+              <td class="p-4">£310</td>
+              <td class="p-4">£250</td>
+              <td class="p-4">£190</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">Scotland</td>
+              <td class="p-4">£290</td>
+              <td class="p-4">£240</td>
+              <td class="p-4">£180</td>
+            </tr>
+            <tr class="border-b border-brand-accent bg-brand-white">
+              <td class="p-4 font-bold text-brand-navy">Wales</td>
+              <td class="p-4">£320</td>
+              <td class="p-4">£270</td>
+              <td class="p-4">£190</td>
+            </tr>
+            <tr class="border-b border-brand-accent">
+              <td class="p-4 font-bold text-brand-navy">Northern Ireland</td>
+              <td class="p-4">£440</td>
+              <td class="p-4">£360</td>
+              <td class="p-4">£260</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>These figures are illustrative estimates based on the Energy Saving Trust's stated assumptions, not guaranteed savings. The actual financial benefit will depend on your property, electricity usage and energy tariff.</p>
+
+      <h2>7. How long does it take for solar panels to pay for themselves?</h2>
+      <p>The payback period is the amount of time it takes for the financial benefits of your solar installation to recover the initial investment. Energy Saving Trust estimates, using electricity prices from July 2026 and including export payments, suggest payback periods of approximately 9–12 years across its example UK locations.</p>
+      <p>This is not guaranteed for every household. A property with high electricity consumption, a suitable roof and good solar generation may recover its investment more quickly. On the other hand, households that export most of their generated electricity, or that face particularly expensive installation requirements, may experience longer payback periods.</p>
+      <p>Solar panels are generally designed to operate for 25 years or more, meaning homeowners can potentially benefit from reduced electricity costs long after the initial investment has been recovered.</p>
+
+      <h2>8. Are solar panels worth it in the UK in 2027?</h2>
+      <p>For many homeowners, solar panels can be a worthwhile long-term investment. They offer several potential benefits.</p>
+
+      <h3>Lower electricity bills</h3>
+      <p>Generating your own electricity can reduce the amount you need to purchase from your energy supplier.</p>
+
+      <h3>Greater energy independence</h3>
+      <p>Solar panels can reduce your reliance on the national electricity grid and help protect your household from some future electricity price increases.</p>
+
+      <h3>Potential property appeal</h3>
+      <p>Energy-efficient properties may be more attractive to prospective buyers, although the impact on property value varies.</p>
+
+      <h3>Reduced carbon footprint</h3>
+      <p>Solar electricity can help reduce the amount of electricity your household needs from the grid.</p>
+
+      <p>Ultimately, whether solar panels are worthwhile depends on your property, your energy consumption and your installation costs. The best way to establish whether solar is suitable for your home is to obtain a professional assessment.</p>
+
+      <h2>9. How to choose the right solar panel installer</h2>
+      <p>Choosing the right installer is just as important as selecting the right equipment. Before committing to an installation, homeowners should consider:</p>
+      <ol>
+        <li>MCS certification and relevant installation credentials.</li>
+        <li>Experience installing similar systems.</li>
+        <li>Manufacturer warranties and workmanship guarantees.</li>
+        <li>The quality and specifications of the proposed equipment.</li>
+        <li>Whether battery storage is included.</li>
+        <li>The expected annual electricity generation.</li>
+        <li>The estimated financial savings and payback period.</li>
+        <li>What is included in the final quotation.</li>
+      </ol>
+      <p>We recommend obtaining multiple quotations before making a decision, which allows you to compare equipment, installation costs and expected performance. You should also ensure that your installer explains the system clearly and provides a realistic breakdown of the expected financial benefits. You can <a href="/installers/">browse MCS-certified installers</a> or <a href="/solar-panel-quotes/">compare local quotes</a> to get started.</p>
+
+      <h2>The bottom line</h2>
+      <p>Solar panels offer UK homeowners an opportunity to take greater control of their electricity consumption while potentially reducing their long-term energy costs. Although the initial investment can be significant, the combination of reduced electricity purchases, potential export payments and long-term energy generation can make solar an attractive option.</p>
+      <p>The most important thing is choosing a system that matches your household's actual energy requirements rather than simply opting for the cheapest installation. Explore <a href="/education/">our other solar guides</a> to learn more about solar panels, battery storage, installation costs and the latest developments in UK renewable energy.</p>
+    `,
+    sources: [
+      { name: 'Department for Energy Security and Net Zero (DESNZ)' },
+      { name: 'Energy Saving Trust', link: 'https://energysavingtrust.org.uk/' },
+      { name: 'Ofgem', link: 'https://www.ofgem.gov.uk/' },
+    ],
+  },
 };
 
 export const NEW_ARTICLE_META: Record<string, {
@@ -568,6 +945,50 @@ export const NEW_ARTICLE_META: Record<string, {
       {
         question: 'Is there a grant for home EV chargers?',
         answer: 'Government support for home and workplace chargepoints has existed but changes over time, with schemes aimed at certain flats and rented properties and separate support for businesses. Check the current rules on GOV.UK.',
+      },
+    ],
+  },
+  'solar-panel-cost-uk': {
+    primaryKeyword: 'solar panel cost UK',
+    keywords: 'solar panel cost UK, solar panel prices UK, how much do solar panels cost, solar panel installation cost, battery storage cost UK, solar panel cost 2027',
+    excerpt: 'Find out how much solar panels cost in the UK in 2027. Compare installation prices, system sizes, battery costs, potential savings and available government support.',
+    image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80',
+    faqs: [
+      {
+        question: 'How much do solar panels cost in the UK in 2027?',
+        answer: 'The Energy Saving Trust estimates that a typical domestic solar installation costs around £7,600. Actual prices depend on system size, equipment and installation requirements.',
+      },
+      {
+        question: 'How much do solar panels cost for a three-bedroom house?',
+        answer: 'The number of bedrooms does not determine the correct system size. A typical three-bedroom property may use a 4.5kWp system as a starting point, but actual requirements depend on annual electricity consumption, roof suitability and usage patterns.',
+      },
+      {
+        question: 'How many solar panels do I need for my home?',
+        answer: 'This depends on your electricity consumption and the output of your chosen panels. For example, ten 450W panels create a 4.5kWp system.',
+      },
+      {
+        question: 'Are solar panels cheaper in 2027?',
+        answer: 'Installation costs depend on equipment prices, installer availability and market conditions. The latest DESNZ statistics show that median installation costs decreased between 2024/25 and 2025/26. However, the scheduled VAT change from 0% to 5% on qualifying residential installations from April 2027 could increase the cost of installations completed after that date.',
+      },
+      {
+        question: 'Do solar panels work in winter?',
+        answer: 'Yes. Solar panels continue generating electricity during winter, although shorter daylight hours and lower sunlight levels generally mean reduced generation compared with summer.',
+      },
+      {
+        question: 'Do I need a battery with solar panels?',
+        answer: 'No. Solar panels can operate without battery storage. However, a battery allows you to store surplus electricity for use later, potentially increasing the amount of solar energy your household consumes.',
+      },
+      {
+        question: 'How long do solar panels last?',
+        answer: 'Most modern solar panels are designed to operate for 25 years or more. Their electricity generation gradually decreases over time, but they can continue producing electricity beyond their initial warranty period.',
+      },
+      {
+        question: 'Can I sell electricity back to the grid?',
+        answer: 'Yes. Eligible households can receive payments for surplus electricity exported to the grid through the Smart Export Guarantee, depending on their chosen supplier and tariff.',
+      },
+      {
+        question: 'Do solar panels increase property value?',
+        answer: 'Solar panels can make a property more attractive to buyers by offering the potential for lower electricity bills. However, the impact on property value depends on the property and local housing market.',
       },
     ],
   },

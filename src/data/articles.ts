@@ -183,6 +183,8 @@ export const ARTICLES_DB: Record<string, ArticleData> = {
       <p>Installer quotes often differ because one includes extras that another leaves out. Bird protection, monitoring upgrades, EV charger integration, and warranty cover can all move the final price. Always compare the full scope, not just the headline total.</p>
 
       <p>The best way to judge value is to compare the expected annual generation, warranty terms, workmanship cover, and installation timeline alongside the quote total.</p>
+
+      <p>Want the full picture with current benchmark prices? Read our detailed guide to <a href="/education/article/solar-panel-cost-uk/">how much solar panels cost in the UK</a>, covering system sizes, battery costs, regional savings and available support.</p>
     `
   },
   'battery-storage-worth-it-uk': {
@@ -530,6 +532,11 @@ export const nextStepsBySlug: Record<string, { title: string; description: strin
     'solar-panel-installation-cost-uk': [
       { title: 'System Size Estimator', description: 'Work backwards from your energy bill to find out exactly how many kWp you need.', link: '/tools/system-size', cta: 'Estimate Size' },
       { title: 'Compare solar quotes', description: 'Use city quote pages to move from rough budget expectations to live quote collection.', link: '/solar-panel-quotes', cta: 'Compare quotes' },
+      { title: 'Check your likely payback', description: 'Use your own bill, roof size, and usage pattern to model annual savings.', link: '/wizard', cta: 'Check payback' },
+    ],
+    'solar-panel-cost-uk': [
+      { title: 'System Size Estimator', description: 'Work backwards from your energy bill to find out exactly how many kWp you need.', link: '/tools/system-size', cta: 'Estimate Size' },
+      { title: 'Compare solar quotes', description: 'Turn benchmark prices into live quotes tailored to your postcode.', link: '/solar-panel-quotes', cta: 'Compare quotes' },
       { title: 'Check your likely payback', description: 'Use your own bill, roof size, and usage pattern to model annual savings.', link: '/wizard', cta: 'Check payback' },
     ],
     'battery-storage-worth-it-uk': [

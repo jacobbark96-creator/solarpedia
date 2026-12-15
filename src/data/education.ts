@@ -24,6 +24,7 @@ export const ARTICLE_ORDER: string[] = [
   'solar-panel-savings-uk',
   'solar-panel-grants-uk',
   'solar-panel-installation-cost-uk',
+  'solar-panel-cost-uk',
   'best-solar-panels-uk',
   'how-many-solar-panels-uk',
   'solar-panels-flat-roof-uk',
